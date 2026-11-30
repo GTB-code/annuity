@@ -40203,6 +40203,16 @@ body.aa-on .dock{ opacity:0; pointer-events:none; }
 .aa-acts button.go{ background:var(--green-cta); border-color:var(--green-cta); color:#fff; }
 .aa-acts label{ margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text-secondary); cursor:pointer; }
 .aa-acts label input{ accent-color:var(--green-cta); }
+.aa-acts button[disabled]{ opacity:.5; cursor:default; }
+.aa-body{ display:flex; flex-direction:column; gap:12px; }
+.aa-pick{ padding-left:44px; }
+.aa-pk-h{ display:flex; align-items:baseline; gap:12px; font-size:14px; color:var(--ink); margin-bottom:8px; }
+.aa-lnk{ margin-left:auto; font:inherit; font-size:13px; font-weight:600; color:#2F6F93; background:none; border:0; padding:0; cursor:pointer; }
+.aa-pk-l{ display:flex; flex-direction:column; max-height:196px; overflow-y:auto; background:#fff; border:1px solid #D3E3EF; border-radius:12px; padding:4px; }
+.aa-pk-l label{ display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; font-size:14.5px; color:var(--ink); cursor:pointer; }
+.aa-pk-l label:hover{ background:#F6F9FC; }
+.aa-pk-l input{ width:17px; height:17px; accent-color:var(--green-cta); flex:none; margin:0; }
+.aa-pk-l span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 /* My Money: today's money is shared */
 .aa-shared{ display:flex; align-items:flex-start; gap:8px; margin:-4px 0 18px; padding:10px 12px; border:1px solid #D3E3EF; background:#F6F9FC; border-radius:10px; font-size:13px; line-height:1.45; color:#1D4E6B; }
 .aa-shared svg{ flex:none; width:15px; height:15px; margin-top:1px; }
@@ -40252,6 +40262,9 @@ body.aa-on .dock{ opacity:0; pointer-events:none; }
       if(a==='plan'){ if(keep) setPref('plan'); justPlan(pending); hide(); return; }
       if(a==='promote'){ promote(pending); hide(); return; }
       if(a==='stay'){ hide(); return; }
+      if(a==='choose'){ chooser(); return; }
+      if(a==='back'){ if(pending && pending.back) bar.querySelector('.aa-body').innerHTML=pending.back; return; }
+      if(a==='some'){ applySome(pending, [].slice.call(bar.querySelectorAll('.aa-pick input:checked')).map(function(i){ return i.value; })); hide(); return; }
       if(a==='reset'){ setPref('ask'); hide(); toast('We’ll ask each time'); return; }
     }); return bar; }
   function place(){ if(!bar) return; var c=[].slice.call(document.querySelectorAll('.layout.page.on > main.center, .layout.page.on > .center')).filter(function(x){ return x.offsetParent; })[0]; if(!c){ bar.style.left=''; bar.style.width=''; return; } var r=c.getBoundingClientRect(); bar.style.left=Math.round(r.left+r.width/2)+'px'; bar.style.width=Math.round(Math.min(680, r.width))+'px'; }
@@ -40260,6 +40273,23 @@ body.aa-on .dock{ opacity:0; pointer-events:none; }
   function hide(){ if(bar) bar.classList.remove('on'); document.body.classList.remove('aa-on'); pending=null; }
   function applyAll(p){ var k=n(); W().list().forEach(function(it){ if(it.keep) it.keep=it.keep.filter(function(t){ return t!==p.title; }); }); toast('Applied to your plan and '+sc(k)); }
   function justPlan(p){ W().list().forEach(function(it){ it.keep=(it.keep||[]).filter(function(t){ return t!==p.title; }).concat([p.title]); W().update(it.id); }); toast('Only your plan changed. Scenarios keep the old '+p.title.toLowerCase()); }
+  /* choose exactly which ones get the change */
+  function chooser(){
+    var body=bar.querySelector('.aa-body'); if(!body || !pending) return; pending.back=body.innerHTML;
+    var so=solid(), items=[]; if(so) items.push({ id:'__plan', name:'My Financial Plan' });
+    W().list().forEach(function(it){ if(!so || it.id!==so.id) items.push({ id:it.id, name:it.name }); });
+    body.innerHTML='<div class="aa-pick"><div class="aa-pk-h"><span>Apply <b>'+esc(pending.title)+'</b> to:</span><button type="button" class="aa-lnk" data-aa-all="1">Select all</button></div><div class="aa-pk-l">'+items.map(function(x){ return '<label><input type="checkbox" value="'+esc(x.id)+'"><span>'+esc(x.name)+'</span></label>'; }).join('')+'</div></div><div class="aa-acts"><button type="button" class="go" data-aa="some" disabled>Apply to selected</button><button type="button" data-aa="back">Back</button></div>';
+    var go=body.querySelector('[data-aa="some"]'), all=body.querySelector('[data-aa-all]');
+    function sync(){ var c=body.querySelectorAll('.aa-pick input:checked').length; go.disabled=!c; go.textContent=c?'Apply to '+c+' selected':'Apply to selected'; all.textContent=c===items.length?'Clear all':'Select all'; }
+    body.querySelector('.aa-pick').addEventListener('change', sync);
+    all.addEventListener('click', function(){ var on=body.querySelectorAll('.aa-pick input:checked').length!==items.length; body.querySelectorAll('.aa-pick input').forEach(function(i){ i.checked=on; }); sync(); });
+  }
+  function applySome(p, ids){
+    var plan=ids.indexOf('__plan')>=0, sIds=ids.filter(function(i){ return i!=='__plan'; }), so=solid();
+    W().list().forEach(function(it){ if(so && it.id===so.id) return; var got=sIds.indexOf(it.id)>=0; it.keep=(it.keep||[]).filter(function(t){ return t!==p.title; }); if(!got && !so) it.keep.push(p.title); if(!so) W().update(it.id); });
+    var parts=[]; if(plan) parts.push('your plan'); if(sIds.length===1) parts.push('“'+(W().list().filter(function(it){ return it.id===sIds[0]; })[0]||{}).name+'”'); else if(sIds.length) parts.push(sc(sIds.length));
+    toast('Applied to '+parts.join(' and '));
+  }
   function promote(p){ var k=n(); toast('Applied to your plan and '+(k>1?'your other '+sc(k-1):'your plan')); }
   function afterSave(card){
     var v=view(), k=n(), so=solid(), t=titleOf(card);
@@ -40267,14 +40297,14 @@ body.aa-on .dock{ opacity:0; pointer-events:none; }
     if(v!=='plan') return;
     pending={ title:t };
     if(so){
-      show('<div class="aa-top"><span class="aa-ic">'+BRANCH+'</span><div class="aa-tx">Saved <b>'+esc(t)+'</b> to <b>'+esc(so.name)+'</b> only.<small>Your plan'+(k>1?' and other scenarios still use':' still uses')+' the old value.</small></div><button type="button" class="aa-x" data-aa="x" aria-label="Dismiss">×</button></div><div class="aa-acts"><button type="button" class="go" data-aa="promote">Apply to my plan'+(k>1?' and all scenarios':'')+'</button><button type="button" data-aa="stay">Keep it in this scenario</button></div>');
+      show('<div class="aa-top"><span class="aa-ic">'+BRANCH+'</span><div class="aa-tx">Saved <b>'+esc(t)+'</b> to <b>'+esc(so.name)+'</b> only.<small>Your plan'+(k>1?' and other scenarios still use':' still uses')+' the old value.</small></div><button type="button" class="aa-x" data-aa="x" aria-label="Dismiss">×</button></div><div class="aa-body"><div class="aa-acts"><button type="button" class="go" data-aa="promote">Apply to my plan'+(k>1?' and all scenarios':'')+'</button>'+(k>1?'<button type="button" data-aa="choose">Choose which…</button>':'')+'<button type="button" data-aa="stay">Keep it in this scenario</button></div></div>');
       return;
     }
     if(!k) return;
     var p=pref();
     if(p==='all'){ applyAll(pending); show('<div class="aa-top"><span class="aa-ic">'+BRANCH+'</span><div class="aa-tx">Applied <b>'+esc(t)+'</b> to your plan and all '+sc(k)+'.<small>You chose to always apply plan changes to every scenario.</small></div><button type="button" class="aa-x" data-aa="x" aria-label="Dismiss">×</button></div><div class="aa-acts"><button type="button" data-aa="plan">Undo for scenarios</button><button type="button" data-aa="reset">Ask me each time</button></div>'); show._t=setTimeout(hide, 7000); return; }
     if(p==='plan'){ justPlan(pending); return; }
-    show('<div class="aa-top"><span class="aa-ic">'+BRANCH+'</span><div class="aa-tx">You changed <b>'+esc(t)+'</b> on your plan.<small>Apply it to your '+sc(k)+' too, or keep them as they were?</small></div><button type="button" class="aa-x" data-aa="x" aria-label="Dismiss">×</button></div><div class="aa-acts"><button type="button" class="go" data-aa="all">Apply to all '+sc(k)+'</button><button type="button" data-aa="plan">Just my plan</button><label><input type="checkbox" class="aa-rem">Remember my choice</label></div>');
+    show('<div class="aa-top"><span class="aa-ic">'+BRANCH+'</span><div class="aa-tx">You changed <b>'+esc(t)+'</b> on your plan.<small>Apply it to your '+sc(k)+' too, or keep them as they were?</small></div><button type="button" class="aa-x" data-aa="x" aria-label="Dismiss">×</button></div><div class="aa-body"><div class="aa-acts"><button type="button" class="go" data-aa="all">Apply to all '+sc(k)+'</button>'+(k>1?'<button type="button" data-aa="choose">Choose which…</button>':'')+'<button type="button" data-aa="plan">Just my plan</button><label><input type="checkbox" class="aa-rem">Remember my choice</label></div></div>');
   }
   document.addEventListener('click', function(e){ var b=e.target.closest && e.target.closest('.btn-save'); if(!b || b.disabled || b.classList.contains('is-saved') || b.classList.contains('is-saving')) return; var card=b.closest('.edit-card'); var v=view(); if(v!=='plan' && v!=='today') return; var snap=card.cloneNode(true); setTimeout(function(){ afterSave(snap); }, 1100); }, true);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && bar && bar.classList.contains('on')) hide(); });
