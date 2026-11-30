@@ -39239,6 +39239,10 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
 .svc-add button.on .cb{ background:var(--c); }
 .svc-add button.on .cb svg{ opacity:1; }
 .svc-add .n{ margin-left:auto; font-size:13px; color:var(--text-secondary); }
+.svc-embh{ font-size:28px; font-weight:600; letter-spacing:-0.4px; color:var(--ink); margin:0 0 6px; }
+.cc-cmp{ margin-top:44px; padding-top:36px; border-top:1px solid var(--hairline); scroll-margin-top:110px; }
+.cc-cmp:empty{ display:none; }
+.cc-cmp .sv-sub{ margin-bottom:22px; }
 .svc-sel{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:-6px 0 22px; }
 .svc-slot{ display:inline-flex; align-items:center; gap:8px; max-width:260px; font-size:14px; font-weight:600; color:var(--ink); background:#fff; border:1px solid var(--hairline-strong); border-left:4px solid var(--c, #10182C); border-radius:10px; padding:8px 8px 8px 12px; }
 .svc-slot.plan{ border-left-color:#10182C; background:#FAFBFA; padding-right:12px; }
@@ -39428,7 +39432,7 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
   }
   function paint(){
     if(!ensure()) return; var v=get();
-    if(v==='2'){ v='1'; setV('1'); } if(CMP){ ['3','4','5','6','7','8'].forEach(function(k){ page.classList.remove('sv-'+k); }); page.classList.add('sv-c'); tog.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); }); vC(); return; } page.classList.remove('sv-c'); ['3','4','5','6','7','8'].forEach(function(k){ page.classList.toggle('sv-'+k, v===k); });
+    if(v==='2'){ v='1'; setV('1'); } if(CMP && !EMB){ ['3','4','5','6','7','8'].forEach(function(k){ page.classList.remove('sv-'+k); }); page.classList.add('sv-c'); tog.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); }); vC(); return; } page.classList.remove('sv-c'); ['3','4','5','6','7','8'].forEach(function(k){ page.classList.toggle('sv-'+k, v===k); });
     tog.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===v); });
     if(v==='8'){ if(window.__scnCC) window.__scnCC.render(alt); } else if(v==='6') v6(); else if(v==='7') v7(); else if(v==='3') v3(); else if(v==='4') v4(); else if(v==='5') v5();
   }
@@ -39484,7 +39488,7 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
   function onChange(e){ var s=e.target.closest('select[data-k]'); if(!s||!Q) return; Q[s.dataset.k]=+s.value; v3(); var again=alt.querySelector('select[data-k="'+s.dataset.k+'"]'); if(again) again.focus(); }
 
   /* ---------------- full compare ---------------- */
-  var CMP=null, HOST=null;
+  var CMP=null, HOST=null, EMB=false;
   function ALT0(){ return alt; }
   function colOf(o){ return o.id==='__live' ? '#4A99C4' : colorOf(o.id); }
   function vC(){
@@ -39493,7 +39497,7 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
     var list=CMP.map(function(o){ var m=w.metricsFor(Object.assign({ ret:B.ret, ss:B.ss, spend:B.spend, life:B.life, ret_r:B.ret_r }, o.vals), o.moves); return m?{o:o, m:m, col:colOf(o)}:null; }).filter(Boolean);
     var title= list.length===1 ? 'Your plan vs. '+esc(list[0].o.name) : 'Your plan vs. '+list.length+' scenarios';
     var others=w.list().filter(function(it){ return !CMP.some(function(o){ return o.id===it.id; }); });
-    var h='<button type="button" class="sv-back" data-cmpback="1">← Manage scenarios</button><h1>'+title+'</h1><p class="sv-sub">Every number side by side, on the same assumptions. Nothing changes until you choose.</p>';
+    var h= EMB ? '<h2 class="svc-embh">Compare scenarios</h2><p class="sv-sub">Every number side by side with your plan, on the same assumptions.</p>' : '<button type="button" class="sv-back" data-cmpback="1">← Manage scenarios</button><h1>'+title+'</h1><p class="sv-sub">Every number side by side, on the same assumptions. Nothing changes until you choose.</p>';
     h+='<div class="svc-sel"><div class="svc-slot plan"><i style="background:#10182C"></i><span>My Financial Plan</span><small>baseline</small></div><span class="svc-vs">vs</span>'+CMP.map(function(o){ var c=colOf(o); return '<div class="svc-slot" style="--c:'+c+'"><i style="background:'+c+'"></i><span title="'+esc(o.name)+'">'+esc(o.name)+'</span>'+(CMP.length>1?'<button type="button" class="svc-x" data-cmpx="'+o.id+'" aria-label="Remove from compare">×</button>':'')+'</div>'; }).join('')+(others.length?'<div class="svc-more"><button type="button" class="svc-addb" aria-haspopup="true">+ Add to compare</button>'+(others.length>1?'<button type="button" class="svc-addb svc-all" data-cmpall="1">Show all '+(CMP.length+others.length)+'</button>':'')+'<div class="svc-menu" hidden>'+others.map(function(it){ return '<button type="button" data-cmpt="'+it.id+'"><i style="background:'+colorOf(it.id)+'"></i><span>'+esc(it.name)+'</span><small>'+esc(changes(it).slice(0,2).join(' · '))+'</small></button>'; }).join('')+'</div></div>':'')+'</div>';
     /* chart */
     var W=1000,H=340,L=64,R=W-16,T=16,Bm=H-30; var rows=p.rows||[]; var y0=rows[0].y, y1=rows[rows.length-1].y; var hi=0; rows.forEach(function(r){ hi=Math.max(hi,r.bal); }); list.forEach(function(x){ (x.m.rows||[]).forEach(function(r){ hi=Math.max(hi,r.bal); }); }); hi=Math.ceil(hi*1.08/500000)*500000||1;
@@ -39536,7 +39540,7 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
     mvT.forEach(function(t){ h+='<tr><td>'+esc(t)+'</td><td class="same"><b>—</b></td>'+list.map(function(x){ var v=mvVal(x.o,t); return v==null?'<td class="same"><b>—</b></td>':'<td class="chg"><b>'+esc(v)+'</b></td>'; }).join('')+'</tr>'; });
     h+='</tbody></table>';
     /* what each one means */
-    h+='<div class="svc-cards">'+list.map(function(x){ var ch=changes(x.o.id==='__live'?{vals:x.o.vals, moves:x.o.moves}:x.o); var verdict=window.__scnStrip?window.__scnStrip.verdict(x.m,p):''; return '<div class="svc-card" data-cid="'+x.o.id+'"><div class="h"><i style="background:'+x.col+'"></i>'+esc(x.o.name)+'</div><div class="ch">'+ch.map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('')+'</div><p>'+verdict+'</p><div class="a">'+(x.o.id==='__live'?'<a data-cact="keep">Keep it</a>':'<a data-cact="plan">Make this my plan</a><a data-cact="dup">Duplicate</a>')+(list.length>1?'<a class="mute" data-cact="drop">Remove from compare</a>':'')+'</div></div>'; }).join('')+'</div>';
+    if(!EMB) h+='<div class="svc-cards">'+list.map(function(x){ var ch=changes(x.o.id==='__live'?{vals:x.o.vals, moves:x.o.moves}:x.o); var verdict=window.__scnStrip?window.__scnStrip.verdict(x.m,p):''; return '<div class="svc-card" data-cid="'+x.o.id+'"><div class="h"><i style="background:'+x.col+'"></i>'+esc(x.o.name)+'</div><div class="ch">'+ch.map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('')+'</div><p>'+verdict+'</p><div class="a">'+(x.o.id==='__live'?'<a data-cact="keep">Keep it</a>':'<a data-cact="plan">Make this my plan</a><a data-cact="dup">Duplicate</a>')+(list.length>1?'<a class="mute" data-cact="drop">Remove from compare</a>':'')+'</div></div>'; }).join('')+'</div>';
     var first=list[0]&&list[0].o, pname=list.length===1&&first?esc(first.name):'a scenario';
     h+='<div class="svc-promo"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10.5 14.1 12.6 12 19l-2.1-6.4L3.5 10.5l6.4-2.1z"/></svg></span><div class="tx"><b>Make '+pname+' even better</b><span>Fine-tune it with sliders in Optimize, or let Autopilot find the best version for you.</span></div><button type="button" class="go" data-promo="'+(first&&first.id!=='__live'?first.id:'')+'">Optimize '+(list.length===1?'this scenario':'a scenario')+' →</button></div>';
     alt.innerHTML=h;
@@ -39713,8 +39717,12 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
     if(act==='load' && it){ var B2=w.base(); Q=Object.assign({ ret:B2.ret, ss:B2.ss, spend:B2.spend, life:B2.life, ret_r:B2.ret_r }, it.vals); v3(); window.scrollTo(0,0); var pg=document.getElementById('scnPage'); if(pg) pg.scrollTop=0; return; }
   }
   /* repaint whenever Scenarios opens */
-  var wasOpen=false; new MutationObserver(function(){ var on=document.body.classList.contains('scn-open'); if(on && !wasOpen){ Q=null; N7=null; CMP=null; setTimeout(paint, 30); } wasOpen=on; }).observe(document.body, { attributes:true, attributeFilter:['class'] });
-  window.__scnVers={ set:function(v){ CMP=null; setV(String(v)); paint(); }, paint:paint, compareIn:function(host, objs){ HOST=host; CMP=(objs||[]).slice(); vC(); }, compareOut:function(){ HOST=null; }, compareClear:function(){ HOST=null; CMP=null; }, compare:function(objs){ HOST=null; CMP=(objs||[]).slice(); paint(); var pg=document.getElementById('scnPage'); if(pg) pg.scrollTop=0; window.scrollTo(0,0); } };
+  var wasOpen=false; new MutationObserver(function(){ var on=document.body.classList.contains('scn-open'); if(on && !wasOpen){ Q=null; N7=null; CMP=null; EMB=false; HOST=null; setTimeout(paint, 30); } wasOpen=on; }).observe(document.body, { attributes:true, attributeFilter:['class'] });
+  window.__scnVers={ set:function(v){ CMP=null; setV(String(v)); paint(); }, paint:paint, compareIn:function(host, objs){ EMB=false; HOST=host; CMP=(objs||[]).slice(); vC(); }, compareOut:function(){ HOST=null; EMB=false; }, compareClear:function(){ HOST=null; CMP=null; EMB=false; },
+    /* compare lives on Manage scenarios now: drawn under the list, and it keeps its own picks */
+    compareEmbed:function(host, objs){ EMB=true; HOST=host; CMP=(objs||[]).slice(); if(CMP.length) vC(); else host.innerHTML=''; },
+    embedIds:function(){ return EMB && CMP ? CMP.map(function(o){ return o.id; }) : null; },
+    compare:function(objs){ var ids=(objs||[]).map(function(o){ return o.id; }).filter(function(id){ return id!=='__live'; }); EMB=false; HOST=null; CMP=null; if(window.__scnCC && window.__scnCC.pick) window.__scnCC.pick(ids); paint(); setTimeout(function(){ var el=document.querySelector('#scnPage .cc-cmp'); if(el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 120); } };
 })();
 </script>
 <style id="scnOpenMotionCSS">
@@ -39963,6 +39971,7 @@ body.whatif-open.scn-open #scnPage .scn-frame{ margin-top:50px; }
   /* one icon per scenario, picked from its first change */
   var ICO={ ss:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6z"/><path d="M9 12l2.2 2.2L15 10.5"/>', spend:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 15h2"/>', ret:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>', grow:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', other:'<circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="9" r="2.4"/><path d="M6 8.4v7.2M18 11.4c0 3-3 4.2-9.600 5.4"/>' };
   function icoFor(it){ var t=((changes(it)[0]||'')+' '+(it.name||'')).toLowerCase(); var k=/social security|claim/.test(t)?'ss':/spend|budget|lifestyle|lean|generous/.test(t)?'spend':/retire/.test(t)?'ret':/return|market|invest|growth|conservative/.test(t)?'grow':'other'; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICO[k].replace(/(\d)00\b/g,'$1')+'</svg>'; }
+  var CSEL=null, CSEEN={};
   function render(h){
     host=h||host; if(!host) return; var w=W(); if(!w || !w.planMetrics || !w.base()) return; var p=w.planMetrics(); if(!p) return;
     var items=w.list(), B=base();
@@ -39977,7 +39986,7 @@ body.whatif-open.scn-open #scnPage .scn-frame{ margin-top:50px; }
     var x='<button type="button" class="sv-back" data-act="back">← My Plans</button><div class="cc">';
     var nSel=shown.length;
     x+='<div class="cc-bar"><h1>Manage scenarios</h1>'+
-      '<button type="button" class="cc-btn" data-cc="compare"'+(data.length?'':' disabled')+'>Compare '+(data.length>1?'all ':'')+'→</button><button type="button" class="cc-btn go" data-cc="new">+ New scenario</button></div>';
+      '<button type="button" class="cc-btn go" data-cc="new">+ New scenario</button></div>';
     if(!data.length){ x+='<div class="cc-empty">No scenarios yet. Start with one of these, or make your own.</div>'; }
     else {
       x+='<table class="cc-tbl"><tbody>';
@@ -39990,8 +39999,16 @@ body.whatif-open.scn-open #scnPage .scn-frame{ margin-top:50px; }
       x+='</tbody></table>';
     }
     x+='<div class="cc-starts"><span>Quick start:</span>'+STARTS.map(function(s,i){ return '<button type="button" data-cc="start" data-i="'+i+'">'+s[0]+'</button>'; }).join('')+'</div>';
+    if(data.length) x+='<div class="cc-cmp"></div>';
     x+='</div>';
+    /* compare, under the list: remembers which scenarios are showing; new ones join in */
+    var sv=window.__scnVers, live=sv && sv.embedIds && sv.embedIds(); if(live) CSEL=live;
+    var ids=items.map(function(it){ return it.id; });
+    if(CSEL){ CSEL=CSEL.filter(function(id){ return ids.indexOf(id)>=0; }); ids.forEach(function(id){ if(!CSEEN[id] && CSEL.indexOf(id)<0) CSEL.push(id); }); }
+    if(!CSEL || !CSEL.length) CSEL=ids.slice(0,3);
+    ids.forEach(function(id){ CSEEN[id]=1; });
     host.innerHTML=x; if(ANIM){ ANIM=false; var cc0=host.querySelector('.cc'); if(cc0) cc0.classList.add('cc-in'); }
+    var ce=host.querySelector('.cc-cmp'); if(ce && sv && sv.compareEmbed) sv.compareEmbed(ce, CSEL.map(function(id){ return items.filter(function(it){ return it.id===id; })[0]; }).filter(Boolean));
     if(!host._cc){ host.addEventListener('input', onInput); host.addEventListener('submit', onSubmit); host._cc=true; host.addEventListener('click', onClick); host.addEventListener('change', onChange); host.addEventListener('keydown', onKey); host.addEventListener('focusout', onBlur); }
   }
   /* ---------- New scenario, right here on the page: name, the basics, then life events ---------- */
@@ -40134,7 +40151,7 @@ body.whatif-open.scn-open #scnPage .scn-frame{ margin-top:50px; }
     var ed=b.closest('.row-editor'), row=ed && ed.previousElementSibling; if(!row || !row.classList.contains('pe-top')) return;
     var n=0, t=setInterval(function(){ n++; if(n>60){ clearInterval(t); return; } if(document.body.contains(row) || document.body.contains(ed)) return; clearInterval(t); setTimeout(function(){ if(!document.querySelector('#events-block .row-editor')) window.__openEventEditor(); }, 250); }, 150);
   }, true);
-  window.__scnCC={ render:render, manage:mOpen };
+  window.__scnCC={ render:render, manage:mOpen, pick:function(ids){ if(ids && ids.length){ CSEL=ids.slice(); if(window.__scnVers && window.__scnVers.compareClear) window.__scnVers.compareClear(); } } };
 })();
 </script>
 <!-- ===== Scenarios and edits: say where a change lands, and let plan changes apply to all ===== -->
@@ -40536,7 +40553,28 @@ body.whatif-solid.scn-open #scnPage .scn-frame{ margin-top:82px; }
 <!-- ===== My Plans rail: plan + scenarios as one dropdown ===== -->
 <style id="planDDCSS">
 .plan-select.has-dd{ position:relative; }
-.plan-select.has-dd > .plan-row.wi-row{ display:none !important; }
+.plan-select.has-dd > .plan-row.wi-row, .plan-select.has-dd > .plan-row[data-plan="b"]{ display:none !important; }
+/* one dropdown: plan, scenarios, and Manage scenarios */
+.pdd-wrap .ps-btn{ margin-left:0 !important; width:100% !important; gap:10px !important; padding:11px 12px 11px 14px; color:var(--ink); font-weight:600; font-size:15px; }
+.pdd-wrap .ps-btn .ud{ flex:none; width:16px; height:16px; color:var(--text-secondary); }
+.pdd-wrap .ps-btn.is-scn{ border-color:#2F6F93; }
+.pdd-wrap .ps-btn:not(.is-scn){ font-weight:500; color:var(--text-secondary); }
+.layout > .side:has(.ps-menu.on), .side:has(.ps-menu.on){ z-index:200 !important; overflow:visible !important; }
+.layout > .side:has(.ps-menu.on) *:has(.ps-menu.on){ overflow:visible !important; }
+.pdd-wrap .ps-menu{ left:0 !important; right:auto !important; width:300px; max-width:calc(100vw - 48px); padding:6px; border-radius:14px; z-index:120; }
+.pdd-wrap .ps-menu .hd{ font-size:12.5px; font-weight:500; color:var(--text-secondary); padding:8px 10px 6px; }
+.pdd-wrap .ps-menu button{ padding:10px 10px !important; gap:10px !important; font-size:15px; font-weight:400; border-radius:10px; }
+.pdd-wrap .ps-menu button .ck{ flex:none; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; }
+.pdd-wrap .ps-menu button .ck svg{ width:11px; height:11px; opacity:0; }
+.pdd-wrap .ps-menu button.on{ background:#EEF6F1; font-weight:600; }
+.pdd-wrap .ps-menu button.on .ck{ background:var(--green-cta); }
+.pdd-wrap .ps-menu button.on .ck svg{ opacity:1; }
+.pdd-wrap .ps-menu button .tag{ flex:none; font-size:12px; font-weight:600; color:var(--green-cta); background:#E3F1EA; border-radius:999px; padding:2px 8px; }
+.pdd-wrap .ps-menu button.on .tag{ background:#fff; }
+.pdd-wrap .ps-menu .sep{ height:1px; background:var(--hairline); margin:6px 0; }
+.pdd-wrap .ps-menu button.man{ color:var(--ink); font-weight:600; }
+.pdd-wrap .ps-menu button.man svg{ width:18px; height:18px; flex:none; color:var(--text-secondary); }
+.pdd-wrap .ps-menu button.man small{ flex:none; font-size:13px; font-weight:400; color:var(--text-secondary); }
 .plan-select.has-dd .pdd-wrap{ position:relative; margin:6px 0 6px; order:100; }
 .plan-select.has-dd .pdd-wrap[hidden]{ display:none; }
 .ps-btn{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; font-size:15px; font-weight:500; color:var(--text-secondary); background:#fff; border:1px solid var(--hairline-strong); border-radius:12px; padding:10px 12px; cursor:pointer; }
@@ -40587,16 +40625,20 @@ body.whatif-solid.scn-open #scnPage .scn-frame{ margin-top:82px; }
       menu=document.createElement('div'); menu.className='ps-menu'; menu.setAttribute('role','listbox'); wrap.appendChild(menu);
       btn.addEventListener('click', function(e){ e.stopPropagation(); var on=!menu.classList.contains('on'); menu.classList.toggle('on', on); btn.setAttribute('aria-expanded', on); });
       menu.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; e.stopPropagation(); menu.classList.remove('on'); btn.setAttribute('aria-expanded','false');
-        var t=[].slice.call(ps.querySelectorAll(':scope > .plan-row.wi-row')).filter(function(r){ return r.dataset.wi===b.dataset.go; })[0]; if(t) t.click(); });
+        var t= b.dataset.go==='__plan' ? ps.querySelector(':scope > .plan-row[data-plan="financial"]') : b.dataset.go==='__manage' ? ps.querySelector(':scope > .plan-row[data-plan="b"]') : [].slice.call(ps.querySelectorAll(':scope > .plan-row.wi-row')).filter(function(r){ return r.dataset.wi===b.dataset.go; })[0]; if(t) t.click(); });
       document.addEventListener('click', function(e){ if(!wrap.contains(e.target)){ menu.classList.remove('on'); btn.setAttribute('aria-expanded','false'); } });
       document.addEventListener('keydown', function(e){ if(e.key==='Escape' && menu.classList.contains('on')){ menu.classList.remove('on'); btn.setAttribute('aria-expanded','false'); btn.focus(); } });
     } else if(wrap.previousElementSibling!==plan){ plan.after(wrap); }
     btn=wrap.querySelector('.ps-btn'); menu=wrap.querySelector('.ps-menu');
-    wrap.hidden=!scns.length;
+    wrap.hidden=false;
     if(ps._sig===sig) return; ps._sig=sig;
     btn.classList.toggle('is-scn', !!cur);
-    btn.innerHTML='<i class="dot"></i><span class="lbl">'+(cur?esc(curName):'Scenarios ('+scns.length+')')+'</span><span class="car">▾</span>';
-    var h=scns.map(function(r){ var on=r===cur; return '<button type="button" role="option" data-go="'+r.dataset.wi+'" class="is-scn'+(on?' on':'')+'"><i class="dot"></i><span>'+esc(r.querySelector('.plan-row-label').textContent)+'</span></button>'; }).join('');
+    var CK='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>';
+    btn.innerHTML='<span class="lbl">'+(cur?esc(curName):'Scenarios'+(scns.length?' ('+scns.length+')':''))+'</span><svg class="ud" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6L8 2.8 11.500 6M4.5 10L8 13.200 11.500 10"/></svg>'.replace(/\.(\d)00/g,'.$1');
+    var h='<div class="hd">Scenarios</div>';
+    if(!scns.length) h='';
+    h+=scns.map(function(r){ var on=r===cur; return '<button type="button" role="option" data-go="'+r.dataset.wi+'" class="is-scn'+(on?' on':'')+'"><i class="ck">'+CK+'</i><span>'+esc(r.querySelector('.plan-row-label').textContent)+'</span></button>'; }).join('');
+    if(man) h+=(scns.length?'<div class="sep"></div>':'')+'<button type="button" class="man" data-go="__manage">'+SL+'<span>Manage scenarios</span></button>';
     menu.innerHTML=h;
   }
   function run(){ document.querySelectorAll('.plan-select').forEach(build); }
