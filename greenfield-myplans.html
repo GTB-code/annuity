@@ -40562,6 +40562,9 @@ body.whatif-solid.scn-open #scnPage .scn-frame{ margin-top:82px; }
 .layout > .side:has(.ps-menu.on), .side:has(.ps-menu.on){ z-index:200 !important; overflow:visible !important; }
 .layout > .side:has(.ps-menu.on) *:has(.ps-menu.on){ overflow:visible !important; }
 .pdd-wrap .ps-menu{ left:0 !important; right:auto !important; width:300px; max-width:calc(100vw - 48px); padding:6px; border-radius:14px; z-index:120; }
+.pdd-wrap .ps-menu{ max-height:none !important; overflow:visible !important; }
+/* the list only scrolls if it would run off the screen; Manage scenarios always stays in view */
+.pdd-wrap .ps-menu .ps-list{ overflow-y:auto; overscroll-behavior:contain; }
 .pdd-wrap .ps-menu .hd{ font-size:12.5px; font-weight:500; color:var(--text-secondary); padding:8px 10px 6px; }
 .pdd-wrap .ps-menu button{ padding:10px 10px !important; gap:10px !important; font-size:15px; font-weight:400; border-radius:10px; }
 .pdd-wrap .ps-menu button .ck{ flex:none; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; }
@@ -40623,7 +40626,7 @@ body.whatif-solid.scn-open #scnPage .scn-frame{ margin-top:82px; }
     if(!wrap){ wrap=document.createElement('div'); wrap.className='pdd-wrap'; plan.after(wrap); ps.classList.add('has-dd');
       btn=document.createElement('button'); btn.type='button'; btn.className='ps-btn'; btn.setAttribute('aria-haspopup','listbox'); btn.setAttribute('aria-expanded','false'); wrap.appendChild(btn);
       menu=document.createElement('div'); menu.className='ps-menu'; menu.setAttribute('role','listbox'); wrap.appendChild(menu);
-      btn.addEventListener('click', function(e){ e.stopPropagation(); var on=!menu.classList.contains('on'); menu.classList.toggle('on', on); btn.setAttribute('aria-expanded', on); });
+      btn.addEventListener('click', function(e){ e.stopPropagation(); var on=!menu.classList.contains('on'); menu.classList.toggle('on', on); btn.setAttribute('aria-expanded', on); if(on){ var l=menu.querySelector('.ps-list'); if(l){ l.style.maxHeight=''; var over=menu.getBoundingClientRect().bottom-(window.innerHeight-16); if(over>0) l.style.maxHeight=Math.max(120, l.getBoundingClientRect().height-over)+'px'; } } });
       menu.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; e.stopPropagation(); menu.classList.remove('on'); btn.setAttribute('aria-expanded','false');
         var t= b.dataset.go==='__plan' ? ps.querySelector(':scope > .plan-row[data-plan="financial"]') : b.dataset.go==='__manage' ? ps.querySelector(':scope > .plan-row[data-plan="b"]') : [].slice.call(ps.querySelectorAll(':scope > .plan-row.wi-row')).filter(function(r){ return r.dataset.wi===b.dataset.go; })[0]; if(t) t.click(); });
       document.addEventListener('click', function(e){ if(!wrap.contains(e.target)){ menu.classList.remove('on'); btn.setAttribute('aria-expanded','false'); } });
@@ -40637,7 +40640,7 @@ body.whatif-solid.scn-open #scnPage .scn-frame{ margin-top:82px; }
     btn.innerHTML='<span class="lbl">'+(cur?esc(curName):'Scenarios'+(scns.length?' ('+scns.length+')':''))+'</span><svg class="ud" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6L8 2.8 11.500 6M4.5 10L8 13.200 11.500 10"/></svg>'.replace(/\.(\d)00/g,'.$1');
     var h='<div class="hd">Scenarios</div>';
     if(!scns.length) h='';
-    h+=scns.map(function(r){ var on=r===cur; return '<button type="button" role="option" data-go="'+r.dataset.wi+'" class="is-scn'+(on?' on':'')+'"><i class="ck">'+CK+'</i><span>'+esc(r.querySelector('.plan-row-label').textContent)+'</span></button>'; }).join('');
+    h+='<div class="ps-list">'+scns.map(function(r){ var on=r===cur; return '<button type="button" role="option" data-go="'+r.dataset.wi+'" class="is-scn'+(on?' on':'')+'"><i class="ck">'+CK+'</i><span>'+esc(r.querySelector('.plan-row-label').textContent)+'</span></button>'; }).join('')+'</div>';
     if(man) h+=(scns.length?'<div class="sep"></div>':'')+'<button type="button" class="man" data-go="__manage">'+SL+'<span>Manage scenarios</span></button>';
     menu.innerHTML=h;
   }
