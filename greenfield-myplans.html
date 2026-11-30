@@ -10614,7 +10614,7 @@ document.addEventListener('click', function(e){
     const sideH1 = document.querySelector('[data-page="plan"] .side h1');
     if(sideH1){ const t=sideH1.querySelector('.side-top-t'); (t||sideH1).textContent = (view==='today') ? 'My Money' : 'My Plans'; }
     const moneyLbl = document.getElementById('myMoneyLabel');
-    if(moneyLbl){ const mt=moneyLbl.querySelector('.grp-t'); (mt||moneyLbl).textContent = (view==='today') ? 'Today’s balances' : 'Future Events'; }
+    if(moneyLbl){ const mt=moneyLbl.querySelector('.grp-t'); (mt||moneyLbl).textContent = (view==='today') ? 'Today’s balances' : 'Plan Inputs'; }
     modeLinks.forEach(a=>a.classList.remove('active'));
     if(clickedLink && clickedLink.matches && clickedLink.matches('.topnav nav.modes a')){
       clickedLink.classList.add('active');
@@ -30460,7 +30460,7 @@ body.pm-open .dock{ display:none !important; }
     return { chart:chart, legend:legend, table:table, explain:explain, count:function(){ return list().length; } };
   })();
   PM.register('assets',{
-    crumb:'Future Events · Assets',
+    crumb:'Plan Inputs · Assets',
     title:'Future Rates',
     titleFor:function(){ return 'Future Rates'; },
     views:[{id:'bar',label:'Bar'},{id:'area',label:'Area'},{id:'rates',label:'Rates'}],
@@ -33497,7 +33497,9 @@ body.whatif-solid::after{ content:''; position:fixed; inset:0; border:3px solid 
   window.addEventListener('resize', fit);
   /* the numbers on other pages follow the shadow, and come back when it goes */
   var ORIG=new Map();
-  function setTxt(sel, val){ document.querySelectorAll(sel).forEach(function(el){ if(!ORIG.has(el)) ORIG.set(el, el.textContent); el.textContent=val; el.classList.add('wi-shadowed'); }); }
+  /* read the number without the rolling-digit overlay that sits inside it mid-animation */
+  function cleanTxt(el){ if(!el.querySelector('[aria-hidden="true"]')) return el.textContent; var c=el.cloneNode(true); c.querySelectorAll('[aria-hidden="true"]').forEach(function(x){ x.remove(); }); return c.textContent; }
+  function setTxt(sel, val){ document.querySelectorAll(sel).forEach(function(el){ if(!ORIG.has(el)) ORIG.set(el, cleanTxt(el)); el.textContent=val; el.classList.add('wi-shadowed'); }); }
   function reflect(){
     if(!W.open){ ORIG.forEach(function(v,el){ el.textContent=v; el.classList.remove('wi-shadowed'); }); ORIG.clear(); document.querySelectorAll('.sbox .meter > i').forEach(function(i){ if(i.dataset.wiW){ i.style.width=i.dataset.wiW; delete i.dataset.wiW; } }); return; }
     var m=metrics(); if(!m) return;
@@ -36787,7 +36789,7 @@ PAGES["trust"]=function(){
   function fmt(v){ return usd(Math.round(v)); }
   function fmtK(v){ return v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v); }
   PM.register('spend',{
-    crumb:'Future Events · Life Events',
+    crumb:'Plan Inputs · Life Events',
     title:'What life costs',
     titleFor:function(){ return 'What life costs, year by year'; },
     views:[{id:'line',label:'Line'},{id:'stack',label:'By category'},{id:'moves',label:'What moves it'}],
