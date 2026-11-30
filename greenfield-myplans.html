@@ -39240,7 +39240,7 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
 .svc-add button.on .cb svg{ opacity:1; }
 .svc-add .n{ margin-left:auto; font-size:13px; color:var(--text-secondary); }
 .svc-embh{ font-size:28px; font-weight:600; letter-spacing:-0.4px; color:var(--ink); margin:0 0 6px; }
-.cc-cmp{ margin-top:44px; padding-top:36px; border-top:1px solid var(--hairline); scroll-margin-top:110px; }
+.cc-cmp{ margin-top:48px; padding-top:0; border-top:0; scroll-margin-top:110px; }
 .cc-cmp:empty{ display:none; }
 .cc-cmp .sv-sub{ margin-bottom:22px; }
 .svc-sel{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:-6px 0 22px; }
@@ -39256,6 +39256,18 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
 .svc-addb{ font:inherit; font-size:14px; font-weight:600; color:var(--green-cta); background:none; border:1.5px dashed #9FD2B9; border-radius:10px; padding:8px 14px; cursor:pointer; }
 .svc-addb:hover{ border-color:var(--green-cta); background:#F5FBF8; }
 .svc-addb.svc-all{ margin-left:8px; border-style:solid; border-color:var(--hairline-strong); color:var(--ink); }
+/* compare chips: plain pills with a colour dot, matching the chart legend */
+.svc-sel{ gap:8px; margin:0 0 20px; }
+.svc-slot{ height:38px; box-sizing:border-box; gap:9px; max-width:280px; font-size:14.5px; font-weight:500; background:#fff; border:1px solid var(--hairline-strong); border-left:1px solid var(--hairline-strong); border-radius:999px; padding:0 6px 0 14px; }
+.svc-slot.plan{ background:#fff; border-left-color:var(--hairline-strong); padding-right:16px; }
+.svc-slot i{ display:block; flex:none; width:9px; height:9px; border-radius:50%; }
+.svc-slot small, .svc-vs{ display:none; }
+.svc-slot:not(.plan):not(:has(.svc-x)){ padding-right:16px; }
+.svc-x{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; padding:0; font-size:17px; color:#8A91A0; }
+.svc-x:hover{ background:#F0F2F4; color:var(--ink); }
+.svc-addb{ height:38px; box-sizing:border-box; border-radius:999px; padding:0 16px; font-size:14.5px; border:1px dashed #9FD2B9; }
+.svc-addb.svc-all{ margin-left:8px; }
+/* Optimize keeps its own selector row hidden; nothing to do there */
 .svc-menu{ position:absolute; top:calc(100% + 6px); left:0; z-index:9; background:#fff; border:1px solid var(--hairline-strong); border-radius:12px; padding:6px; min-width:300px; }
 .svc-menu[hidden]{ display:none; }
 .svc-menu button{ display:grid; grid-template-columns:10px 1fr; column-gap:10px; align-items:center; width:100%; text-align:left; font:inherit; background:none; border:0; border-radius:8px; padding:9px 10px; cursor:pointer; }
@@ -39278,7 +39290,20 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
 .svc-tbl td small.pos{ color:var(--green-cta); } .svc-tbl td small.neg{ color:#B42318; }
 .svc-tbl tr.sep td{ border-top:1px solid var(--hairline-strong); }
 .svc-sumh{ font-size:20px; font-weight:600; letter-spacing:-0.2px; color:var(--ink); margin:34px 0 0; }
-.svc-tbl.svc-sum{ margin-top:14px; }
+.svc-tbl.svc-sum{ margin-top:12px; table-layout:fixed; }
+.svc-tbl.svc-sum th:first-child, .svc-tbl.svc-sum td:first-child{ width:24%; }
+.svc-tbl.svc-sum th{ white-space:normal; padding-bottom:12px; vertical-align:top; line-height:1.3; }
+/* column names: a colour bar on top, then the name on up to two lines, so long names stay tidy */
+.svc-tbl.svc-sum th i{ display:block; width:22px; height:4px; border-radius:2px; margin:0 0 8px auto; }
+.svc-tbl.svc-sum th .hn{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; text-wrap:balance; }
+.svc-tbl.svc-sum th:first-child, .svc-tbl.svc-sum td:first-child{ width:20% !important; }
+.svc-tbl.svc-sum td{ white-space:normal; overflow-wrap:anywhere; }
+.svc-tbl.svc-sum tbody tr:first-child td{ border-top:1px solid var(--hairline-strong); }
+/* each group: its title first, then the table with its own column names */
+.svc-grph{ margin-top:26px; }
+.svc-sumh + .svc-grph{ margin-top:16px; }
+.svc-grph b{ font-size:16px; font-weight:600; color:var(--ink); }
+.svc-grph span{ font-size:13.5px; color:var(--text-secondary); margin-left:10px; }
 .svc-tbl tr.grp td{ border-top:0; padding:22px 0 8px; text-align:left; white-space:normal; }
 .svc-tbl tr.grp:first-child td{ padding-top:4px; }
 .svc-tbl tr.grp td b{ font-size:15px; font-weight:600; color:var(--ink); }
@@ -39534,8 +39559,8 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
     function mvVal(o,t){ var r=null; Object.keys(o.moves||{}).forEach(function(id){ var q=mvParts(o.moves[id]); if(q[0]===t) r=q[1]; }); return r; }
     var pv={ ret:B.ret, ss:B.ss, spend:B.spend, life:B.life, ret_r:B.ret_r };
     var NC=list.length+2;
-    h+='<h3 class="svc-sumh">Summary of changes</h3><table class="svc-tbl svc-sum"><thead><tr><th></th><th><i style="background:#10182C"></i>My Financial Plan</th>'+list.map(function(x){ return '<th><i style="background:'+x.col+'"></i>'+esc(x.o.name)+'</th>'; }).join('')+'</tr></thead><tbody>';
-    var sep=false; rowsT.forEach(function(r){ if(r[0]==='sep'){ sep=true; return; } if(r[0]==='grp'){ h+='<tr class="grp"><td colspan="'+NC+'"><b>'+r[1]+'</b><span>'+r[2]+'</span></td></tr>'; return; } var vv=function(o){ return Object.assign({}, pv, o.vals||{}); };
+    var TOPEN=false; h+='<h3 class="svc-sumh">Summary of changes</h3>'; var THEAD='<table class="svc-tbl svc-sum"><thead><tr><th></th><th><i style="background:#10182C"></i><span class="hn">My Financial Plan</span></th>'+list.map(function(x){ return '<th title="'+esc(x.o.name)+'"><i style="background:'+x.col+'"></i><span class="hn">'+esc(x.o.name)+'</span></th>'; }).join('')+'</tr></thead><tbody>';
+    var sep=false; rowsT.forEach(function(r){ if(r[0]==='sep'){ sep=true; return; } if(r[0]==='grp'){ h+=(TOPEN?'</tbody></table>':'')+'<div class="svc-grph"><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'+THEAD; TOPEN=true; return; } var vv=function(o){ return Object.assign({}, pv, o.vals||{}); };
       h+='<tr'+(sep?' class="sep"':'')+'><td>'+r[0]+'</td><td><b>'+r[1](p,p.rows,pv)+'</b></td>'+list.map(function(x){ var v=vv(x.o), same=r[3] && v[r[3]]===pv[r[3]]; return '<td'+(r[3]?(same?' class="same"':' class="chg"'):'')+'><b>'+r[1](x.m,x.m.rows,v)+'</b>'+r[2](x.m,x.m.rows,v)+'</td>'; }).join('')+'</tr>'; sep=false; });
     mvT.forEach(function(t){ h+='<tr><td>'+esc(t)+'</td><td class="same"><b>—</b></td>'+list.map(function(x){ var v=mvVal(x.o,t); return v==null?'<td class="same"><b>—</b></td>':'<td class="chg"><b>'+esc(v)+'</b></td>'; }).join('')+'</tr>'; });
     h+='</tbody></table>';
@@ -39987,7 +40012,7 @@ body.whatif-open.scn-open #scnPage .scn-frame{ margin-top:50px; }
     var nSel=shown.length;
     x+='<div class="cc-bar"><h1>Manage scenarios</h1>'+
       '<button type="button" class="cc-btn go" data-cc="new">+ New scenario</button></div>';
-    if(!data.length){ x+='<div class="cc-empty">No scenarios yet. Start with one of these, or make your own.</div>'; }
+    if(!data.length){ x+='<div class="cc-empty">No scenarios yet. Choose + New scenario to make your first one.</div>'; }
     else {
       x+='<table class="cc-tbl"><tbody>';
       sorted.forEach(function(r){ var id=r.it.id, on=!!SHOW[id];
@@ -39998,7 +40023,6 @@ body.whatif-open.scn-open #scnPage .scn-frame{ margin-top:50px; }
           '<td>'+acts+'</td></tr>'; });
       x+='</tbody></table>';
     }
-    x+='<div class="cc-starts"><span>Quick start:</span>'+STARTS.map(function(s,i){ return '<button type="button" data-cc="start" data-i="'+i+'">'+s[0]+'</button>'; }).join('')+'</div>';
     if(data.length) x+='<div class="cc-cmp"></div>';
     x+='</div>';
     /* compare, under the list: remembers which scenarios are showing; new ones join in */
