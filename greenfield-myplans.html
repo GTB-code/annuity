@@ -96,7 +96,7 @@ nav.modes a.active .ic{opacity:1;}
 
 .layout{
   display:grid;
-  grid-template-columns:200px minmax(0,620px) 1fr;
+  grid-template-columns:200px minmax(0,670px) 1fr;
   gap:var(--s-8);
   max-width:1180px; margin:0 auto; padding:calc(73px + var(--s-6)) var(--s-8) 160px;
   align-items:start;
@@ -569,7 +569,7 @@ nav.modes a.active .ic{opacity:1;}
 }
 .dock-inner{
   max-width:1180px; margin:0 auto; padding:0 var(--s-8);   /* matches .layout's internal padding so columns align */
-  display:grid; grid-template-columns:200px minmax(0,620px) 1fr; gap:var(--s-8);
+  display:grid; grid-template-columns:200px minmax(0,670px) 1fr; gap:var(--s-8);
 }
 @media (max-width:1080px){ .dock-inner{grid-template-columns:180px minmax(0,1fr);} }
 /* The global Ask bar drives the Boldin AI rail, which only exists on the main plan pages.
@@ -14260,7 +14260,7 @@ body.story-open{ overflow:hidden; }
 <!-- SUMMARY-TWO BEGIN: the Summary graph opens its own two-column view -->
 <style id="sum2CSS">
 /* the summary sits in the app's own shell: left nav, 620 centre, the route in the rail */
-.layout.page.sum-layout{ display:none; grid-template-columns:200px minmax(0,620px) minmax(0,1fr);
+.layout.page.sum-layout{ display:none; grid-template-columns:200px minmax(0,670px) minmax(0,1fr);
   max-width:1180px; margin:0 auto; gap:var(--s-8); align-items:start;
   padding:calc(73px + var(--s-4)) var(--s-8) 120px; }
 body.sum-open .layout.page.sum-layout{ display:grid; }
@@ -17064,7 +17064,7 @@ body.ai-fullscreen{ overflow:hidden; }
 body.ai-fullscreen .topnav{ pointer-events:auto; z-index:210; }
 body.ai-fullscreen .topnav nav.modes{ opacity:1; transform:none; pointer-events:auto; }
 body.ai-fullscreen .layout{ grid-template-columns:0px minmax(0,0px) 1fr; gap:0; }
-body.ai-fullscreen .dock .dock-inner{ grid-template-columns:200px minmax(0,620px) 232px; }
+body.ai-fullscreen .dock .dock-inner{ grid-template-columns:200px minmax(0,670px) 232px; }
 body.ai-fullscreen .layout .center, body.ai-fullscreen .side{ opacity:0; pointer-events:none; }
 body.ai-fullscreen .layout .center{ overflow:hidden; }
 @media (prefers-reduced-motion: no-preference){
@@ -17073,7 +17073,7 @@ body.ai-fullscreen .layout .center{ overflow:hidden; }
 body.ai-fullscreen .dock .askbar{ grid-column:2; justify-self:stretch; width:auto; max-width:none; margin:0 28px; }   /* matches the thread column inset above */
 /* fullscreen: a framed workspace — header bar spanning all columns, then three aligned panels */
 body.ai-fullscreen .rail-ai-host{ display:grid;
-  grid-template-columns:200px minmax(0,620px) 232px;
+  grid-template-columns:200px minmax(0,670px) 232px;
   grid-template-rows:auto 1fr;
   column-gap:32px; row-gap:26px; align-items:start; justify-content:start;
   width:100%; max-width:1116px; margin:0 auto; }
@@ -21896,7 +21896,7 @@ body.tri-cols.graph-expanded.ai-expanded .side-mini-tg{ display:none; }
    app-chrome rules are dropped - the shell already owns those - and every
    remaining selector is prefixed with .adv-page so its .side/.center/.card
    definitions cannot reach the rest of the app. */
-.layout.adv-page{ grid-template-columns:200px minmax(0,620px) 1fr; padding-bottom:160px; }
+.layout.adv-page{ grid-template-columns:200px minmax(0,670px) 1fr; padding-bottom:160px; }
 /* the rail carries overview context, so it steps aside on the flow and the workspace */
 .adv-page .adv-rail{ display:none; }
 .adv-page:has(#vOverview.on) .adv-rail{ display:block; }
@@ -23872,7 +23872,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
 <!-- ADV-DOC BEGIN: the plan document takes the whole centre column, its notes move to the real rail -->
 <style id="advDocCSS">
 /* the app's own column widths — the rail min is pinned so its content can't push the centre */
-.layout.adv-page:has(#vWorkspace.on){ grid-template-columns:200px minmax(0,620px) minmax(0,1fr); }
+.layout.adv-page:has(#vWorkspace.on){ grid-template-columns:200px minmax(0,670px) minmax(0,1fr); }
 .adv-page:has(#vWorkspace.on .wpane[data-pane="doc"].on) .adv-rail{ display:block; }
 .adv-page:has(#vWorkspace.on .wpane[data-pane="doc"].on) #advCtx{ display:none; }
 .adv-page:has(#vWorkspace.on .wpane[data-pane="doc"].on) #docRail{ display:block; }
@@ -40675,7 +40675,7 @@ body.whatif-solid.scn-open #scnPage .scn-frame{ margin-top:82px; }
 </script>
 <!-- ===== right rail +50px on every page ===== -->
 <style>
-.layout, .dock .dock-inner{ grid-template-columns:200px minmax(0,620px) 1fr; }
+.layout, .dock .dock-inner{ grid-template-columns:200px minmax(0,670px) 1fr; }
 .hm-page .grid2, body.bai-open .hm-page .grid2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) 410px !important; }
 .hm-page .bai-col .bai, body.bai-open .hm-page .bai-col .bai{ width:410px; }
 .hm-page .bai-col .bai{ width:410px; }
