@@ -120,6 +120,7 @@ nav.modes a.active .ic{opacity:1;}
 .plan-box > span{width:0; height:0; border-radius:2px; background:var(--green-cta);
   transition:width var(--dur-fast), height var(--dur-fast);}
 .plan-row[aria-checked="true"] .plan-box{border-color:var(--green-cta);}
+.plan-row[data-plan="financial"] .plan-box{display:none;}
 .plan-row[aria-checked="true"] .plan-box > span{width:8px; height:8px;}
 .plan-row[aria-checked="true"] .plan-row-label{color:var(--text-primary); font-weight:600;}
 .plan-row-label{font-size:15px;}
@@ -3256,7 +3257,7 @@ body.ai-expanded .bmf-pills{ gap:14px; }
 
 /* subtle status dot on the left of each nav item (softer take on the vault indicator) */
 .side li{ gap:0; }
-.side .nav-dot{ width:6px; height:6px; border-radius:999px; flex:none; margin-right:14px;
+.side .nav-dot{ display:none; width:6px; height:6px; border-radius:999px; flex:none; margin-right:14px;
   border:1px solid #D3D6DC; background:transparent;
   transition:background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
 .side .nav-dot.done{ background:#9FDFC6; border-color:#9FDFC6; }   /* muted mint, not the full CTA green */
@@ -19726,7 +19727,7 @@ body[data-view="plan"] #sideNav .nav-more{ display:flex; }
 #sideNav.in-shut .nav-more[data-more="in"], #sideNav.out-shut .nav-more[data-more="out"]{ display:none !important; }
 body[data-view="plan"] #sideNav.in-clipped [data-grp="in"].nav-extra,
 body[data-view="plan"] #sideNav.out-clipped [data-grp="out"].nav-extra{ display:none; }
-.nav-more{ align-items:center; gap:6px; margin:2px 0 0; padding:7px 12px 7px 30px;
+.nav-more{ align-items:center; gap:6px; margin:2px 0 0; padding:7px 12px 7px 8px;
   font-size:15px; font-weight:500; color:var(--text-secondary); background:none; border:0;
   font-family:inherit; text-align:left; border-radius:10px; cursor:pointer; width:100%;
   transition:background var(--dur-fast) var(--ease-out), color var(--dur-fast); }
@@ -21521,7 +21522,7 @@ body.prism-mini .side{ width:64px; }
   color:#8A90A0; cursor:pointer; padding:0; transition:background var(--dur-fast), color var(--dur-fast); }
 .side-mini-tg:hover{ background:#F6F7F8; color:var(--ink); }
 .side-mini-tg svg{ width:17px; height:17px; }
-body.graph-expanded .side .side-mini-tg{ display:flex; }
+body.graph-expanded .side .side-mini-tg{ display:none; }
 body.prism-mini #sideNav{ margin-top:0; }
 body.prism-mini .side #sideNav > ul:first-of-type{ margin-top:0; }
 body.prism-mini .side-mini-tg svg{ transform:scaleX(-1); }
@@ -21706,7 +21707,7 @@ body.tri-cols.graph-expanded.ai-expanded .side-mini-tg{ display:none; }
     var prism=c.contains('graph-expanded') && railReady();
     /* the three panel view has no room for labels: the mini rail is the only option there */
     var forced = prism && c.contains('tri-cols') && c.contains('ai-expanded');
-    var mini = prism && (manual===null ? true : manual);   /* the three panel view folds the rail to one control, and it opens again on request */
+    var mini = false;   /* the icon view is retired: the rail keeps its labels with Prism open */   /* the three panel view folds the rail to one control, and it opens again on request */
     c.toggle('prism-mini', mini);
     syncToggles();
     if(!prism) manual=null;
@@ -25752,7 +25753,7 @@ body.tri-cols .tri-right{ padding-left:20px; }
 /* the rail: one round control while folded, the full rail when opened */
 body.tri-cols.graph-expanded.ai-expanded.prism-mini .side{ left:max(32px, 50% - 558px); width:64px; min-width:64px; overflow:visible; }
 body.tri-cols.graph-expanded.ai-expanded.prism-mini .side > :not(.side-mini-tg){ display:none !important; }
-body.tri-cols.graph-expanded.ai-expanded .side .side-mini-tg{ display:flex; width:44px; height:44px; border-radius:50%; border:1px solid var(--hairline-strong); margin:0 0 var(--s-4) 10px; color:var(--ink); }
+body.tri-cols.graph-expanded.ai-expanded .side .side-mini-tg{ display:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--hairline-strong); margin:0 0 var(--s-4) 10px; color:var(--ink); }
 body.tri-cols.graph-expanded.ai-expanded .side .side-mini-tg:hover{ border-color:var(--ink); background:#fff; }
 body.tri-cols.graph-expanded.ai-expanded:not(.prism-mini) .side{ width:200px; min-width:200px; opacity:1; overflow:visible; pointer-events:auto; padding:0; margin:0; left:max(32px, 50% - 558px); }
 body.tri-cols.graph-expanded.ai-expanded:not(.prism-mini) .side .side-mini-tg{ margin-left:0; }
@@ -29997,6 +29998,9 @@ body.rail-mini .side #sideNav li, .layout.page[data-page="plan"] .side{ transiti
 
   /* ---------- 8. the rail folds to icons from a chevron on its edge ---------- */
   (function(){
+    /* the icon view is retired: no chevron, and a saved fold from an earlier visit is cleared */
+    document.body.classList.remove('rail-mini'); try{ localStorage.removeItem('boldin.railMini'); }catch(e){}
+    return;
     var side=$('.layout.page[data-page="plan"] > .side'); if(!side || side.querySelector('.pe-rail-tg')) return;
     var b=document.createElement('button'); b.type='button'; b.className='pe-rail-tg';
     b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6L8.5 12l6 6"/></svg>';
