@@ -32957,13 +32957,16 @@ body.bai-open .layout.page.sub-layout.on > .rail.bai-host > :not(.bai), body.bai
 #events-block .acc-head .cx-actions .cx-add-asset{ display:inline-flex; }
 
 /* header in two calm rows: title + Add on top; "How life events work" and Arrange share the line below */
-#events-block .acc-head{ display:grid !important; grid-template-columns:minmax(0,1fr) auto auto; column-gap:12px; row-gap:14px; align-items:center; }
-#events-block .acc-head > div:first-child, #events-block .acc-head > .cx-actions{ display:contents; }
-#events-block .acc-head h2{ grid-column:1; grid-row:1; margin:0; }
-#events-block .acc-head .cx-add-asset{ grid-column:2; grid-row:1; }
-#events-block .acc-head > .assets-actions{ grid-column:3; grid-row:1; }
+#events-block .acc-head, #assets-block .acc-head{ display:grid !important; grid-template-columns:minmax(0,1fr) auto auto; column-gap:12px; row-gap:14px; align-items:center; }
+#events-block .acc-head > div:first-child, #events-block .acc-head > .cx-actions, #assets-block .acc-head > div:first-child, #assets-block .acc-head .cx-actions{ display:contents; }
+#events-block .acc-head h2, #assets-block .acc-head h2{ grid-column:1; grid-row:1; margin:0; }
+#events-block .acc-head .cx-add-asset, #assets-block .acc-head .cx-add-asset{ grid-column:2; grid-row:1; }
+#events-block .acc-head > .assets-actions, #assets-block .acc-head > .assets-actions{ grid-column:3; grid-row:1; }
 #events-block .acc-head .sub{ grid-column:1; grid-row:2; margin:0; }
 #events-block .acc-head .ao-btn{ grid-column:2 / 4; grid-row:2; justify-self:end; }
+#assets-block .acc-head .sub{ grid-column:1 / 4; grid-row:2; margin:-10px 0 0; }
+#assets-block .acc-head .cx-all{ grid-column:1; grid-row:3; justify-self:start; }
+#assets-block .acc-head .ao-btn{ grid-column:2 / 4; grid-row:3; justify-self:end; }
 </style>
 <script id="lifeEventPresetsJS">
 (function(){
@@ -37143,7 +37146,9 @@ PAGES["trust"]=function(){
 .eh-foot{ display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
 .eh-foot button{ font:inherit; font-size:15px; font-weight:600; border-radius:999px; padding:11px 20px; cursor:pointer; border:1px solid var(--hairline-strong); background:#fff; color:var(--ink); }
 .eh-foot .go{ background:var(--green-cta); border-color:var(--green-cta); color:#fff; }
-.eh-link{ display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:14px; font-weight:600; color:var(--green-cta); background:none; border:0; padding:0; cursor:pointer; margin-top:6px; }
+.eh-link, #assets-block .acc-head .cx-all{ display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:14px; font-weight:600; color:var(--green-cta); background:none; border:0; padding:0; cursor:pointer; margin-top:6px; }
+#assets-block .acc-head .cx-all{ margin:0; height:auto; min-height:0; border-radius:0; }
+#assets-block .acc-head .cx-all:hover{ background:none; text-decoration:underline; text-underline-offset:3px; }
 .eh-link:hover{ text-decoration:underline; text-underline-offset:3px; } .eh-link svg{ width:15px; height:15px; }
 #events-block .acc-head .sub{ display:block !important; margin-top:4px; }
 #events-block .acc-head .sub .sub-roll, #events-block .acc-head .sub .sub-roll-dot{ display:none !important; }
