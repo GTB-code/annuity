@@ -38179,7 +38179,7 @@ body.sum-open .rt-layout{ display:inline-flex; }
   var I_R='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="11" height="16" rx="2"/><rect x="16" y="4" width="5" height="16" rx="1.5"/></svg>';
   var I_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="6" height="16" rx="2"/><rect x="18" y="4" width="3" height="16" rx="1"/></svg>';
   var X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  function mode(){ return 'left'; }   /* the layout toggle is removed: the route always opens on the left with Boldin AI beside it */
+  function mode(){ return 'right'; }   /* the layout toggle is removed: Power mode always opens with the route on the right */
   function apply(m){
     var on=m==='left'; document.body.classList.toggle('sum-alt', on);
     var lay=document.querySelector('.sum-layout'); if(!lay) return;
