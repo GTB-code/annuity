@@ -5682,7 +5682,7 @@ body.mpanel-open{ overflow:hidden; }
     </section>
     <div class="pf-reset-row" hidden><button type="button" class="pf-reset">Reset profile</button></div>   <!-- Reset now lives in Settings -->
   </main>
-  <aside class="rail">
+  <aside class="rail" id="pfRail" aria-live="polite">
     <div class="pf-rail-eyebrow">Your story</div>
     <div class="pf-rail-fig">+23 pts</div>
     <p class="pf-rail-body">Confidence has climbed from 64% to 87% across 412 days of planning together. The market did some of that. Most of it was you.</p>
@@ -17155,7 +17155,8 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var rows=function(a){ return '<div class="stg-rows">'+a.map(function(x){ return '<div class="stg-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'; }).join('')+'</div>'; };
     var deeper=[['Am I spending and saving the right amount?','Budgeting','budget'],['Can I retire when I want to?','Retirement','retire'],['Is my money invested the right way?','Investments','invest'],['Am I paying more tax than I need to?','Taxes','tax'],['What will I leave behind?','Estate planning','estate']];
     return head('Summary','What do I need to know first?')+
-      '<section class="stg-sec"><div class="stg-chead"><button type="button" class="stg-pick" data-stg="pick" aria-expanded="false">'+S.pick+' '+CARET+'</button><button type="button" class="stg-icon" data-stg="filters" aria-label="Filters" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M8 12h8M10.5 17h3"/></svg></button></div>'+chart+'</section>'+
+      /* the large chart that opened this page (Summary / Net worth / Cash flow picker and time-range filter) was removed on request */
+
       '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles three">'+tile('Confidence',conf,'Excelling')+tile('Net worth today',short(620000),'<span class="up">▲</span> $18.4K more than last month')+tile('Final estate',short(d(last.nw,Y1)),WHO.b+'’s age 92 in '+Y1)+'</div></section>'+
       '<section class="stg-sec"><div><h2>Key strengths and risks</h2><p class="stg-sub">Your Financial Wellness metrics that rate Excelling, and those that rate Vulnerable.</p></div><div class="stg-two"><div class="stg-card" style="gap:6px"><h3>Key strengths</h3>'+rows(strengths)+'</div><div class="stg-card" style="gap:6px"><h3>Key risks</h3>'+rows(risks)+'</div></div></section>'+
       '<section class="stg-sec"><div><h2>Go deeper</h2><p class="stg-sub">Each question opens the part of your plan that answers it.</p></div><div class="stg-links col">'+deeper.map(function(x){ return '<a class="stg-link" href="#" data-stg-go="'+x[2]+'"><span class="t">'+x[0]+'</span><span class="s">'+x[1]+'</span></a>'; }).join('')+'</div></section>';
@@ -17605,6 +17606,43 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
   document.addEventListener('drop', function(e){ var o=e.target.closest && e.target.closest('#mfHost .mf-ord-row[draggable="true"]'); if(!o || !dragId || !ED) return; e.preventDefault(); var ord=ED.draft.order, from=ord.indexOf(dragId), to=ord.indexOf(o.dataset.id); if(from<0||to<0||from===to){ dragId=null; return; } ord.splice(to,0,ord.splice(from,1)[0]); dragId=null; render(); });
   document.addEventListener('dragend', function(){ dragId=null; var d=document.querySelector('#mfHost .mf-ord-row.drag'); if(d) d.classList.remove('drag'); });
   window.__moneyFlows={ state:S, render:render };
+})();
+</script>
+
+
+<script id="pfRailJS">
+/* Profile: the right rail follows the section in view, one short read and one link per section */
+(function(){
+  'use strict';
+  var rail=document.getElementById('pfRail'), nav=document.querySelector('.layout.page[data-page="profile"] .pf-nav'); if(!rail || !nav) return;
+  var ARR='<svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function plus(){ var p=document.querySelector('#pf-sec-subscription [data-pfsub="plus"]'); return !p || !p.hidden; }
+  var R={
+    'pf-sec-profile':function(){ return ['Your story','+23 pts','Confidence has climbed from 64% to 87% across 412 days of planning together. The market did some of that. Most of it was you.','See the full story','']; },
+    'pf-sec-members':function(){ return ['Members','2 people','Marshall owns this plan, and Lily can view and edit it. Invite an advisor or a family member when you want a second set of eyes.','Invite a member','']; },
+    'pf-sec-account':function(){ return ['Settings','Boldin AI is on','It reads your plan to answer questions. You choose whether it opens at login and whether conversations are kept past 90 days.','Review Boldin AI settings','ai']; },
+    'pf-sec-connections':function(){ return ['Connections','Read-only','Linked accounts keep your balances current without retyping. Boldin can look at them and can never move money.','Add a connection','conn']; },
+    'pf-sec-security':function(){ return ['Security','Two-step is on','Every new sign-in needs a code sent to •••-7842. To change your password or two-step verification, sign out and sign back in.','Read the security docs','']; },
+    'pf-sec-subscription':function(){ return plus() ? ['Subscription','PlannerPlus','Active through Oct 17, 2027. It renews that day for $168.00 on the Visa ending in 4242.','Print an invoice','']
+      : ['Subscription','Basic','You are on the free plan. PlannerPlus adds 100+ planning inputs, explorers, scenario comparisons, and more.','Start the 14-day free trial','trial']; }
+  };
+  var cur='';
+  function paint(force){
+    var on=nav.querySelector('.pf-nav-item.on'), id=on && on.dataset.target; if(!id || !R[id]) return;
+    var r=R[id](), sig=id+'|'+r[1]; if(!force && sig===cur) return; cur=sig;
+    rail.innerHTML='<div class="pf-rail-eyebrow">'+r[0]+'</div><div class="pf-rail-fig">'+r[1]+'</div><p class="pf-rail-body">'+r[2]+'</p><a class="pf-link" role="button" tabindex="0" data-pf-rail="'+r[4]+'">'+r[3]+' '+ARR+'</a>';
+  }
+  new MutationObserver(function(){ paint(); }).observe(nav, { attributes:true, attributeFilter:['class'], subtree:true });
+  document.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('#pfSubDemo')) setTimeout(function(){ paint(true); }, 30);
+    var a=e.target.closest && e.target.closest('#pfRail [data-pf-rail]'); if(!a) return; e.preventDefault();
+    var k=a.getAttribute('data-pf-rail');
+    if(k==='ai'){ var t=document.querySelector('#pf-sec-account .pfa-tab[data-pfa="ai"]'); if(t) t.click(); document.getElementById('pf-sec-account').scrollIntoView({behavior:'smooth', block:'start'}); }
+    else if(k==='conn'){ document.getElementById('pf-sec-connections').scrollIntoView({behavior:'smooth', block:'start'}); }
+    else if(k==='trial'){ var u=document.getElementById('pfaUpgrade'); if(u) u.click(); }
+  });
+  rail.addEventListener('keydown', function(e){ var a=e.target.closest('[data-pf-rail]'); if(a && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); a.click(); } });
+  paint(true);
 })();
 </script>
 
