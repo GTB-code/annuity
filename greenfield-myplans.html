@@ -14552,7 +14552,7 @@ body.sum-closing .sum-layout .sum-route{ animation:sumOutRight 300ms var(--sum-e
       +'</main>'
       +'<section class="sum-route">'
         +'<div class="sum-rhead">'
-          +'<div class="story-head">The route <span class="spk"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg></span></div>'
+          +'<div class="story-head">Milestones <span class="spk"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg></span></div>'
           +'<button class="sum-close" type="button" aria-label="Close summary" data-sum-back>'+X+'</button>'
         +'</div>'
         +'<div class="sum-rscroll"><div class="side-ctx" id="sumCtx"></div></div>'
@@ -38135,7 +38135,7 @@ PAGES["trust"]=function(){
     TRY.forEach(function(e,i){ e.on=i===0; }); cur=series();
     modal.innerHTML='<div class="eh-scrim"></div><div class="eh-card"><button type="button" class="eh-x" aria-label="Close">&times;</button><h3>How milestones work</h3><p class="eh-sub">Today’s numbers are one snapshot. A milestone is a moment that changes them, and the plan plays every moment forward through every year to 92.</p>'
       +'<div class="eh-three"><div class="eh-ans"><i style="background:#E8F1FB;color:#2E6FD8">'+ICO.who+'</i><div><b>Who</b><small>Marshall, Lily, or both</small></div></div><div class="eh-plus">+</div><div class="eh-ans"><i style="background:#FFF4DB;color:#B8860B">'+ICO.when+'</i><div><b>When</b><small>A year, and for how long</small></div></div><div class="eh-plus">+</div><div class="eh-ans"><i style="background:#EAF6EF;color:#0E794E">'+ICO.what+'</i><div><b>What changes</b><small>Income or spending, up or down</small></div></div></div>'
-      +'<div class="eh-try"><div class="k">Try it</div><div class="t">Tap an event and watch the line bend</div><div class="eh-togs">'+TRY.map(function(e){ return '<button type="button" class="eh-tog'+(e.on?' on':'')+'" data-id="'+e.id+'"><i>'+CHECK+'</i>'+e.t+'</button>'; }).join('')+'</div><div class="eh-chart">'+chartHTML()+'</div><div class="eh-read"><div class="eh-stat"><small>Monthly spending in 2057</small><b></b></div><div class="eh-stat"><small>Highest month</small><b></b></div><div class="eh-stat"><small>Spent over the plan</small><b></b></div></div><p class="eh-say">'+TRY[0].say+'</p></div>'
+      +'<div class="eh-try"><div class="k">Try it</div><div class="t">Tap a milestone and watch the line bend</div><div class="eh-togs">'+TRY.map(function(e){ return '<button type="button" class="eh-tog'+(e.on?' on':'')+'" data-id="'+e.id+'"><i>'+CHECK+'</i>'+e.t+'</button>'; }).join('')+'</div><div class="eh-chart">'+chartHTML()+'</div><div class="eh-read"><div class="eh-stat"><small>Monthly spending in 2057</small><b></b></div><div class="eh-stat"><small>Highest month</small><b></b></div><div class="eh-stat"><small>Spent over the plan</small><b></b></div></div><p class="eh-say">'+TRY[0].say+'</p></div>'
       +'<div class="eh-foot"><button type="button" class="eh-close">Got it</button><button type="button" class="go eh-go">Add a milestone</button></div></div>';
     marks(); readout(); modal.classList.add('on');
   }
