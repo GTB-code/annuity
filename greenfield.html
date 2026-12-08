@@ -18883,6 +18883,15 @@ html body #scnPage .cc-ord-live{ position:absolute; width:1px; height:1px; overf
 })();
 </script>
 
+<style id="scnAwayCSS">
+/* in a scenario but away from My Plans: the scenario bar is hidden there, so the room made for it goes too */
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on, html body.whatif-solid:not([data-view="plan"]) .hm-page.on,
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on.opt-index, html body.whatif-solid:not([data-view="plan"]) .layout.page.on.sub-layout,
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on.alo-layout, html body.whatif-solid:not([data-view="plan"]) .layout.page.on.bud-layout{ margin-top:var(--tb, 0px) !important; }
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on > .side{ top:calc(96px + var(--tb, 0px)) !important; max-height:calc(100vh - 96px - var(--tb, 0px) - 20px) !important; }
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on > .rail{ top:calc(97px + var(--tb, 0px)) !important; }
+html body.whatif-solid:not([data-view="plan"]) #powerMode, html body.whatif-solid:not([data-view="plan"]) .ps-wrap{ top:calc(73px + var(--tb, 0px)) !important; }
+</style>
 </body>
 
 
