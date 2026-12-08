@@ -18643,6 +18643,15 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
 #scnPage .cc-note:hover span{ text-decoration:underline; text-decoration-color:var(--hairline); text-underline-offset:3px; }
 #scnPage .cc-note.add{ color:#0E794E; font-weight:600; font-size:13.5px; }
 #scnPage .cc-note.add svg{ color:#0E794E; }
+#scnPage .cc-note-ed{ display:flex; align-items:flex-start; gap:7px; margin-top:6px; max-width:62ch; }
+#scnPage .cc-note-ed > svg{ width:14px; height:14px; flex:none; margin-top:9px; color:var(--text-muted); }
+#scnPage .cc-note-ed .f{ flex:1; min-width:0; }
+#scnPage .cc-note-ed textarea{ display:block; width:100%; box-sizing:border-box; resize:none; overflow:hidden; font:inherit; font-size:14px; line-height:1.45; color:var(--ink); background:#fff; border:1px solid #0E794E; border-radius:8px; padding:5px 9px; outline:none; white-space:pre-wrap; }
+#scnPage .cc-note-ed .r{ display:flex; align-items:center; gap:12px; margin-top:5px; font-size:12.5px; color:var(--text-muted); }
+#scnPage .cc-note-ed .sp{ flex:1; }
+#scnPage .cc-note-ed button{ appearance:none; border:0; background:none; font:inherit; font-size:13px; font-weight:600; cursor:pointer; padding:2px 0; color:var(--text-secondary); }
+#scnPage .cc-note-ed button.s{ color:#0E794E; }
+#scnPage .cc-note-ed button.rm{ color:#B42318; }
 #scnPage .nw-note{ display:block; margin-top:16px; }
 #scnPage .nw-note > span{ display:block; font-size:13.5px; font-weight:600; color:var(--ink); margin-bottom:6px; }
 #scnPage .nw-note > span em{ font-style:normal; font-weight:400; color:var(--text-muted); margin-left:6px; }
@@ -18694,12 +18703,28 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
   function count(){ var ta=dlg.querySelector('textarea'); dlg.querySelector('[data-n]').textContent=ta.value.length+' / '+MAX; }
   function close(){ if(dlg && dlg.classList.contains('show')){ dlg.classList.remove('show'); if(last && last.focus && document.contains(last)) last.focus(); } }
 
+  /* ---- inline editing: one row at a time ---- */
+  var EDIT=null, EDTXT='';
+  function grow(ta){ ta.style.height='auto'; ta.style.height=Math.min(140, ta.scrollHeight+2)+'px'; }
+  function edit(id){ EDIT=String(id); EDTXT=get(id); paint(); }
+  function done(save, remove){ var id=EDIT; if(id===null) return; EDIT=null; var t=EDTXT; EDTXT=''; if(remove) set(id, ''); else if(save) set(id, t); else paint();
+    var back=document.querySelector('#scnPage tr[data-row="'+id+'"] .cc-note'); if(back) back.focus(); }
   /* ---- paint notes into what the scenario page and the scenario menu draw; safe to run again and again ---- */
   function paint(){
     var pg=document.getElementById('scnPage');
     if(pg){
       [].slice.call(pg.querySelectorAll('tr[data-row]')).forEach(function(tr){
-        var id=tr.getAttribute('data-row'), tx=tr.querySelector('.cc-tx'), n=get(id); if(!tx) return; var el=tx.querySelector('.cc-note'), sig=n||'+';
+        var id=tr.getAttribute('data-row'), tx=tr.querySelector('.cc-tx'), n=get(id); if(!tx) return; var el=tx.querySelector('.cc-note'), ed=tx.querySelector('.cc-note-ed');
+        if(EDIT===id){
+          /* writing happens right here in the row, where the link was */
+          if(el) el.remove(); if(ed) return;
+          ed=document.createElement('div'); ed.className='cc-note-ed';
+          ed.innerHTML=ICO+'<div class="f"><textarea rows="1" maxlength="'+MAX+'" aria-label="Note for '+esc(nameOf(id))+'" placeholder="Why you are trying this, or what to remember about it."></textarea><div class="r"><span data-n></span><span class="sp"></span>'+(n? '<button type="button" class="rm" data-note-rm>Remove</button>' : '')+'<button type="button" class="c" data-note-cancel>Cancel</button><button type="button" class="s" data-note-save>Save</button></div></div>';
+          tx.appendChild(ed); var ta=ed.querySelector('textarea'); ta.value=EDTXT; grow(ta); ed.querySelector('[data-n]').textContent=ta.value.length+' / '+MAX;
+          ta.addEventListener('input', function(){ EDTXT=ta.value; grow(ta); ed.querySelector('[data-n]').textContent=ta.value.length+' / '+MAX; });
+          ta.addEventListener('keydown', function(e){ e.stopPropagation(); if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); done(true); } else if(e.key==='Escape'){ e.preventDefault(); done(false); } });
+          ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); return; }
+        if(ed) ed.remove(); var sig=n||'+';
         if(el && el.getAttribute('data-sig')===sig) return; if(el) el.remove();
         el=document.createElement('button'); el.type='button'; el.className='cc-note'+(n?'':' add'); el.setAttribute('data-scn-note', id); el.setAttribute('data-sig', sig);
         el.setAttribute('aria-label', n? 'Edit note for '+nameOf(id) : 'Add a note to '+nameOf(id)); el.innerHTML=ICO+'<span>'+(n? esc(n) : 'Add a note')+'</span>'; tx.appendChild(el); });
@@ -18723,7 +18748,9 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
 
   window.addEventListener('click', function(e){
     var t=e.target; if(!t.closest) return;
-    var nb=t.closest('[data-scn-note]'); if(nb && !nb.closest('#scnNoteDlg')){ e.preventDefault(); e.stopPropagation(); open(nb.getAttribute('data-scn-note')); return; }
+    if(t.closest('.cc-note-ed')){ e.stopPropagation(); if(t.closest('[data-note-save]')) done(true); else if(t.closest('[data-note-cancel]')) done(false); else if(t.closest('[data-note-rm]')) done(false, true); return; }
+    var nb=t.closest('[data-scn-note]'); if(nb){ var inMenu=!!nb.closest('.cc-menu'), nid=nb.getAttribute('data-scn-note'); e.preventDefault(); if(!inMenu) e.stopPropagation();
+      if(inMenu){ var mb=document.querySelector('#scnPage tr[data-row="'+nid+'"] [data-cc="menu"]'); setTimeout(function(){ if(document.querySelector('#scnPage .cc-menu') && mb) mb.click(); edit(nid); }, 40); } else edit(nid); return; }
     /* a new scenario takes the note typed in its form */
     if(t.closest('#scnPage [data-cc="create"]')){ var before=items().map(function(x){ return String(x.id); }), note=DRAFT;
       setTimeout(function(){ var made=items().filter(function(x){ return before.indexOf(String(x.id))<0; })[0]; if(made){ if(note.trim()) set(made.id, note); DRAFT=''; } paint(); }, 250); }
