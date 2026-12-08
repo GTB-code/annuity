@@ -17646,6 +17646,443 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
 })();
 </script>
 
+
+<script id="milestoneFilterJS">
+/* Milestones: one quiet Filter control beside Arrange (by kind and by person), and repeats of the same milestone fold into one line.
+   A plan with ten Roth conversions reads as one row until it is opened. Review control: "Sample" beside Layout. */
+(function(){
+  'use strict';
+  var KIND={ retire:'Retirement', ss:'Social Security', health:'Health', home:'Home', draw:'Withdrawals', convert:'Conversions', income:'Income', work:'Work', spend:'Spending', expense:'Spending', travel:'Travel', family:'Family', gift:'Giving', move:'Home', pension:'Pension', annuity:'Annuity', inherit:'Inheritance', rent:'Rental income' };
+  var F={ kind:'all', who:'all', open:{}, demo:false };
+  try{ F.demo=localStorage.getItem('boldin.msDemo')==='1'; }catch(e){}
+  var busy=false, MENU={ all:0, order:[], kinds:{}, who:{} };
+  function fillMenu(m){
+    var it=function(attr,val,text,n,on){ return '<button type="button" '+attr+'="'+val+'" class="'+(on?'on':'')+'" role="menuitemradio" aria-checked="'+on+'"><span>'+text+'</span>'+(n!==''?'<span style="margin-left:auto; padding-left:18px; font-weight:400; color:var(--text-secondary)">'+n+'</span>':'')+'</button>'; };
+    var h='<div class="hint">Show</div>'+it('data-ms-kind','all','All milestones',MENU.all,F.kind==='all')+MENU.order.map(function(k){ return it('data-ms-kind',k,label(k),MENU.kinds[k],F.kind===k); }).join('');
+    if(MENU.who.Marshall && MENU.who.Lily) h+='<div style="height:1px;background:var(--hairline);margin:4px 6px"></div><div class="hint">For</div>'+it('data-ms-who','all','Everyone','',F.who==='all')+it('data-ms-who','Marshall','Marshall','',F.who==='Marshall')+it('data-ms-who','Lily','Lily','',F.who==='Lily');
+    if(F.kind!=='all' || F.who!=='all') h+='<div style="height:1px;background:var(--hairline);margin:4px 6px"></div><button type="button" data-ms-clear style="color:var(--green-cta);font-weight:600">Clear filter</button>';
+    if(m.getAttribute('data-sig')!==h){ m.innerHTML=h; m.setAttribute('data-sig', h); }
+  }
+  function closeMenu(){ var m=document.querySelector('#events-block .ms-menu'); if(m) m.remove(); }
+  function openMenu(btn){
+    var A=document.getElementById('events-block'); if(!A) return;
+    [].slice.call(A.querySelectorAll('.ao-menu')).forEach(function(x){ x.remove(); });
+    var m=document.createElement('div'); m.className='ao-menu ms-menu'; m.setAttribute('role','menu'); fillMenu(m);
+    A.style.position='relative'; A.appendChild(m);
+    var r=btn.getBoundingClientRect(), hr=A.getBoundingClientRect(); m.style.top=(r.bottom-hr.top+4)+'px'; m.style.left=Math.max(0, r.right-hr.left-m.offsetWidth)+'px';
+  }
+  function body(){ return document.getElementById('eventsBody'); }
+  function rows(){ var b=body(); return b? [].slice.call(b.querySelectorAll('.acct')).filter(function(r){ return !r.hasAttribute('data-ms-stack') && !r.closest('.pe-ideas') && !r.closest('.row-editor') && !r.closest('.pc-editor'); }) : []; }
+  function kindOf(r){ if(/\bconver(sion|t)/i.test(((r.querySelector('.nm')||{}).textContent||''))) return 'convert'; var ic=r.querySelector('.le-ic'), k=(ic && ic.getAttribute('data-k')) || 'other'; return k==='cal' ? 'other' : k; }   /* conversions are read from the name: the icon set has no icon of their own */
+  function label(k){ return KIND[k] || (k.charAt(0).toUpperCase()+k.slice(1)); }
+  function nameOf(r){ return ((r.querySelector('.nm')||{}).textContent||'').trim(); }
+  function whoOf(r){ var n=nameOf(r), m=/\bMarshall\b/.test(n), l=/\bLily\b/.test(n); return m&&!l?'Marshall':l&&!m?'Lily':'both'; }
+  function yearOf(r){ var m=/\b(20\d\d)\b/.exec(((r.querySelector('.ty')||{}).textContent||'')); return m? +m[1] : 0; }
+  function stem(r){ return kindOf(r)+'|'+nameOf(r).replace(/\b(Marshall|Lily)(’s|'s)?\b/g,'').replace(/\b(19|20)\d\d\b/g,'').replace(/[\d$,.%]+/g,'').replace(/\s+/g,' ').trim().toLowerCase(); }
+  function plural(s){ return /s$/.test(s)? s : s+'s'; }
+  function set(el, hide){ var want=hide?'none':''; if(el.style.display!==want) el.style.display=want; }
+
+  function demoRows(){
+    var b=body(); if(!b) return;
+    var have=b.querySelectorAll('[data-ms-demo]').length;
+    if(!F.demo){ if(have) [].slice.call(b.querySelectorAll('[data-ms-demo]')).forEach(function(x){ x.remove(); }); return; }
+    if(have) return;
+    var host=b.querySelector('.bucket[data-chap="bridge"]') || b.querySelector('.bucket:not(.pc-bucket)'); if(!host) return;
+    var ic=(b.querySelector('.le-ic[data-k="draw"]')||b.querySelector('.le-ic')||{innerHTML:''}).innerHTML, h='';
+    for(var y=2029;y<=2038;y++){ h+='<div class="acct" data-ms-demo><div class="le-has-ic"><span class="le-ic" data-k="convert">'+ic+'</span><div class="nm">Roth conversion</div><div class="ty">'+y+' · age '+(y-1965)+'<span class="acct-planned-tag ">Taxes</span></div></div><div class="amt">$17,800 once<small>one-time</small></div></div>'; }
+    host.insertAdjacentHTML('beforeend', h);
+  }
+
+  function apply(){
+    if(busy) return; var b=body(); if(!b) return; busy=true;
+    try{
+      demoRows();
+      var all=rows(), kinds={}, order=[], who={Marshall:0, Lily:0};
+      all.forEach(function(r){ var k=kindOf(r); if(!kinds[k]){ kinds[k]=0; order.push(k); } kinds[k]++; var w=whoOf(r); if(w!=='both') who[w]++; });
+      if(F.kind!=='all' && !kinds[F.kind]) F.kind='all';
+      /* one quiet Filter control beside Arrange; the choices live in its menu */
+      var old=document.getElementById('msFilter'); if(old) old.remove();
+      var acts=document.querySelector('#events-block .acc-head .cx-actions'), arr=acts && acts.querySelector('.ao-btn:not([data-ms-filter])');
+      if(acts && arr){
+        var tools=acts.querySelector('[data-ms-tools]');
+        if(!tools){ tools=document.createElement('span'); tools.setAttribute('data-ms-tools',''); tools.style.cssText='grid-column:2 / 4; grid-row:2; justify-self:end; display:inline-flex; align-items:center; gap:14px;'; acts.appendChild(tools); }
+        var fb=tools.querySelector('[data-ms-filter]');
+        if(!fb){ fb=document.createElement('button'); fb.type='button'; fb.className='ao-btn'; fb.setAttribute('data-ms-filter',''); fb.setAttribute('aria-haspopup','true'); tools.appendChild(fb); }
+        if(arr.parentNode!==tools) tools.appendChild(arr);
+        var active=[]; if(F.kind!=='all') active.push(label(F.kind)); if(F.who!=='all') active.push(F.who);
+        var lab='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>'+(active.length? active.join(', ') : 'Filter');
+        if(fb.getAttribute('data-sig')!==lab){ fb.innerHTML=lab; fb.setAttribute('data-sig', lab); fb.style.color=active.length?'var(--green-cta)':''; fb.setAttribute('aria-label', active.length? 'Filter: '+active.join(', ') : 'Filter milestones'); }
+      }
+      MENU={ all:all.length, order:order, kinds:kinds, who:who };
+      var open=document.querySelector('#events-block .ms-menu'); if(open) fillMenu(open);
+      /* which rows pass, and which repeat */
+      var pass=all.filter(function(r){ var okK=F.kind==='all' || kindOf(r)===F.kind, w=whoOf(r), okW=F.who==='all' || w===F.who || w==='both'; return okK && okW; });
+      var groups={}; pass.forEach(function(r){ var s=stem(r); (groups[s]=groups[s]||[]).push(r); });
+      var stacked={}; Object.keys(groups).forEach(function(s){ if(groups[s].length>=3) stacked[s]=groups[s]; });
+      all.forEach(function(r){ var s=stem(r), inPass=pass.indexOf(r)>=0, folded=inPass && stacked[s] && !F.open[s]; set(r, !inPass || folded); });
+      /* one line per repeat */
+      var seen={};
+      Object.keys(stacked).forEach(function(s){ seen[s]=1; var g=stacked[s], first=g[0], ys=g.map(yearOf).filter(Boolean), lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys), open=!!F.open[s];
+        var nm=plural(nameOf(first).replace(/\b(Marshall|Lily)(’s|'s)?\s*/g,'').trim()), ty=g.length+' milestones'+(ys.length? ' · '+(lo===hi? lo : lo+' to '+hi) : '');
+        var row=b.querySelector('[data-ms-stack="'+s.replace(/"/g,'')+'"]');
+        if(!row){ row=document.createElement('div'); row.className='acct'; row.setAttribute('data-ms-stack', s.replace(/"/g,'')); row.setAttribute('role','button'); row.setAttribute('tabindex','0'); row.style.cursor='pointer'; }
+        if(row.nextElementSibling!==first) first.parentNode.insertBefore(row, first);
+        var ic=(first.querySelector('.le-ic')||{outerHTML:''}).outerHTML;
+        var inner='<div class="le-has-ic">'+ic+'<div class="nm">'+nm+'</div><div class="ty">'+ty+'</div></div><div class="amt" style="color:var(--green-cta)">'+(open?'Show less':'Show all '+g.length)+'<small>'+(open?'listed below':'folded into one line')+'</small></div>';
+        if(row.getAttribute('data-sig')!==inner){ row.innerHTML=inner; row.setAttribute('data-sig', inner); row.setAttribute('aria-expanded', open); } });
+      [].slice.call(b.querySelectorAll('[data-ms-stack]')).forEach(function(x){ if(!seen[x.getAttribute('data-ms-stack')]) x.remove(); });
+      /* buckets with nothing left to show step aside */
+      [].slice.call(b.querySelectorAll('.bucket')).forEach(function(bk){ if(bk.closest('.pe-ideas')) return; var any=[].slice.call(bk.querySelectorAll('.acct')).some(function(r){ return r.style.display!=='none' && !r.closest('.row-editor') && !r.closest('.pc-editor'); }); set(bk, !any); });
+      var none=document.getElementById('msNone');
+      if(!pass.length){ if(!none){ none=document.createElement('div'); none.id='msNone'; none.className='cc-empty'; none.innerHTML='No milestones match this filter. <button type="button" class="eh-link" data-ms-clear style="margin:0 0 0 6px">Show all</button>'; var fbk=b.querySelector('.bucket'); if(fbk) b.insertBefore(none, fbk); else b.appendChild(none); } }
+      else if(none) none.remove();
+      /* review control */
+      var head=b.querySelector('.pe-ideas-head');
+      if(head && !head.querySelector('[data-ms-demo-var]')){ var l=document.createElement('label'); l.className='pe-var'; l.setAttribute('data-ms-demo-var',''); l.style.marginLeft='0'; l.innerHTML='<span>Sample</span><select class="pe-var-sel" aria-label="Sample milestones"><option value="0">Plan as is</option><option value="1">Add 10 conversions</option></select>'; head.appendChild(l); var sel=l.querySelector('select'); sel.value=F.demo?'1':'0';
+        sel.addEventListener('change', function(e){ e.stopPropagation(); F.demo=sel.value==='1'; try{ localStorage.setItem('boldin.msDemo', F.demo?'1':'0'); }catch(x){} apply(); var top2=document.querySelector('#events-block .acc-head'); if(top2) top2.scrollIntoView({behavior:'smooth', block:'center'}); }); }
+    }catch(e){}
+    busy=false;
+  }
+  document.addEventListener('click', function(e){
+    var t=e.target; if(!t.closest) return;
+    var fb=t.closest('#events-block [data-ms-filter]'); if(fb){ e.preventDefault(); e.stopPropagation(); if(document.querySelector('#events-block .ms-menu')) closeMenu(); else openMenu(fb); return; }
+    var k=t.closest('.ms-menu [data-ms-kind]'); if(k){ e.preventDefault(); e.stopPropagation(); F.kind=k.getAttribute('data-ms-kind'); apply(); return; }
+    var w=t.closest('.ms-menu [data-ms-who]'); if(w){ e.preventDefault(); e.stopPropagation(); F.who=w.getAttribute('data-ms-who'); apply(); return; }
+    var c=t.closest('[data-ms-clear]'); if(c){ e.preventDefault(); e.stopPropagation(); F.kind='all'; F.who='all'; apply(); closeMenu(); return; }
+    if(!t.closest('.ms-menu')) closeMenu();
+    var s=t.closest('#eventsBody [data-ms-stack]'); if(s){ e.preventDefault(); e.stopPropagation(); var key=s.getAttribute('data-ms-stack'); F.open[key]=!F.open[key]; apply(); return; }
+    if(t.closest('#eventsBody [data-ms-demo]')){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); var s=e.target.closest && e.target.closest('#eventsBody [data-ms-stack]'); if(s && e.target===s && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); s.click(); } }, true);
+  var mo=new MutationObserver(function(){ if(!busy) apply(); });
+  function boot(){ var b=body(); if(!b) return false; mo.observe(b, { childList:true, subtree:true }); apply(); return true; }
+  if(!boot()){ var n=0, iv=setInterval(function(){ if(boot() || ++n>80) clearInterval(iv); }, 250); }
+  window.__msFilter={ state:F, apply:apply };
+})();
+</script>
+
+
+<style id="railWidthCSS">
+/* One width for the right rail and for Boldin AI, on every page: 352px. Opening Boldin AI no longer resizes the page.
+   Several style blocks are added at runtime after this one, so these rules carry extra weight (html prefix) to win. */
+html body .hm-page .grid2, html body.bai-open .hm-page .grid2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) 352px !important; }
+html body .hm-page .bai-col .bai, html body.bai-open .hm-page .bai-col .bai{ width:352px !important; }
+html body.bai-open .hm-page .welcome{ margin-right:calc(352px + 24px) !important; }
+html body.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:minmax(0,1fr) 352px !important; }
+html body.opt-v2.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:220px minmax(0,1fr) 352px !important; }
+html body.opt-stage.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:200px minmax(0,1fr) 352px !important; }
+html body.scn-open.bai-open #scnPage .scn-frame{ grid-template-columns:minmax(0,1fr) 352px !important; }
+html body.ai-expanded:not(.tri-cols) .layout{ grid-template-columns:200px minmax(0,670px) 1fr !important; }
+html body.ai-expanded:not(.tri-cols) .dock .dock-inner{ grid-template-columns:200px minmax(0,1fr) 352px !important; }   /* the Ask bar lines up with the rail above it */
+</style>
+
+
+<style id="railStackCSS">
+/* Right rail = chart (where the page has one), helper (where it has one), then Boldin AI, always on */
+html body.rs-on .rail.bai-host{ display:flex !important; flex-direction:column; position:sticky !important; top:97px; height:calc(100vh - 97px - 20px); min-height:0 !important; overflow-x:hidden; overflow-y:auto; scrollbar-width:none; align-self:start; }
+html body.rs-on .rail.bai-host::-webkit-scrollbar{ display:none; }
+html body.rs-on .rail.bai-host > .rs-show{ display:var(--rs-d, block) !important; visibility:visible !important; opacity:1 !important; flex:0 0 auto; }
+html body.rs-on .rail.bai-host > .rs-show.rs-chart{ order:1; }
+html body.rs-on .rail.bai-host > .rs-show:not(.rs-chart){ order:2; }
+html body.rs-on .rail.bai-host > .rs-last{ margin-bottom:18px !important; }
+html body.rs-on .rail.bai-host > .bai:not(.is-full):not(.is-moving){ order:3; position:sticky !important; inset:auto !important; bottom:0 !important; flex:1 0 320px; min-height:320px; width:auto !important; height:auto; background:#fff; border-left:0 !important; padding-left:0 !important; border-top:1px solid var(--hairline); padding-top:14px; z-index:2; }
+html body.rs-on .rail.bai-host.rs-solo > .bai:not(.is-full):not(.is-moving){ border-top:0; padding-top:0; }
+html body.rs-on .bai .bai-head .x{ display:none !important; }
+/* Boldin AI is constant now, so it never slides or fades in */
+html body.rs-on .bai:not(.is-full):not(.is-moving), html body.rs-on .rail.bai-host .bai:not(.is-full):not(.is-moving), html body.rs-on .rail.bai-host.bai-leaving .bai{ animation:none !important; transform:none !important; opacity:1 !important; }
+html body.rs-on .rail.bai-host, html body.rs-on .bai-col{ animation:none !important; transition:none !important; }
+html body.rs-on .rail > .rs-merged{ display:none !important; }
+/* with a graph in the rail: Boldin AI title and full view stay on top, the graph and its table come next, and the conversation streams under them */
+html body.rs-on .rail.bai-host.rs-top > .bai:not(.is-full):not(.is-moving){ display:contents !important; }
+html body.rs-on .rail.bai-host.rs-top > .bai:not(.is-full):not(.is-moving) > .bai-head{ order:0; flex:0 0 auto; margin-bottom:14px; }
+html body.rs-on .rail.bai-host.rs-top > .rs-show.rs-chart, html body.rs-on .rail.bai-host.rs-top > #mmSumChart.on{ order:1; }
+html body.rs-on .rail.bai-host.rs-top > .bai:not(.is-full):not(.is-moving) > .bai-main{ order:3; flex:1 1 auto; min-height:230px; display:flex; flex-direction:column; border-top:0; padding-top:4px; }
+/* rail donuts: ring on the left, title, total and table to its right */
+html body.rs-on .rail.bai-host > .bg-rail.rs-show, html body.rs-on .rail.bai-host > #mmSumChart .nw-rail{ display:grid !important; grid-template-columns:104px minmax(0,1fr); column-gap:18px; row-gap:0; align-items:start; min-height:0; }
+html body.rs-on .rail.bai-host > .bg-rail.rs-show > .bg-donut, html body.rs-on .rail.bai-host > #mmSumChart .bg-donut{ display:contents; }
+html body.rs-on .rail.bai-host > .bg-rail.rs-show svg, html body.rs-on .rail.bai-host > #mmSumChart .bg-donut svg{ grid-column:1; grid-row:1 / span 3; width:104px; height:104px; justify-self:start; align-self:start; margin:0; }
+html body.rs-on .rail.bai-host > .bg-rail.rs-show > .rk, html body.rs-on .rail.bai-host > #mmSumChart .rk{ grid-column:2; grid-row:1; margin:0; font-size:13.5px; font-weight:600; color:var(--ink); }
+html body.rs-on .rail.bai-host > .bg-rail.rs-show .c, html body.rs-on .rail.bai-host > #mmSumChart .c{ grid-column:2; grid-row:2; text-align:left; white-space:nowrap; margin:1px 0 8px; align-self:start; }
+html body.rs-on .rail.bai-host > .bg-rail.rs-show .c small, html body.rs-on .rail.bai-host > #mmSumChart .c small{ display:none; }
+html body.rs-on .rail.bai-host > .bg-rail.rs-show .c b, html body.rs-on .rail.bai-host > #mmSumChart .c b{ display:inline; font-size:18px; font-weight:600; line-height:1.2; }
+html body.rs-on .rail.bai-host > .bg-rail.rs-show .c em, html body.rs-on .rail.bai-host > #mmSumChart .c em{ display:inline; font-style:normal; font-size:13px; color:var(--text-secondary); margin-left:3px; }
+html body.rs-on .rail.bai-host > .bg-rail.rs-show .bg-leg, html body.rs-on .rail.bai-host > #mmSumChart .bg-leg{ grid-column:2; grid-row:3; margin:0; width:100%; font-size:12.5px; }
+html body.rs-on .rail.bai-host.rs-top > .bai:not(.is-full):not(.is-moving) > :not(.bai-head):not(.bai-main){ display:none !important; }
+/* the page's bottom padding moves onto the centre column, so the rail's sticky range reaches the real bottom of the page */
+html body.rs-on .layout.page.on:has(> .rail.bai-host){ padding-bottom:0 !important; }
+html body.rs-on .layout.page.on:has(> .rail.bai-host) > .center{ padding-bottom:140px; }
+/* nothing but the chart and Boldin AI ever shows in the rail, even for the instant before a new helper is folded in */
+html body.rs-on .rail.bai-host > :not(.bai):not(.rs-show):not(#mmSumChart):not(#msRailChart):not(#rsCtx){ display:none !important; }
+/* pinned to the window, so a page that gets shorter or scrolls itself cannot drag the rail with it */
+html body.rs-on .rail.bai-host.rs-pin{ position:fixed !important; left:var(--rs-left); top:97px; width:352px; }
+/* My Money summary: net worth donut on top of the rail */
+html body .rail > #mmSumChart, html body .rail > #msRailChart, html body .rail > #rsCtx{ display:none !important; }
+/* the page line: under the title and any graph, above the conversation */
+html body.rs-on .rail.bai-host > #rsCtx.on{ display:block !important; visibility:visible !important; opacity:1 !important; order:2; flex:0 0 auto; font-size:15px; line-height:1.5; color:var(--ink); margin:0 0 12px; }
+#rsCtx b{ font-weight:600; }
+#rsCtx.folded{ cursor:pointer; color:var(--text-secondary); font-size:13.5px; padding-bottom:10px; border-bottom:1px solid var(--hairline); }
+#rsCtx.folded:not(.open) .rest{ display:none; }
+#rsCtx.folded b{ color:var(--ink); }
+#rsCtx.folded:not(.open) b::after{ content:' ›'; color:var(--text-muted); font-weight:400; }
+/* until the member asks something, the conversation area is empty: the page line is doing the talking */
+html body.rs-on .rail.bai-host .bai:not(.is-full) .bai-thread:not(:has(.bai-msg.user)) > *{ display:none !important; }
+/* the stock greeting belongs to Home; in a rail the conversation starts with the member's first question */
+html body.rs-on .rail.bai-host .bai:not(.is-full) .bai-thread > :not(.user):not(.bai-msg.user ~ *){ display:none !important; }
+html body.rs-on .bai .bai-msg.rs-mark{ align-self:center; font-size:12px; color:var(--text-muted); background:none; padding:2px 0; margin:6px 0; }
+html body.rs-on .rail.bai-host > #msRailChart.on{ display:block !important; visibility:visible !important; opacity:1 !important; order:1; flex:0 0 auto; margin-bottom:18px; }
+#msRailChart .nw-rail{ display:flex; flex-direction:column; }
+#msRailChart svg{ order:1; }
+#msRailChart .rk{ order:2; font-size:14.5px; font-weight:600; color:var(--ink); margin:10px 0 0; }
+#msRailChart .bg-leg{ order:3; }
+#msRailChart svg{ display:block; width:100%; height:auto; }
+#msRailChart .bg-leg{ font-size:13.5px; margin-top:10px; }
+html body.rs-on .rail.bai-host > #mmSumChart.on{ display:block !important; visibility:visible !important; opacity:1 !important; order:1; flex:0 0 auto; }
+/* Home: Boldin AI is the same 352px as every rail, with no divider line */
+html body.rs-on .hm-page .bai-col .bai:not(.is-full):not(.is-moving){ border-left:0 !important; padding-left:0 !important; width:352px !important; }
+#mmSumChart .nw-rail{ display:block; margin:0 0 18px; min-height:339px; }
+html body.rs-on .rail.bai-host > #mmSumChart.on{ margin-bottom:18px; }
+#mmSumChart .bg-donut{ border:0; padding:0; align-items:flex-start; }
+#mmSumChart .bg-donut svg{ width:140px; height:140px; align-self:center; }
+#mmSumChart .bg-donut .c{ align-self:center; }
+#mmSumChart .rk{ font-size:12.5px; font-weight:600; color:var(--text-muted); margin-bottom:10px; }
+#mmSumChart .bg-leg{ font-size:13.5px; }
+#mmSumChart .bg-leg i{ width:10px; height:10px; }
+#mmSumChart .bg-donut path{ cursor:pointer; transition:opacity .15s ease; }
+#mmSumChart .bg-leg span{ cursor:pointer; transition:opacity .15s ease; border-radius:6px; }
+#mmSumChart.hot path:not(.hot), #mmSumChart.hot .bg-leg span:not(.hot){ opacity:.28; }
+html body.rs-on .rail.bai-host.rs-both > .bai:not(.is-full):not(.is-moving){ flex-basis:230px; min-height:230px; }
+html body.rs-on .rail.bai-host.rs-both > .bai:not(.is-full) .bai-chips{ display:none !important; }
+html body.rs-on .rail.bai-host > .bai:not(.is-full){ display:flex !important; }
+html body.rs-on .rail.bai-host > .rs-show{ position:relative !important; top:auto !important; }
+html body.rs-on .rail.bai-host:not(.rs-solo) > .bai:not(.is-full) .bai-chips > :nth-child(n+3){ display:none !important; }
+html body.rs-on.bai-open:not(.graph-expanded) .dock{ display:none !important; }
+</style>
+<script id="railStackJS">
+(function(){
+  'use strict';
+  var B=document.body, busy=false;
+  function home(){ return B.dataset.view==='home'; }
+  function blocked(){ return B.classList.contains('flow-open') || B.classList.contains('trial-over') || B.classList.contains('bai-full'); }
+  /* the page changes its rail content on its own schedule (donut on, helper swapped): re-read it when that happens */
+  var wt=null, watch=new MutationObserver(function(){ clearTimeout(wt); wt=setTimeout(keep, 40); });
+  function rewatch(r, el){ watch.takeRecords(); watch.disconnect(); if(!r) return;
+    watch.observe(r,{attributes:true, attributeFilter:['class'], childList:true});
+    [].slice.call(r.children).forEach(function(k){ if(k!==el) watch.observe(k,{attributes:true, attributeFilter:['class','hidden','style'], childList:true, subtree:true, characterData:true}); }); }
+  /* the rail is sticky inside its page; if the page gets shorter than the window's bottom edge the rail is dragged up.
+     Keep the page at least as tall as what is on screen, so the rail has nowhere to go. It never adds scroll. */
+  var floored=null;
+  function floor(){
+    var r=document.querySelector('.rail.bai-host'), lay=r && r.parentElement;
+    if(floored && floored!==lay){ floored.style.minHeight=''; floored=null; }
+    if(!lay || blocked()) return;
+    var top=lay.getBoundingClientRect().top+window.scrollY, h=Math.ceil(window.scrollY+window.innerHeight-top)+'px';
+    if(lay.style.minHeight!==h) lay.style.minHeight=h; floored=lay;
+  }
+  window.addEventListener('scroll', floor, true); window.addEventListener('resize', floor);
+  window.addEventListener('pointerdown', floor, true); window.addEventListener('click', floor, true);
+  function mark(){ watch.disconnect(); var el=document.querySelector('aside.bai'), r=el && el.parentElement; try{ mark0(el, r); } finally { rewatch(r && r.classList.contains('rail') ? r : null, el); } }
+  function mark0(el, r){
+    [].slice.call(document.querySelectorAll('.rail.bai-host')).forEach(function(x){ if(x!==r && !x.classList.contains('bai-leaving')) x.classList.remove('bai-host'); });
+    if(!r || !r.classList.contains('rail') || !B.classList.contains('bai-open')) return;
+    r.classList.remove('bai-leaving');
+    [].slice.call(document.querySelectorAll('.rail.rs-pin')).forEach(function(x){ if(x!==r) x.classList.remove('rs-pin'); });
+    var kids=[].slice.call(r.children).filter(function(k){ return k!==el; });
+    /* what the page shows in its rail when Boldin AI is not there: that is the chart and the helper */
+    /* My Money opens on words, not a graph: the chart arrives once the member has entered something */
+    var gate=B.dataset.view==='today' && !inputted && !B.classList.contains('msum-open') && !B.classList.contains('inv-open') && !B.classList.contains('xp-open');
+    var hadBg=gate && r.classList.contains('bg-rail-on'); if(hadBg) r.classList.remove('bg-rail-on');
+    r.classList.remove('bai-host'); kids.forEach(function(k){ k.classList.remove('rs-show','rs-merged'); });
+    var nat=kids.map(function(k){ var cs=getComputedStyle(k); return (cs.display==='none' || cs.visibility==='hidden' || k.hidden) ? null : cs.display; });
+    var txt=kids.map(function(k,i){ return nat[i] && k.id!=='mmSumChart' && k.id!=='msRailChart' && k.id!=='rsCtx' ? (k.innerText||'') : ''; });
+    r.classList.add('bai-host'); if(hadBg) r.classList.add('bg-rail-on');
+    var helpers=[];
+    var last=null, shown=0;
+    kids.forEach(function(k,i){
+      var skip=!nat[i] || (gate && k.classList.contains('bg-rail')) || k.tagName==='BUTTON' || /rail-ai-/.test(k.className) || k.id==='prismPeek' || (!k.textContent.trim() && !k.querySelector('svg,canvas,img'));
+      k.classList.toggle('rs-show', !skip); k.classList.remove('rs-last');
+      if(skip) return; shown++; last=k; k.style.setProperty('--rs-d', nat[i]);
+      var chart=k.classList.contains('bg-rail') || [].slice.call(k.querySelectorAll('svg,canvas')).some(function(g){ return g.getBoundingClientRect().width>=100; });   /* a real graph, not an icon */
+      k.classList.toggle('rs-chart', chart);
+      if(!chart){ k.classList.remove('rs-show'); k.classList.add('rs-merged'); helpers.push([k, txt[i]]); shown--; if(last===k) last=null; }
+    });
+    merge(helpers, gate? WELCOME : null);
+    if(last) last.classList.add('rs-last');
+    var lay=r.parentElement, lr=lay.getBoundingClientRect(), lcs=getComputedStyle(lay);
+    r.classList.remove('rs-pin'); floor();
+    var sc=sumChart(r), scOn=!!(sc && !gate && B.dataset.view==='today' && !r.classList.contains('bg-rail-on') && !B.classList.contains('msum-open') && !B.classList.contains('inv-open') && !B.classList.contains('xp-open'));
+    if(sc && sc.classList.contains('on')!==scOn) sc.classList.toggle('on', scOn);
+    r.classList.remove('rs-both');
+    var msc=document.getElementById('msRailChart'), msOn=!!(msc && msc.parentElement===r && msc.classList.contains('on'));
+    var top=true; ctxEl();
+    if(r.classList.contains('rs-top')!==top) r.classList.toggle('rs-top', top);
+    r.classList.toggle('rs-solo', shown===0 && !scOn && !msOn);
+  }
+  /* the page's helper is no longer its own block: Boldin AI opens with it, in one short line */
+  var lastKey=null, ctaMap={}, mt=null, mine=false;
+  /* page scripts that open Boldin AI with their own long intro get the same treatment: first sentence only */
+  function wrap(){ var ai=window.__bai; if(!ai || ai.__rsWrap) return; ai.__rsWrap=true; var orig=ai.context;
+    ai.context=function(html, list){ if(!home() && B.classList.contains('rs-on')){ lastKey=null; return null; }   /* the page line carries context now; the conversation is the member's */
+      return orig.call(ai, html, list); }; }
+  setTimeout(wrap, 600);
+  /* full view measures the panel's box first, so give it its box back before the older handler runs */
+  window.addEventListener('click', function(e){ var f=e.target.closest && e.target.closest('.bai .full'); if(!f) return; var r=document.querySelector('.rail.bai-host.rs-top'); if(r && !B.classList.contains('bai-full')) r.classList.remove('rs-top'); }, true);
+  var inputted=false, WELCOME='<b>This is your money, Marshall.</b> Every balance you add brings the picture into focus.';
+  function typed(e){ if(inputted || !e.isTrusted || B.dataset.view!=='today') return; var t=e.target;   /* only the member's own typing counts, never a script's */ if(!t || !t.closest || t.closest('.bai') || !t.closest('.layout.page.on .center, .cx-sheet')) return; var tn=document.querySelector('.topnav'); if(!tn || getComputedStyle(tn).display==='none') return;   /* signing in is not an input */ inputted=true; soon(); }
+  window.addEventListener('input', typed, true); window.addEventListener('change', typed, true);
+  function merge(helpers, welcome){
+    var ai=window.__bai; if(!ai || !ai.isOpen() || hold) return;
+    var ctas=[], lines=[];
+    helpers.forEach(function(h){
+      var links=[].slice.call(h[0].matches('a,button,[role="button"]')? [h[0]] : h[0].querySelectorAll('a,button,[role="button"]'));
+      var lt=links.map(function(a){ return (a.textContent||'').replace(/\s+/g,' ').trim(); });
+      links.forEach(function(a,i){ if(lt[i] && ctas.length<2) ctas.push([lt[i], a]); });
+      h[1].split('\n').forEach(function(l){ l=l.replace(/\s+/g,' ').trim(); if(l && l.length>1 && lt.indexOf(l)<0) lines.push(l); });
+    });
+    var key=welcome? 'welcome' : lines.join('|');
+    if(key===lastKey) return; lastKey=key;
+    var html, list=null, map={};
+    ctas.forEach(function(c){ map[c[0]]=c[1]; });
+    if(welcome){ html=welcome; if(ctas.length) list=ctas.map(function(c){ return c[0]; }); }
+    else if(lines.length){
+      var title=lines[0], rest=lines.slice(1), body=rest.slice().sort(function(a,b){ return b.length-a.length; })[0]||'';
+      var figs=rest.filter(function(l){ return l!==body && l.length<=28; }).slice(0,2);
+      var sent=(body.match(/^.*?[.!?](?=\s|$)/)||[body])[0]; if(sent.length>130) sent=sent.slice(0,127).replace(/\s+\S*$/,'')+'...';
+      html='<b>'+title+(figs.length? ' · '+figs.join(' ') : '')+'.</b> '+sent;
+      if(ctas.length) list=ctas.map(function(c){ return c[0]; });
+    } else { html='<b>'+pageName()+'.</b> Ask anything about this page or your plan.'; map={}; }
+    clearTimeout(mt); mt=setTimeout(function(){ setCtx(html, list, map); }, 200);
+  }
+  /* ---------- the page line: pinned under the title (and graph), separate from the conversation ---------- */
+  var ctxHtml=null, ctxTimer=null, lastPage=null;
+  function pageName(){
+    var v=B.dataset.view, base={home:'Home', today:'My Money', plan:'My Plans', optimize:'Optimize', profile:'Profile'}[v] || 'This page';
+    var sub=B.classList.contains('xp-open') || B.classList.contains('msum-open') || B.classList.contains('inv-open');
+    var li=sub && [].slice.call(document.querySelectorAll('#xpNav li.active, #xmNav li.active')).filter(function(l){ return l.offsetParent!==null; })[0];
+    return li? li.textContent.replace(/\s+/g,' ').trim() : base;
+  }
+  function hasChat(){ return !!document.querySelector('.bai-thread .bai-msg.user'); }
+  function ctxEl(){ var r=document.querySelector('.rail.bai-host'); if(!r) return null; var c=document.getElementById('rsCtx');
+    if(!c){ c=document.createElement('div'); c.id='rsCtx'; c.setAttribute('role','status'); c.addEventListener('click', function(){ if(c.classList.contains('folded')) c.classList.add('open'); else c.classList.remove('open'); }); }
+    if(c.parentElement!==r) r.appendChild(c); return c; }
+  function typeCtx(c, html){
+    clearInterval(ctxTimer); var m=html.match(/^<b>([\s\S]*?)<\/b>([\s\S]*)$/), head=m? m[1] : '', rest=m? m[2] : html, n=0, total; if(/\.$/.test(head)){ head=head.slice(0,-1); rest='.'+rest; } total=head.length+rest.length;
+    var esc=function(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+    var paint=function(k){ c.innerHTML='<b>'+esc(head.slice(0,k))+'</b><span class="rest">'+esc(rest.slice(0,Math.max(0,k-head.length)))+'</span>'; };
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ paint(total); return; }
+    paint(0); ctxTimer=setInterval(function(){ n+=3; paint(n); if(n>=total) clearInterval(ctxTimer); }, 16);
+  }
+  function setChips(list){
+    var ch=document.querySelector('.bai .bai-chips'), ai=window.__bai; if(!ch || !ai) return;
+    if(list && list.length){ ch.innerHTML=list.map(function(q){ return '<button type="button" data-q="'+q.replace(/"/g,'&quot;')+'">'+q.replace(/</g,'&lt;')+'</button>'; }).join(''); } else ai.resetChips();
+    ch.classList.remove('pre','rise'); if(!document.querySelector('.bai-thread .bai-think')) ch.hidden=false;
+  }
+  function setCtx(html, list, map){
+    var c=ctxEl(); if(!c) return; ctaMap=map||{};
+    if(html!==ctxHtml){ ctxHtml=html; c.classList.remove('open'); typeCtx(c, html); }
+    c.classList.add('on'); setChips(list);
+    var pn=pageName(), th=document.querySelector('.bai-thread');
+    if(th && hasChat() && lastPage && pn!==lastPage){ var last=th.lastElementChild; if(last && last.classList.contains('rs-mark')) last.textContent='Now on '+pn; else { var d=document.createElement('div'); d.className='bai-msg rs-mark'; d.textContent='Now on '+pn; th.appendChild(d); th.scrollTop=th.scrollHeight; } }
+    lastPage=pn; fold();
+  }
+  function fold(){ var c=document.getElementById('rsCtx'), r=document.querySelector('.rail.bai-host'), on=hasChat(); if(c) c.classList.toggle('folded', on); if(r) r.classList.toggle('rs-chat', on); }
+  new MutationObserver(function(){ fold(); }).observe(document.documentElement,{childList:true, subtree:true, attributes:false});
+  window.addEventListener('click', function(e){ var b=e.target.closest && e.target.closest('.bai-chips button'); if(!b) return; var a=ctaMap[(b.textContent||'').trim()]; if(!a || !document.contains(a)) return; e.preventDefault(); e.stopPropagation(); a.click(); }, true);
+  var st=0; window.addEventListener('scroll', function(){ var n=Date.now(); if(n-st<450) return; st=n; setTimeout(keep, 460); }, true);
+
+  /* net worth by tax treatment: the same four groups as the "What's already yours" legend */
+  var NW=[['Tax-deferred',286000,'#0E90AD'],['Real estate',148000,'#FC4C02'],['Taxable',120000,'#12A66F'],['Tax-free',66000,'#C2188C']];
+  function usd(v){ return '$'+Math.round(v).toLocaleString('en-US'); }
+  function sumChart(r){
+    var c=document.getElementById('mmSumChart');
+    if(c && c.parentElement===r) return c;
+    if(c) c.remove();
+    if(B.dataset.view!=='today') return null;
+    var tot=NW.reduce(function(a,x){ return a+x[1]; },0), cx=100, cy=100, R=92, q=66, a0=-Math.PI/2, arcs='';
+    NW.forEach(function(x,i){ var a1=a0+x[1]/tot*2*Math.PI, lg=(a1-a0)>Math.PI?1:0, P=function(rad,a){ return (cx+rad*Math.cos(a)).toFixed(1)+','+(cy+rad*Math.sin(a)).toFixed(1); };
+      arcs+='<path data-i="'+i+'" d="M'+P(R,a0)+' A'+R+','+R+' 0 '+lg+',1 '+P(R,a1)+' L'+P(q,a1)+' A'+q+','+q+' 0 '+lg+',0 '+P(q,a0)+' Z" fill="'+x[2]+'" stroke="#fff" stroke-width="2"/>'; a0=a1; });
+    c=document.createElement('div'); c.id='mmSumChart';
+    c.innerHTML='<div class="nw-rail"><div class="rk">Net worth today</div><div class="bg-donut"><svg viewBox="0 0 200 200" role="img" aria-label="Net worth by tax treatment">'+arcs+'</svg><div class="c"><small data-nw-k>Net worth</small><b data-nw-v>'+usd(tot)+'</b></div><div class="bg-leg">'+NW.map(function(x,i){ return '<span data-i="'+i+'" tabindex="0"><i style="background:'+x[2]+'"></i>'+x[0]+' <b>'+usd(x[1])+' · '+Math.round(100*x[1]/tot)+'%</b></span>'; }).join('')+'</div></div></div>';
+    function hot(i){ var on=i!=null; c.classList.toggle('hot', on);
+      [].slice.call(c.querySelectorAll('[data-i]')).forEach(function(e){ e.classList.toggle('hot', on && +e.getAttribute('data-i')===i); });
+      c.querySelector('[data-nw-k]').textContent=on? NW[i][0] : 'Net worth'; c.querySelector('.rk').textContent=on? NW[i][0] : 'Net worth today'; c.querySelector('[data-nw-v]').textContent=usd(on? NW[i][1] : tot); }
+    function idx(e){ var t=e.target.closest && e.target.closest('[data-i]'); return t? +t.getAttribute('data-i') : null; }
+    c.addEventListener('mouseover', function(e){ hot(idx(e)); }); c.addEventListener('mouseleave', function(){ hot(null); });
+    c.addEventListener('focusin', function(e){ hot(idx(e)); }); c.addEventListener('focusout', function(){ hot(null); });
+    r.appendChild(c); return c;
+  }
+  function keep(){
+    if(busy) return; busy=true;
+    try{
+      var ai=window.__bai;
+      if(ai && !blocked()){
+        B.classList.add('rs-on');
+        if(!home() && ai.active()){ if(!ai.isOpen()) ai.open(); else ai.rehost(); }
+        mark();
+      }
+    }finally{ busy=false; }
+  }
+  function soon(){ [90,130,200,320,560,1000].forEach(function(d){ setTimeout(keep,d); }); }
+  window.addEventListener('click', soon, true);   /* capture: some pages stop their clicks before they bubble */
+  window.addEventListener('boldin:view', soon);
+  window.addEventListener('resize', function(){ setTimeout(keep, 60); });
+  setInterval(function(){ var ai=window.__bai; if(ai && !blocked() && !home() && ai.active() && (!ai.isOpen() || !document.querySelector('.rail.bai-host'))) keep(); }, 700);
+  var lastView=B.dataset.view;
+  new MutationObserver(function(){ if(B.dataset.view!==lastView){ lastView=B.dataset.view; inputted=false; } soon(); }).observe(B,{attributes:true,attributeFilter:['data-view']});   /* every arrival on a page starts without a graph */
+  /* older rail-chat entry points now talk to the one Boldin AI */
+  function alias(){ var a=window.__railAI, ai=window.__bai; if(!a||!ai||a.__rs) return; a.__rs=true; a.send=function(q){ ai.ask(q); }; a.expand=function(){ if(!ai.isOpen()) ai.open(); }; a.collapse=function(){}; }
+  setTimeout(function(){ alias(); keep(); }, 900); setTimeout(function(){ alias(); keep(); }, 1800);
+  /* ---------- Milestones: the rail helps while you add or update one, then congratulates and shows where it lands ---------- */
+  var hold=false, msEd=null, msType='', msPending=null;
+  function say(html, list){ clearTimeout(mt); setCtx(html, list||null, {}); }
+  function msEditor(){ var e=document.querySelector('#events-block .row-editor .edit-card'); return e && e.offsetParent!==null && B.classList.contains('plan-view') && B.dataset.view!=='today' ? e : null; }
+  function field(ed, label){ var l=[].slice.call(ed.querySelectorAll('label')).filter(function(x){ return x.textContent.trim()===label; })[0]; if(!l) return '';
+    var f=l.parentElement.querySelector('select,input,textarea,[contenteditable]'); if(!f) return '';
+    if(f.tagName==='SELECT') return (f.options[f.selectedIndex]||{}).text||''; return (f.value!==undefined? f.value : f.textContent||'').trim(); }
+  var MS_HELP={ 'Retire':'The paycheck stops here, so the year is the number that matters most.', 'Go part-time':'A smaller paycheck for a few years can move the retirement date more than you would expect.', 'Claim Social Security':'Each year you wait, up to 70, raises the benefit for life.', 'Start Medicare':'Coverage starts at 65. Before that, the plan needs a health cost to bridge the gap.', 'Move or downsize':'Enter the year and what the move frees up or costs.', 'Buy or sell a property':'Enter the year and the price. The plan handles the equity.', 'Pay off a loan':'The payment drops out of your spending from this year on.', 'Plan a big trip':'A one-time cost. Give it a year and a rough amount.' };
+  function msHelp(ed, adding){ var t=field(ed,'What happens?'); msType=t;
+    var lead=adding? (t? 'Adding: '+t : 'Adding a milestone') : 'Updating'+(field(ed,'Name')? ': '+field(ed,'Name') : (t? ': '+t : ' a milestone'));
+    say('<b>'+lead+'.</b> '+(adding? (MS_HELP[t]||'Say what happens and when. A rough amount is enough to start.') : 'Change the year or the amount and save. I will show where it lands.'), ['Help me pick the year','What does this change in my plan?']); }
+  function msChart(year){
+    var j=window.__journey, r=document.querySelector('.rail.bai-host'); if(!j || !j.valueAt || !r) return null;
+    var y0=j.span[0], y1=j.span[1], yr=Math.max(y0, Math.min(y1, year||y0)), W=352, H=150, L=6, R=6, T=22, Bm=20, vals=[], mx=0, i;
+    for(i=y0;i<=y1;i++){ var v=j.valueAt(i); vals.push(v); if(v>mx) mx=v; }
+    var X=function(y){ return L+(W-L-R)*(y-y0)/(y1-y0); }, Y=function(v){ return T+(H-T-Bm)*(1-v/mx); }, d='', a='';
+    vals.forEach(function(v,k){ d+=(k?'L':'M')+X(y0+k).toFixed(1)+' '+Y(v).toFixed(1); }); a=d+'L'+X(y1).toFixed(1)+' '+(H-Bm)+'L'+X(y0).toFixed(1)+' '+(H-Bm)+'Z';
+    var vy=j.valueAt(yr), cx=X(yr), cy=Y(vy), anchor=cx>W-70?'end':(cx<70?'start':'middle');
+    var c=document.getElementById('msRailChart'); if(!c){ c=document.createElement('div'); c.id='msRailChart'; }
+    if(c.parentElement!==r) r.appendChild(c);
+    c.innerHTML='<div class="nw-rail"><div class="rk">Where it lands on your plan</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Projected savings with the milestone marked at '+yr+'"><path d="'+a+'" fill="#0E794E" fill-opacity=".08"/><path d="'+d+'" fill="none" stroke="#0E794E" stroke-width="2" stroke-linejoin="round"/><line x1="'+cx.toFixed(1)+'" x2="'+cx.toFixed(1)+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="#9AA0AE" stroke-dasharray="3 4"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="#fff" stroke="#0E794E" stroke-width="2.5"/><text x="'+cx.toFixed(1)+'" y="14" text-anchor="'+anchor+'" style="font-size:12px;font-weight:600;fill:#10182C">'+yr+'</text><text x="'+L+'" y="'+(H-5)+'" style="font-size:11px;fill:#6B7280">'+y0+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end" style="font-size:11px;fill:#6B7280">'+y1+'</text></svg>'
+      +'<div class="bg-leg"><span>Year <b>'+yr+' · Marshall is '+(yr-1965)+'</b></span><span>Projected savings then <b>'+usd(vy)+'</b></span></div></div>';
+    c.classList.add('on'); return c;
+  }
+  function msClear(){ var c=document.getElementById('msRailChart'); if(c) c.classList.remove('on'); if(hold){ hold=false; lastKey=null; } }
+  var msQuiet=null, msSavedAt=0;
+  function isAdd(ed){ return /Add a milestone/.test((ed.innerText||'').slice(0,80)); }
+  function msSaved(p){ msSavedAt=Date.now(); hold=true; msChart(p.year);
+    say('<b>'+(p.adding? 'Nicely done.' : 'Updated.')+'</b> '+p.name+(p.adding? ' is in your plan' : ' now lands')+(p.year? (p.adding? ' for ' : ' in ')+p.year : '')+'.', ['What does this change in my plan?','Add another milestone']); mark(); }
+  function msTick(){
+    var ed=msEditor();
+    if(ed && ed!==msEd){ msEd=ed;
+      if(Date.now()-msSavedAt<4000){ msQuiet=ed; msType=field(ed,'What happens?'); }   /* the form resets after a save: let the congratulation stand */
+      else { msQuiet=null; msClear(); hold=true; msHelp(ed, isAdd(ed)); mark(); } }
+    else if(ed && ed!==msQuiet && field(ed,'What happens?')!==msType){ msHelp(ed, isAdd(ed)); }
+    else if(!ed && msEd){ msEd=null; msQuiet=null; msType=''; if(Date.now()-msSavedAt>4000){ msClear(); keep(); } }
+    else if(hold && (B.dataset.view==='today' || !B.classList.contains('plan-view') || B.classList.contains('xp-open'))){ msEd=null; msQuiet=null; msClear(); keep(); }
+  }
+  setInterval(msTick, 250);
+  function msWake(e){ var ed=msQuiet && e.target.closest && e.target.closest('#events-block .row-editor .edit-card'); if(!ed || ed!==msQuiet || (e.target.closest('.btn-save'))) return; msQuiet=null; msClear(); hold=true; msHelp(ed, isAdd(ed)); mark(); }
+  window.addEventListener('input', msWake, true); window.addEventListener('change', msWake, true);
+  var msClickAt=0;
+  function msSaveClick(e){
+    var sv=e.target.closest && e.target.closest('#events-block .row-editor .btn-save'); var ed=sv && msEditor();
+    if(ed){ if(Date.now()-msClickAt<700) return; msClickAt=Date.now(); var nm=field(ed,'Name'); if(!nm) return;   /* the form will not save without a name */
+      var y=parseInt((field(ed,'When').match(/(19|20)\d\d/)||[])[0],10), p={ adding:isAdd(ed), name:nm, year:y||null }; setTimeout(function(){ msSaved(p); }, 350); return; }
+    var ch=e.target.closest && e.target.closest('.bai-chips button'); if(ch && /^Add another milestone$/.test(ch.textContent.trim())){ e.preventDefault(); e.stopPropagation(); msSavedAt=0; msQuiet=null; msEd=null; var b=[].slice.call(document.querySelectorAll('#events-block button')).filter(function(x){ return x.offsetParent && /Add milestone/.test(x.textContent); })[0]; if(b && !msEditor()) b.click(); var n=msEditor(); if(n){ var f=n.querySelector('[contenteditable],input'); if(f) f.focus(); } }
+  }
+  window.addEventListener('pointerdown', msSaveClick, true); window.addEventListener('mousedown', msSaveClick, true); window.addEventListener('click', msSaveClick, true);
+  window.__railStack={ keep:keep, mark:mark };
+})();
+</script>
 </body>
 
 
@@ -26303,7 +26740,7 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('#xpNav [data-xp]');if(x){show(x.dataset.xp,true);return;}
   const g=e.target.closest('#xpChapters [data-go]');if(g){show(g.dataset.go,true);return;}
   /* anything else in the plan nav hands the column back to the app */
-  if(e.target.closest('#sideNav li, .side-top, .snap-pill, .topnav a, [data-goto], [data-view], [data-ins], [data-key]')) close();
+  if(!e.target.closest('.rail, .bai') && e.target.closest('#sideNav li, .side-top, .snap-pill, .topnav a, [data-goto], [data-view], [data-ins], [data-key]')) close();   /* talking to Boldin AI in the rail is not leaving the page */
   const xa=e.target.closest('#xpChapters [data-xp-ask]');
   if(xa){ e.preventDefault(); const q=xa.dataset.xpAsk; if(window.__railAI && window.__railAI.send){ window.__railAI.expand && window.__railAI.expand(); setTimeout(()=>window.__railAI.send(q), 120); } return; }
   const t=e.target.closest('#xpChapters [data-table]');if(t){const c=$('#'+t.dataset.table);const w=c.querySelector('.tablewrap');const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);
@@ -31898,7 +32335,7 @@ body.bai-open .dock{ opacity:0; transform:translateY(16px); pointer-events:none;
   function isHome(){ var h=document.querySelector('.layout.page[data-page="home"]'); return !!(h && h.classList.contains('on')) && document.body.dataset.view==='home'; }
   function visibleRail(){
     var rails=document.querySelectorAll('.layout.page:not([hidden]) .rail, .layout:not(.page):not([hidden]) .rail');
-    for(var i=0;i<rails.length;i++){ if(rails[i].offsetParent!==null && rails[i].getBoundingClientRect().width>0) return rails[i]; }
+    for(var i=0;i<rails.length;i++){ if((rails[i].offsetParent!==null || rails[i].classList.contains('rs-pin')) && rails[i].getBoundingClientRect().width>0) return rails[i]; }
     return null;
   }
   function findHost(){ if(document.body.classList.contains('sum-open')){ var su=document.body.classList.contains('sum-alt') ? document.querySelector('.sum-layout .sum-ai') : document.querySelector('.sum-layout .sum-route'); if(su) return su; } if(document.body.classList.contains('scn-open')){ var sr=document.querySelector('#scnPage .scn-rail'); if(sr) return sr; } if(isHome()) return homeCol; var r=visibleRail(); if(r) return r; var lays=[].slice.call(document.querySelectorAll('.layout.page.on')).filter(function(l){ return getComputedStyle(l).display!=='none'; }); for(var i=0;i<lays.length;i++){ var rr=lays[i].querySelector(':scope > .rail'); if(rr) return rr; } var opt=document.querySelector('.layout.page.opt-index.on'); return opt && !document.body.classList.contains('fire-page') ? opt.querySelector(':scope > .rail') : null; }
@@ -31964,7 +32401,7 @@ body.bai-open .dock{ opacity:0; transform:translateY(16px); pointer-events:none;
   fullBtn.addEventListener('click',function(){ setFull(!full); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && full) setFull(false); });
   /* a page change closes the rail; it reopens from the ask bar or the star on the new page */
-  document.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('.topnav nav.modes a, .topnav .iconbtn[data-view], [data-hm-go], #sideNav li'); if(!a) return; var toHome=(a.dataset.view==='home')||/^\s*home\s*$/i.test(a.textContent||'')||a.dataset.hmGo==='home'; if(toHome){ document.body.classList.add('bai-still'); homeAI(0); homeAI(60); homeAI(200); return; } if(isOpen() && !/optimize/i.test(a.textContent||'')) setTimeout(close,80); },true);
+  document.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('.topnav nav.modes a, .topnav .iconbtn[data-view], [data-hm-go], #sideNav li'); if(!a) return; var toHome=(a.dataset.view==='home')||/^\s*home\s*$/i.test(a.textContent||'')||a.dataset.hmGo==='home'; if(toHome){ document.body.classList.add('bai-still'); homeAI(0); homeAI(60); homeAI(200); return; } if(isOpen() && !/optimize/i.test(a.textContent||'') && !document.body.classList.contains('rs-on')) setTimeout(close,80); },true);
   /* the ask bar at the bottom: typing there sends into the rail */
   document.addEventListener('keydown',function(e){
     if(e.key!=='Enter') return;
@@ -40479,13 +40916,13 @@ body:not([data-view="plan"]).whatif-open #powerMode, body:not([data-view="plan"]
 #assets-block .ao-dragging{ opacity:.35; }
 #assets-block .ao-ghost{ position:fixed; z-index:200; pointer-events:none; background:#fff; border:1px solid var(--hairline-strong); border-radius:12px; padding:0 16px; box-sizing:border-box; }
 #assets-block .ao-gap{ height:4px; margin:-2px 0; border-radius:2px; background:var(--green-cta); }
-#assets-block .ao-btn{ display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:14px; font-weight:600; color:var(--ink); background:none; border:0; padding:6px 4px; cursor:pointer; }
-#assets-block .ao-btn svg{ width:14px; height:14px; }
-#assets-block .ao-menu{ position:absolute; background:#fff; border:1px solid var(--hairline-strong); border-radius:10px; padding:4px; min-width:180px; z-index:20; }
-#assets-block .ao-menu button{ display:flex; width:100%; text-align:left; font:inherit; font-size:14px; padding:8px 10px; border:0; background:none; border-radius:6px; cursor:pointer; color:var(--ink); }
-#assets-block .ao-menu button:hover{ background:#F6F7F8; }
-#assets-block .ao-menu button.on{ font-weight:600; color:var(--green-cta); }
-#assets-block .ao-menu .hint{ font-size:12px; color:var(--text-secondary); padding:6px 10px 4px; }
+#assets-block .ao-btn, #events-block .ao-btn{ display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:14px; font-weight:600; color:var(--ink); background:none; border:0; padding:6px 4px; cursor:pointer; }
+#assets-block .ao-btn svg, #events-block .ao-btn svg{ width:14px; height:14px; }
+#assets-block .ao-menu, #events-block .ao-menu{ position:absolute; background:#fff; border:1px solid var(--hairline-strong); border-radius:10px; padding:4px; min-width:180px; z-index:20; }
+#assets-block .ao-menu button, #events-block .ao-menu button{ display:flex; width:100%; text-align:left; font:inherit; font-size:14px; padding:8px 10px; border:0; background:none; border-radius:6px; cursor:pointer; color:var(--ink); }
+#assets-block .ao-menu button:hover, #events-block .ao-menu button:hover{ background:#F6F7F8; }
+#assets-block .ao-menu button.on, #events-block .ao-menu button.on{ font-weight:600; color:var(--green-cta); }
+#assets-block .ao-menu .hint, #events-block .ao-menu .hint{ font-size:12px; color:var(--text-secondary); padding:6px 10px 4px; }
 /* groups the member makes: a quiet label with its total, accounts beneath */
 #assets-block .ag-group{ margin:0 0 6px; }
 #assets-block .ag-head{ display:flex; align-items:baseline; gap:10px; padding:22px 24px 8px 16px; border-bottom:1px solid var(--hairline-strong); }
