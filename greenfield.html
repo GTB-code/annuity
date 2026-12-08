@@ -18344,8 +18344,8 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
   var ARR='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var OK='<svg viewBox="0 0 24 24" fill="none" stroke="#0E794E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var CHIP='<span class="tier-chip">'+LOCK+'PlannerPlus</span>';
-  var GKEY='boldin.gate', GATES=['wall','meter','sample','demo'], LOOKS=3, looks=LOOKS, lookView=null, opened={};
-  function gateMode(){ var g=null; try{ g=localStorage.getItem(GKEY); }catch(e){} return GATES.indexOf(g)>=0 ? g : 'wall'; }
+  var GKEY='boldin.gate', GATES=['meter','sample','demo'], LOOKS=3, looks=LOOKS, lookView=null, opened={};
+  function gateMode(){ var g=null; try{ g=localStorage.getItem(GKEY); }catch(e){} return GATES.indexOf(g)>=0 ? g : 'meter'; }   /* Wall is no longer an option; a saved 'wall' falls back to Meter */
   function setGate(g){ try{ localStorage.setItem(GKEY, g); }catch(e){} if(g==='meter'){ looks=LOOKS; lookView=null; opened={}; [].slice.call(document.querySelectorAll('#xpChapters .view.tier-out')).forEach(function(v){ v.classList.remove('tier-out'); }); }   /* choosing Meter again refills the looks */ apply(); }
   /* three members: 'plus' (subscriber), 'trial' = Basic (free, gated; the class tier-trial means "gated"), 'trialing' = card entered and checked out, 14 days with everything open */
   function tier(){ var v=null; try{ v=localStorage.getItem(KEY); }catch(e){ v=B.classList.contains('tier-trial')? 'trial' : (B.classList.contains('tier-trialing')? 'trialing' : 'plus'); } return v==='trialing' ? 'trialing' : ((v==='trial' || v==='basic') ? 'trial' : 'plus'); }
@@ -18592,7 +18592,7 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
   var tog=null;
   function toggle(){
     if(!tog){ tog=document.createElement('div'); tog.id='tierToggle'; tog.setAttribute('role','group'); tog.setAttribute('aria-label','Demo member');
-      tog.innerHTML='<div class="seg"><button type="button" data-t="plus">Plus</button><button type="button" data-t="trial">Basic</button><button type="button" data-t="trialing">Trial</button></div><div class="seg g" role="group" aria-label="Gate approach"><button type="button" data-g="wall">Wall</button><button type="button" data-g="meter">Meter</button><button type="button" data-g="sample">Sample</button><button type="button" data-g="demo">Demo</button></div>'; B.appendChild(tog);
+      tog.innerHTML='<div class="seg"><button type="button" data-t="plus">Plus</button><button type="button" data-t="trial">Basic</button><button type="button" data-t="trialing">Trial</button></div><div class="seg g" role="group" aria-label="Gate approach"><button type="button" data-g="meter">Meter</button><button type="button" data-g="sample">Sample</button><button type="button" data-g="demo">Demo</button></div>'; B.appendChild(tog);
       tog.addEventListener('click', function(e){ e.stopPropagation();   /* switching member must not navigate */ var b=e.target.closest('button[data-t]'); if(b) set(b.dataset.t); var gb=e.target.closest('button[data-g]'); if(gb) setGate(gb.dataset.g); }); }
     var tn=document.querySelector('.topnav'), on=!!tn && getComputedStyle(tn).display!=='none';
     if(tog.classList.contains('show')!==on) tog.classList.toggle('show', on);
