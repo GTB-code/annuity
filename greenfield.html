@@ -17763,17 +17763,21 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
 
 
 <style id="railWidthCSS">
-/* One width for the right rail and for Boldin AI, on every page: 352px. Opening Boldin AI no longer resizes the page.
+/* One width for the right rail and for Boldin AI, on every page: var(--rail-w). Opening Boldin AI no longer resizes the page.
    Several style blocks are added at runtime after this one, so these rules carry extra weight (html prefix) to win. */
-html body .hm-page .grid2, html body.bai-open .hm-page .grid2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) 352px !important; }
-html body .hm-page .bai-col .bai, html body.bai-open .hm-page .bai-col .bai{ width:352px !important; }
-html body.bai-open .hm-page .welcome{ margin-right:calc(352px + 24px) !important; }
-html body.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:minmax(0,1fr) 352px !important; }
-html body.opt-v2.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:220px minmax(0,1fr) 352px !important; }
-html body.opt-stage.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:200px minmax(0,1fr) 352px !important; }
-html body.scn-open.bai-open #scnPage .scn-frame{ grid-template-columns:minmax(0,1fr) 352px !important; }
+html body .hm-page .grid2, html body.bai-open .hm-page .grid2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--rail-w) !important; }
+html body .hm-page .bai-col .bai, html body.bai-open .hm-page .bai-col .bai{ width:var(--rail-w) !important; }
+html body.bai-open .hm-page .welcome{ margin-right:calc(var(--rail-w) + 24px) !important; }
+html body.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:minmax(0,1fr) var(--rail-w) !important; }
+html body.opt-v2.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:220px minmax(0,1fr) var(--rail-w) !important; }
+html body.opt-stage.bai-open:not(.fire-page) .layout.page.opt-index{ grid-template-columns:200px minmax(0,1fr) var(--rail-w) !important; }
+html body.scn-open.bai-open #scnPage .scn-frame{ grid-template-columns:minmax(0,1fr) var(--rail-w) !important; }
 html body.ai-expanded:not(.tri-cols) .layout{ grid-template-columns:200px minmax(0,670px) 1fr !important; }
-html body.ai-expanded:not(.tri-cols) .dock .dock-inner{ grid-template-columns:200px minmax(0,1fr) 352px !important; }   /* the Ask bar lines up with the rail above it */
+html body.ai-expanded:not(.tri-cols) .dock .dock-inner{ grid-template-columns:200px minmax(0,1fr) var(--rail-w) !important; }   /* the Ask bar lines up with the rail above it */
+/* the standard three-column pages: the rail is var(--rail-w), and the centre column gives up the 50px */
+/* the rail flexes with the window between a floor and a ceiling; the centre column takes everything else and never drops below its own floor */
+:root{ --rail-w:clamp(320px, 28vw, 402px); --center-min:420px; }
+@media (min-width:1040px){ html body .layout.page:not(.opt-index):has(> .rail){ grid-template-columns:200px minmax(var(--center-min),1fr) var(--rail-w) !important; } }
 </style>
 
 
@@ -17814,7 +17818,7 @@ html body.rs-on .layout.page.on:has(> .rail.bai-host) > .center{ padding-bottom:
 /* nothing but the chart and Boldin AI ever shows in the rail, even for the instant before a new helper is folded in */
 html body.rs-on .rail.bai-host > :not(.bai):not(.rs-show):not(#mmSumChart):not(#msRailChart):not(#rsCtx){ display:none !important; }
 /* pinned to the window, so a page that gets shorter or scrolls itself cannot drag the rail with it */
-html body.rs-on .rail.bai-host.rs-pin{ position:fixed !important; left:var(--rs-left); top:97px; width:352px; }
+html body.rs-on .rail.bai-host.rs-pin{ position:fixed !important; left:var(--rs-left); top:97px; width:var(--rail-w); }
 /* My Money summary: net worth donut on top of the rail */
 html body .rail > #mmSumChart, html body .rail > #msRailChart, html body .rail > #rsCtx{ display:none !important; }
 /* the page line: under the title and any graph, above the conversation */
@@ -17837,8 +17841,8 @@ html body.rs-on .rail.bai-host > #msRailChart.on{ display:block !important; visi
 #msRailChart svg{ display:block; width:100%; height:auto; }
 #msRailChart .bg-leg{ font-size:13.5px; margin-top:10px; }
 html body.rs-on .rail.bai-host > #mmSumChart.on{ display:block !important; visibility:visible !important; opacity:1 !important; order:1; flex:0 0 auto; }
-/* Home: Boldin AI is the same 352px as every rail, with no divider line */
-html body.rs-on .hm-page .bai-col .bai:not(.is-full):not(.is-moving){ border-left:0 !important; padding-left:0 !important; width:352px !important; }
+/* Home: Boldin AI is the same var(--rail-w) as every rail, with no divider line */
+html body.rs-on .hm-page .bai-col .bai:not(.is-full):not(.is-moving){ border-left:0 !important; padding-left:0 !important; width:var(--rail-w) !important; }
 #mmSumChart .nw-rail{ display:block; margin:0 0 18px; min-height:339px; }
 html body.rs-on .rail.bai-host > #mmSumChart.on{ margin-bottom:18px; }
 #mmSumChart .bg-donut{ border:0; padding:0; align-items:flex-start; }
@@ -18081,6 +18085,424 @@ html body.rs-on.bai-open:not(.graph-expanded) .dock{ display:none !important; }
   }
   window.addEventListener('pointerdown', msSaveClick, true); window.addEventListener('mousedown', msSaveClick, true); window.addEventListener('click', msSaveClick, true);
   window.__railStack={ keep:keep, mark:mark };
+})();
+</script>
+
+<style id="navHideCSS">
+/* Take Action is out of the top nav for now. Remove this block to bring it back. */
+html body .topnav #navAction{ display:none !important; }
+</style>
+<style id="tierCSS">
+/* ---------- Plus / Trial: one prototype, two members ---------- */
+#tierToggle{ position:fixed; left:20px; bottom:20px; z-index:350; display:none; align-items:center; gap:2px; padding:3px; background:#fff; border:1px solid var(--hairline); border-radius:999px; font-size:12.5px; }
+#tierToggle.show{ display:inline-flex; }
+#tierToggle button{ appearance:none; border:0; background:none; font:inherit; font-weight:600; color:var(--text-secondary); padding:6px 13px; border-radius:999px; cursor:pointer; }
+#tierToggle button[aria-pressed="true"]{ background:#0E794E; color:#fff; }
+#tierToggle button:focus-visible{ outline:2px solid #0E794E; outline-offset:2px; }
+body.flow-open #tierToggle, body.bai-full #tierToggle{ display:none !important; }
+.tier-chip{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:#0E794E; background:#EAF5EF; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+.tier-chip svg{ width:11px; height:11px; }
+/* Trial card: Home only, and only once the member has checked out */
+body:not(.tier-trialing) .tier-tcard{ display:none !important; }
+.tier-tcard{ margin:0 calc(var(--rail-w) + 24px) 22px 0; border:1px solid var(--hairline); border-radius:16px; background:#fff; padding:22px 26px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 28px; align-items:center; min-width:0; }
+.tier-tcard .tk{ font-size:12.5px; font-weight:600; color:#0E794E; margin-bottom:6px; }
+.tier-tcard h3{ margin:0; font-size:24px; font-weight:600; letter-spacing:-.01em; color:var(--ink); }
+.tier-tcard p{ margin:6px 0 0; font-size:15px; line-height:1.5; color:var(--text-secondary); max-width:60ch; }
+.tier-tcard .tier-link{ margin-top:0; }
+.tier-tcard .tier-days i::after{ width:7%; }
+#tierToggle .seg button{ padding-left:11px; padding-right:11px; }
+/* Boldin AI stays level with the welcome line; the trial card only pushes the cards down */
+html body.tier-trialing .hm-page .bai-col{ position:relative; top:calc(-1 * var(--tcard-h, 0px)); }
+/* Trial Home */
+body:not(.tier-trial) .tier-card{ display:none !important; }
+body.tier-trial .hm-page .grid2 > :not(.tier-card):not(.bai-col){ display:none !important; }
+body.tier-trial .hm-page .hm-customize, body.tier-trial .hm-page .topzone, body.tier-trial .hm-page .fullzone{ display:none !important; }
+.tier-card{ border:1px solid var(--hairline); border-radius:16px; background:#fff; padding:24px 26px; min-width:0; }
+.tier-card.span2{ grid-column:1 / span 2; }
+.tier-card h3{ margin:0; font-size:21px; font-weight:600; letter-spacing:-.01em; color:var(--ink); }
+.tier-card .tk{ font-size:12.5px; font-weight:600; color:var(--text-muted); margin-bottom:8px; }
+.tier-card p{ margin:8px 0 0; font-size:15px; line-height:1.5; color:var(--text-secondary); max-width:62ch; }
+.tier-hero{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px 28px; align-items:center; }
+.tier-hero h3{ font-size:28px; }
+.tier-hero .acts{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.tier-hero .cta, #tierGate .cta, .tier-gate .cta{ appearance:none; border:0; background:#0E794E; color:#fff; font:inherit; font-weight:600; font-size:15px; padding:12px 20px; border-radius:10px; cursor:pointer; white-space:nowrap; }
+.tier-hero small{ font-size:12.5px; color:var(--text-muted); }
+.tier-days{ grid-column:1 / -1; display:flex; align-items:center; gap:12px; font-size:12.5px; color:var(--text-muted); }
+.tier-days i{ flex:1; height:6px; border-radius:999px; background:#EEF1F4; position:relative; overflow:hidden; }
+.tier-days i::after{ content:''; position:absolute; inset:0 auto 0 0; width:36%; background:#0E794E; border-radius:999px; }
+.tier-finds{ margin-top:14px; }
+.tier-find{ display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:16px; align-items:center; padding:14px 0; border-top:1px solid var(--hairline); cursor:pointer; }
+.tier-find b{ display:block; font-size:15.5px; font-weight:600; color:var(--ink); }
+.tier-find span.d{ display:block; font-size:13.5px; color:var(--text-secondary); margin-top:2px; }
+.tier-find .v{ font-size:19px; font-weight:600; color:var(--ink); white-space:nowrap; }
+.tier-big{ font-size:38px; font-weight:600; letter-spacing:-.02em; color:var(--ink); line-height:1.1; margin-top:2px; }
+.tier-big.masked{ color:#B9C0CC; letter-spacing:.04em; }
+.tier-link{ display:inline-flex; align-items:center; gap:5px; margin-top:14px; font-size:14px; font-weight:600; color:#0E794E; background:none; border:0; padding:0; cursor:pointer; font-family:inherit; }
+.tier-link svg{ width:13px; height:13px; }
+.tier-two{ display:grid; grid-template-columns:1fr 1fr; gap:0 28px; margin-top:12px; }
+.tier-two ul{ list-style:none; margin:6px 0 0; padding:0; }
+.tier-two li{ font-size:14px; color:var(--text-secondary); padding:6px 0; display:flex; gap:9px; align-items:flex-start; }
+.tier-two li svg{ width:14px; height:14px; flex:none; margin-top:3px; }
+.tier-two .h{ font-size:13.5px; font-weight:600; color:var(--ink); }
+/* gated sections */
+body.tier-trial .acc.tier-locked > :not(.acc-head):not(.tier-gate){ display:none !important; }
+body.tier-trial .acc.tier-locked > .acc-head button, body.tier-trial .acc.tier-locked > .acc-head .cx-all, body.tier-trial .acc.tier-locked > .acc-head .btn{ display:none !important; }
+body:not(.tier-trial) .tier-gate, body:not(.tier-trial) .tier-lock, body:not(.tier-trial) .tier-note{ display:none !important; }
+.tier-gate{ border:1px solid var(--hairline); border-radius:14px; padding:20px 22px; margin:14px 0 6px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 24px; align-items:center; background:#FBFCFD; }
+.tier-gate b{ display:block; font-size:16px; font-weight:600; color:var(--ink); }
+.tier-gate span.d{ display:block; font-size:14px; line-height:1.5; color:var(--text-secondary); margin-top:4px; max-width:56ch; }
+.tier-gate .tier-chip{ margin-bottom:8px; }
+.tier-lock{ display:inline-flex; margin-left:7px; color:var(--text-muted); vertical-align:-1px; }
+.tier-lock svg{ width:12px; height:12px; }
+body.tier-trial .ost-tool.tier-locked{ position:relative; }
+body.tier-trial .ost-tool.tier-locked .ost-icon{ opacity:.38; filter:grayscale(1); }
+body.tier-trial .ost-tool.tier-locked .opt-card-t, body.tier-trial .ost-tool.tier-locked .opt-card-sub{ color:var(--text-muted); }
+.ost-tool > .tier-chip{ position:absolute; top:14px; right:14px; }
+body:not(.tier-trial) .ost-tool > .tier-chip{ display:none; }
+.tier-note{ font-size:14px; color:var(--text-secondary); margin:-6px 0 16px; }
+/* My Plans Explore pages as an upsell */
+body.tier-trial.gate-wall #xpChapters .view.tier-locked > :not(.tier-xp){ display:none !important; }
+body:not(.gate-wall):not(.gate-meter) .tier-xp{ display:none !important; }
+body.gate-meter .view:not(.tier-out) > .tier-xp{ display:none !important; }
+body:not(.tier-trial) .tier-xp{ display:none !important; }
+html body.tier-trial.gate-wall #xpChapters #v-budget.tier-locked > .tier-xp, html body.tier-trial.gate-wall #xpChapters #v-retire.tier-locked > .tier-xp, html body.tier-trial.gate-wall #xpChapters #v-invest.tier-locked > .tier-xp, html body.tier-trial.gate-wall #xpChapters #v-tax.tier-locked > .tier-xp, html body.tier-trial.gate-wall #xpChapters #v-estate.tier-locked > .tier-xp{ display:block !important; }
+html body.tier-trial.gate-wall #xpChapters .view.tier-locked > .stg{ display:none !important; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp h1{ margin:0; font-size:32px; font-weight:400; letter-spacing:-.01em; color:var(--ink); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp .q{ margin:6px 0 0; font-size:16px; color:var(--text-secondary); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-keys{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0 0; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-keys .k{ border:1px solid var(--hairline); border-radius:14px; padding:16px 18px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-keys .k span{ display:block; font-size:13.5px; color:var(--text-secondary); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-keys .k b{ display:block; margin-top:4px; font-size:26px; font-weight:600; letter-spacing:.08em; color:#C5CBD6; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel{ border:1px solid var(--hairline); border-radius:16px; padding:26px 28px; margin-top:16px; background:#FBFCFD; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel h2{ margin:10px 0 0; font-size:24px; font-weight:600; letter-spacing:-.01em; color:var(--ink); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel p{ margin:10px 0 0; font-size:15.5px; line-height:1.55; color:var(--text-secondary); max-width:58ch; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel ul{ list-style:none; margin:16px 0 0; padding:0; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel li{ display:flex; gap:10px; align-items:flex-start; font-size:15px; color:var(--ink); padding:6px 0; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel li svg{ width:15px; height:15px; flex:none; margin-top:3px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel .row{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:20px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel .cta{ appearance:none; border:0; background:#0E794E; color:#fff; font:inherit; font-weight:600; font-size:15px; padding:12px 20px; border-radius:10px; cursor:pointer; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp-panel small{ font-size:12.5px; color:var(--text-muted); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-chip{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:#0E794E; background:#EAF5EF; border-radius:999px; padding:3px 9px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-chip svg{ width:11px; height:11px; }
+/* ---- gate approach 2, Meter: the page works in full, three times a month. A counter is the only reminder, until the looks run out ---- */
+body:not(.tier-trial) .tier-meter, body:not(.gate-meter) .tier-meter, body:not(.tier-trial) .tier-sample, body:not(.gate-sample) .tier-sample{ display:none !important; }
+html body.tier-trial.gate-meter #xpChapters #v-budget.tier-locked > .tier-meter, html body.tier-trial.gate-meter #xpChapters #v-retire.tier-locked > .tier-meter, html body.tier-trial.gate-meter #xpChapters #v-invest.tier-locked > .tier-meter, html body.tier-trial.gate-meter #xpChapters #v-tax.tier-locked > .tier-meter, html body.tier-trial.gate-meter #xpChapters #v-estate.tier-locked > .tier-meter{ display:flex !important; }
+html body.tier-trial.gate-meter #xpChapters #v-budget.tier-locked.tier-out > .tier-meter, html body.tier-trial.gate-meter #xpChapters #v-retire.tier-locked.tier-out > .tier-meter, html body.tier-trial.gate-meter #xpChapters #v-invest.tier-locked.tier-out > .tier-meter, html body.tier-trial.gate-meter #xpChapters #v-tax.tier-locked.tier-out > .tier-meter, html body.tier-trial.gate-meter #xpChapters #v-estate.tier-locked.tier-out > .tier-meter{ display:none !important; }
+html body.tier-trial.gate-meter #xpChapters .view.tier-locked.tier-out > :not(.tier-xp){ display:none !important; }
+html body.tier-trial.gate-meter #xpChapters #v-budget.tier-locked.tier-out > .tier-xp, html body.tier-trial.gate-meter #xpChapters #v-retire.tier-locked.tier-out > .tier-xp, html body.tier-trial.gate-meter #xpChapters #v-invest.tier-locked.tier-out > .tier-xp, html body.tier-trial.gate-meter #xpChapters #v-tax.tier-locked.tier-out > .tier-xp, html body.tier-trial.gate-meter #xpChapters #v-estate.tier-locked.tier-out > .tier-xp{ display:block !important; }
+body.gate-meter.tier-trial .view.tier-out .tier-xp{ display:block !important; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-meter{ position:sticky; top:100px; z-index:5; align-items:center; gap:14px; background:#fff; border:1px solid var(--hairline); border-radius:999px; padding:8px 8px 8px 16px; margin:0 0 18px; font-size:14px; color:var(--text-secondary); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-meter .dots{ display:inline-flex; gap:5px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-meter .dots i{ width:9px; height:9px; border-radius:50%; border:1.5px solid #0E794E; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-meter .dots i.used{ background:#0E794E; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-meter b{ font-weight:600; color:var(--ink); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-meter .sp{ flex:1; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-meter .cta{ appearance:none; border:0; background:#0E794E; color:#fff; font:inherit; font-weight:600; font-size:13.5px; padding:8px 14px; border-radius:999px; cursor:pointer; white-space:nowrap; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-xp .outnote{ display:none; }
+html body.tier-trial.gate-meter #xpChapters .view.tier-locked .tier-xp .outnote{ display:block; margin:0 0 6px; font-size:14px; font-weight:600; color:#0E794E; }
+/* ---- gate approach 4, Demo: a short looping film of the page, on sample data, in place of the page ---- */
+body:not(.tier-trial) .tier-demo, body:not(.gate-demo) .tier-demo{ display:none !important; }
+html body.tier-trial.gate-demo #xpChapters .view.tier-locked > :not(.tier-demo){ display:none !important; }
+html body.tier-trial.gate-demo #xpChapters #v-budget.tier-locked > .tier-demo, html body.tier-trial.gate-demo #xpChapters #v-retire.tier-locked > .tier-demo, html body.tier-trial.gate-demo #xpChapters #v-invest.tier-locked > .tier-demo, html body.tier-trial.gate-demo #xpChapters #v-tax.tier-locked > .tier-demo, html body.tier-trial.gate-demo #xpChapters #v-estate.tier-locked > .tier-demo{ display:block !important; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-demo h1{ margin:0; font-size:32px; font-weight:400; letter-spacing:-.01em; color:var(--ink); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-demo .q{ margin:6px 0 0; font-size:16px; color:var(--text-secondary); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film{ margin-top:20px; border:1px solid var(--hairline); border-radius:16px; background:#fff; padding:18px 20px 16px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .ftop{ display:flex; align-items:center; gap:10px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .ftag{ font-size:11.5px; font-weight:600; color:var(--text-secondary); border:1px solid var(--hairline); border-radius:999px; padding:3px 10px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fsp{ flex:1; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fpause{ appearance:none; border:1px solid var(--hairline); background:#fff; border-radius:999px; font:inherit; font-size:12.5px; font-weight:600; color:var(--text-secondary); padding:5px 12px; cursor:pointer; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .ftiles{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .ftile{ border:1px solid var(--hairline); border-radius:12px; padding:12px 14px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .ftile span{ display:block; font-size:12.5px; color:var(--text-secondary); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .ftile b{ display:block; margin-top:2px; font-size:24px; font-weight:600; color:#0E794E; transition:opacity .25s ease; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fchart{ position:relative; height:190px; margin-top:16px; display:flex; align-items:flex-end; gap:5px; padding:0 2px; border-bottom:1px solid var(--hairline); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fchart i{ flex:1; border-radius:3px 3px 0 0; background:#BFE3D0; transition:height .9s cubic-bezier(.2,.7,.2,1), background-color .5s ease; min-height:2px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fchart i.hot{ background:#0E794E; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fptr{ position:absolute; bottom:0; width:2px; height:100%; background:none; border-left:1.5px dashed #10182C; opacity:.55; transition:left .9s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fptr em{ position:absolute; top:-2px; left:8px; font-style:normal; font-size:11.5px; font-weight:600; color:#fff; background:#10182C; border-radius:999px; padding:2px 9px; white-space:nowrap; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fptr.flip em{ left:auto; right:8px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fcap{ margin-top:14px; min-height:44px; font-size:16px; font-weight:600; color:var(--ink); transition:opacity .25s ease; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fsteps{ display:flex; gap:6px; margin-top:8px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fsteps i{ flex:1; height:3px; border-radius:999px; background:#EEF1F4; overflow:hidden; position:relative; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fsteps i.on::after{ content:''; position:absolute; inset:0; background:#0E794E; transform-origin:left; animation:tierFilmStep var(--fdur, 3200ms) linear both; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film .fsteps i.done{ background:#0E794E; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-film.paused .fsteps i.on::after{ animation-play-state:paused; }
+@keyframes tierFilmStep{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+html body.tier-trial #xpChapters .view.tier-locked .tier-demo .row{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:18px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-demo .cta{ appearance:none; border:0; background:#0E794E; color:#fff; font:inherit; font-weight:600; font-size:15px; padding:12px 20px; border-radius:10px; cursor:pointer; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-demo small{ font-size:12.5px; color:var(--text-muted); }
+@media (prefers-reduced-motion: reduce){ html body.tier-trial #xpChapters .view.tier-locked .tier-film .fchart i, html body.tier-trial #xpChapters .view.tier-locked .tier-film .fptr{ transition:none; } html body.tier-trial #xpChapters .view.tier-locked .tier-film .fsteps i.on::after{ animation:none; } }
+/* Demo marks locked items with a play triangle */
+body.tier-trial.gate-demo .tier-lock svg, body.tier-trial.gate-demo .tier-chip svg{ display:none; }
+body.tier-trial.gate-demo .tier-lock::after, body.tier-trial.gate-demo .tier-chip::before{ content:''; display:inline-block; width:0; height:0; border-left:7px solid #0E794E; border-top:4.5px solid transparent; border-bottom:4.5px solid transparent; }
+body.tier-trial.gate-demo .ost-tool.tier-locked .ost-icon{ filter:none; opacity:.6; }
+/* ---- how "locked" is shown changes with the approach ---- */
+/* Wall: a padlock (the default markup). Meter: a count of looks left, no padlock. Sample: a dashed "Preview" tag. */
+body.tier-trial.gate-meter .tier-lock svg, body.tier-trial.gate-sample .tier-lock svg{ display:none; }
+body.tier-trial.gate-meter .tier-lock::after{ content:attr(data-left); font-size:10.5px; font-weight:600; color:#fff; background:#0E794E; border-radius:999px; padding:1px 7px; vertical-align:1px; }
+body.tier-trial.gate-meter .tier-lock:not([data-left])::after{ content:'Plus'; }
+body.tier-trial.gate-sample .tier-lock{ margin-left:5px; }
+body.tier-trial.gate-sample .tier-lock::after{ content:'Peek'; font-size:10px; font-weight:600; color:var(--text-secondary); border:1px dashed #9AA3B2; border-radius:5px; padding:0 5px; vertical-align:1px; }
+body.tier-trial.gate-meter .tier-chip{ background:#0E794E; color:#fff; }
+body.tier-trial.gate-meter .tier-chip svg, body.tier-trial.gate-sample .tier-chip svg{ display:none; }
+body.tier-trial.gate-sample .tier-chip, html body.tier-trial.gate-sample #xpChapters .view.tier-locked .tier-chip{ background:none; border:1px dashed #0E794E; border-radius:6px; }
+html body.tier-trial.gate-meter #xpChapters .view.tier-locked .tier-chip{ background:#0E794E; color:#fff; }
+html body.tier-trial.gate-sample #xpChapters .view.tier-locked .tier-sample li svg{ display:none; }
+html body.tier-trial.gate-sample #xpChapters .view.tier-locked .tier-sample li::before{ content:'+'; width:18px; height:18px; flex:none; display:inline-flex; align-items:center; justify-content:center; border:1px dashed #9AA3B2; border-radius:5px; font-size:13px; font-weight:400; color:var(--text-secondary); }
+body.tier-trial.gate-meter .ost-tool.tier-locked .ost-icon, body.tier-trial.gate-sample .ost-tool.tier-locked .ost-icon{ filter:none; opacity:.6; }
+/* ---- gate approach 3, Sample: the first chart is real and yours to use; the rest of the page is a list of what is locked ---- */
+html body.tier-trial.gate-sample #xpChapters #v-budget.tier-locked > .tier-sample, html body.tier-trial.gate-sample #xpChapters #v-retire.tier-locked > .tier-sample, html body.tier-trial.gate-sample #xpChapters #v-invest.tier-locked > .tier-sample, html body.tier-trial.gate-sample #xpChapters #v-tax.tier-locked > .tier-sample, html body.tier-trial.gate-sample #xpChapters #v-estate.tier-locked > .tier-sample{ display:block !important; }
+html body.tier-trial.gate-sample #xpChapters .view.tier-locked > .stg > .stg-card ~ *{ display:none !important; }
+html body.tier-trial.gate-sample #xpChapters .view.tier-locked > .stg{ min-height:0 !important; padding-bottom:0 !important; margin-bottom:0 !important; }
+html body.tier-trial.gate-sample #xpChapters #v-invest.tier-locked > :not(.tier-meter):not(.tier-xp):not(.tier-sample){ max-height:560px; overflow:hidden; -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent); }
+html body.tier-trial.gate-sample #xpChapters #v-invest.tier-locked > .nextrow{ display:none !important; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample{ margin-top:0; border:1px solid var(--hairline); border-radius:16px; padding:22px 24px; background:#FBFCFD; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample h2{ margin:10px 0 0; font-size:21px; font-weight:600; color:var(--ink); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample p{ margin:6px 0 0; font-size:14.5px; color:var(--text-secondary); }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample ul{ list-style:none; margin:14px 0 0; padding:0; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample li{ display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--hairline); font-size:15.5px; font-weight:600; color:var(--ink); cursor:pointer; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample li svg{ width:15px; height:15px; color:var(--text-muted); flex:none; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample li em{ margin-left:auto; font-style:normal; font-size:13px; font-weight:600; color:#0E794E; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample .row{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:18px; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample .cta{ appearance:none; border:0; background:#0E794E; color:#fff; font:inherit; font-weight:600; font-size:15px; padding:11px 18px; border-radius:10px; cursor:pointer; white-space:nowrap; }
+html body.tier-trial #xpChapters .view.tier-locked .tier-sample small{ font-size:12.5px; color:var(--text-muted); }
+/* the toggle grows a second row for the gate approach */
+#tierToggle{ flex-direction:column; align-items:stretch; border-radius:16px; gap:3px; padding:4px; }
+#tierToggle .seg{ display:flex; gap:2px; }
+#tierToggle .seg button{ flex:1; }
+#tierToggle .seg.g{ border-top:1px solid var(--hairline); padding-top:4px; }
+#tierToggle .seg.g button{ font-size:11.5px; padding:5px 9px; }
+#tierToggle .seg.g button[aria-pressed="true"]{ background:#10182C; }
+#tierToggle .seg.g button{ flex:1; }
+body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
+/* gate dialog */
+#tierGate{ position:fixed; inset:0; z-index:600; display:none; align-items:center; justify-content:center; background:rgba(16,24,44,.34); padding:24px; }
+#tierGate.show{ display:flex; }
+#tierGate .panel{ background:#fff; border:1px solid var(--hairline); border-radius:18px; width:min(520px,100%); padding:30px 32px 26px; }
+#tierGate h2{ margin:10px 0 0; font-size:24px; font-weight:600; letter-spacing:-.01em; color:var(--ink); }
+#tierGate p{ margin:10px 0 0; font-size:15.5px; line-height:1.55; color:var(--text-secondary); }
+#tierGate .row{ display:flex; align-items:center; gap:16px; margin-top:22px; }
+#tierGate .later{ appearance:none; border:0; background:none; font:inherit; font-size:14.5px; font-weight:600; color:var(--text-secondary); cursor:pointer; padding:10px 4px; }
+#tierGate small{ display:block; margin-top:14px; font-size:12.5px; color:var(--text-muted); }
+</style>
+<script id="tierJS">
+(function(){
+  'use strict';
+  var B=document.body, KEY='boldin.tier';
+  var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var ARR='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var OK='<svg viewBox="0 0 24 24" fill="none" stroke="#0E794E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var CHIP='<span class="tier-chip">'+LOCK+'PlannerPlus</span>';
+  var GKEY='boldin.gate', GATES=['wall','meter','sample','demo'], LOOKS=3, looks=LOOKS, lookView=null, opened={};
+  function gateMode(){ var g=null; try{ g=localStorage.getItem(GKEY); }catch(e){} return GATES.indexOf(g)>=0 ? g : 'wall'; }
+  function setGate(g){ try{ localStorage.setItem(GKEY, g); }catch(e){} if(g==='meter'){ looks=LOOKS; lookView=null; opened={}; [].slice.call(document.querySelectorAll('#xpChapters .view.tier-out')).forEach(function(v){ v.classList.remove('tier-out'); }); }   /* choosing Meter again refills the looks */ apply(); }
+  /* three members: 'plus' (subscriber), 'trial' = Basic (free, gated; the class tier-trial means "gated"), 'trialing' = card entered and checked out, 14 days with everything open */
+  function tier(){ var v=null; try{ v=localStorage.getItem(KEY); }catch(e){ v=B.classList.contains('tier-trial')? 'trial' : (B.classList.contains('tier-trialing')? 'trialing' : 'plus'); } return v==='trialing' ? 'trialing' : ((v==='trial' || v==='basic') ? 'trial' : 'plus'); }
+  function set(t){ try{ localStorage.setItem(KEY, t); }catch(e){} apply(t); }
+  function upgrade(){ closeGate(); var u=document.getElementById('pfaUpgrade'); if(u) u.click(); }
+
+  /* ---- what is gated, and the member's own stake in it ---- */
+  var MONEY={ 'Debts':['Your debts are not in the plan yet.','$20,550 across your loans changes how long the money lasts. PlannerPlus models every payoff date against your plan.'],
+              'Home & Real Estate':['Your largest asset is sitting outside the plan.','$905,000 in property. PlannerPlus models keeping it, selling it or downsizing, and what each does to your retirement.'] };
+  var XM={ invest:['Investments','Is your $472,000 invested the way your plan needs?','Your mix has drifted 8 points toward stocks since June. PlannerPlus checks it against your target and shows the moves, account by account.'],
+           budget:['Budgeting','Where does $8,850 a month go, and will it last?','PlannerPlus maps your spending now and through retirement, category by category, so a shortfall shows up years before it arrives.'] };
+  var TOOLS={ 'Stress Test':['Would your plan survive a bad decade?','Stress Test runs your plan through 1,000 market futures. Right now you are planning on one.'],
+              'Social Security':['Claiming at the wrong age is permanent.','The gap between your best and worst claiming ages is worth about $65,000. PlannerPlus finds the pair of ages that pays the most.'],
+              'Asset Allocation':['Your mix has drifted since June.','8 points toward stocks, on $472,000. PlannerPlus shows the gap to your target and which account to fix it in.'],
+              'Tax Planning':['A Roth window closes December 31.','You have $17,800 of room under the 12% bracket this year, and five more low-bracket Decembers after it. PlannerPlus lays out each one.'],
+              'Detailed Budgeter':['Retirement spending is not one number.','PlannerPlus maps 70 categories now and after you stop working, so the plan reflects the life you actually intend to live.'],
+              'Withdrawal Strategy':['The order you draw from accounts changes your tax bill.','PlannerPlus sequences taxable, tax-deferred and Roth withdrawals year by year, and shows what the order is worth.'],
+              'Healthcare Costs':['There is a gap before Medicare.','You carry about $1,180 a month in health costs until 65. PlannerPlus prices care before and after Medicare into the plan.'] };
+  var FREE_TOOLS=['Optimize a scenario','Social Security Explorer'];
+  /* My Plans, Explore my plan: the page opens, but as an upsell. [title, question, headline, body, three things you get, two masked key numbers] */
+  var XP={ budget:['Budgeting','Am I spending and saving the right amount?','Will $8,850 a month last to 92?','Budgeting plays your income, spending and savings forward through every year of the plan, so a shortfall shows up years before it arrives.',['Cash flow for every year from now to 92','The first year spending outruns income','Where you could trim without changing the life you planned'],['Next month\u2019s cash flow','Lifetime spending']],
+           retire:['Retirement','Can I afford to stop working?','Can you afford to stop in 2028?','Retirement turns your savings into a paycheck: what you can safely spend each month, and how sure the plan is.',['Your chance of success across 1,000 market futures','A safe monthly spending range','Where each retirement dollar comes from, year by year'],['Chance of success','Safe monthly spending']],
+           invest:['Investments','Is my money invested the right way?','Is $472,000 working hard enough?','Investments projects every account forward and checks your mix against the target your plan needs.',['Projected balances for each account','Your mix against your target, and the drift','What fees and returns do to the plan over 30 years'],['Projected at retirement','Mix against target']],
+           tax:['Taxes','Am I paying more tax than I need to?','How much of your savings goes to tax?','Taxes shows your bracket for every year of the plan and where the low years are, which is where Roth conversions pay off.',['Your tax bracket, year by year','Roth conversion room in each low year','Lifetime taxes and Medicare surcharges'],['Lifetime taxes','Roth room this year']],
+           estate:['Estate planning','What will I leave behind?','What will you leave, and to whom?','Estate planning projects what remains at the end of the plan and tracks the documents that make sure it goes where you intend.',['Your projected estate at 92','How it splits between heirs, charity and tax','A checklist of the seven documents that matter'],['Estate at 92','Documents ready']] };
+
+  /* ---- gate dialog ---- */
+  var gate=null, lastFocus=null;
+  function openGate(name, head, body){
+    if(!gate){ gate=document.createElement('div'); gate.id='tierGate'; gate.setAttribute('role','dialog'); gate.setAttribute('aria-modal','true'); gate.setAttribute('aria-labelledby','tierGateH');
+      gate.innerHTML='<div class="panel">'+CHIP+'<h2 id="tierGateH"></h2><p data-b></p><div class="row"><button type="button" class="cta" data-up>Upgrade to PlannerPlus</button><button type="button" class="later" data-x>Not now</button></div><small>$168 a year, about $14 a month. Cancel anytime.</small></div>';
+      B.appendChild(gate);
+      gate.addEventListener('click', function(e){ if(e.target===gate || e.target.closest('[data-x]')) closeGate(); else if(e.target.closest('[data-up]')) upgrade(); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape' && gate.classList.contains('show')) closeGate(); }); }
+    gate.querySelector('h2').textContent=head; gate.querySelector('[data-b]').textContent=body; gate.querySelector('.tier-chip').lastChild.textContent=name? name+' · PlannerPlus' : 'PlannerPlus';
+    lastFocus=document.activeElement; gate.classList.add('show'); gate.querySelector('[data-up]').focus();
+  }
+  function closeGate(){ if(gate && gate.classList.contains('show')){ gate.classList.remove('show'); if(lastFocus && lastFocus.focus) lastFocus.focus(); } }
+
+  /* ---- Trial Home ---- */
+  function homeCards(){
+    var g=document.querySelector('.hm-page .grid2'); if(!g || g.querySelector('.tier-card')) return;
+    var h='';
+    h+='<section class="tier-card span2 tier-hero"><div><div class="tk">You are on Basic</div><h3>Your plan is half built, Marshall.</h3><p>Basic holds your balances and a simple plan. PlannerPlus has read the same numbers and found three things worth acting on. On Basic, they stay out of sight.</p></div>'
+      +'<div class="acts"><button type="button" class="cta" data-tier-up>Upgrade to PlannerPlus</button><small>$168 a year, about $14 a month</small></div></section>';
+    h+='<section class="tier-card span2"><div class="tk">Found in your plan</div><h3>Three things Basic cannot show you.</h3><div class="tier-finds">'
+      +'<div class="tier-find" data-tier-gate="Tax Planning"><div><b>A Roth conversion window that closes December 31</b><span class="d">Room under the 12% bracket this year. The window does not come back.</span></div><span class="v">$17,800</span>'+CHIP+'</div>'
+      +'<div class="tier-find" data-tier-gate="Social Security"><div><b>Claiming ages that pay you more for life</b><span class="d">The difference between your best and worst choice.</span></div><span class="v">$65,000</span>'+CHIP+'</div>'
+      +'<div class="tier-find" data-tier-gate="Asset Allocation"><div><b>A mix that has drifted from your target</b><span class="d">8 points toward stocks since June, across $472,000.</span></div><span class="v">8 pts</span>'+CHIP+'</div>'
+      +'</div></section>';
+    h+='<section class="tier-card"><div class="tk">Chance of success</div><div class="tier-big masked" aria-label="Hidden on Basic">&bull;&bull;%</div><p>The one number that says whether the plan works. It comes from 1,000 simulated futures, and that is a PlannerPlus tool.</p><button type="button" class="tier-link" data-tier-gate="Stress Test">See your number '+ARR+'</button></section>';
+    h+='<section class="tier-card"><div class="tk">Net worth today</div><div class="tier-big">$620,000</div><p>Included in Basic: balances you enter by hand, a simple plan and a few questions a day for Boldin AI.</p><button type="button" class="tier-link" data-tier-go="today">Open My Money '+ARR+'</button></section>';
+    h+='<section class="tier-card span2"><div class="tk">Basic and PlannerPlus</div><h3>What you have, and what you are missing.</h3><div class="tier-two"><div><div class="h">Included in Basic</div><ul><li>'+OK+'Your plan and the balances you typed in</li><li>'+OK+'Assets, income and expenses</li><li>'+OK+'Two explorers and a limited Boldin AI</li></ul></div>'
+      +'<div><div class="h">Only with PlannerPlus</div><ul><li>'+LOCK+'Chance of success and stress testing</li><li>'+LOCK+'Tax, Roth and withdrawal planning</li><li>'+LOCK+'Debts, real estate, investments and budgeting</li><li>'+LOCK+'Linked accounts, alerts and reports</li></ul></div></div></section>';
+    var t=document.createElement('template'); t.innerHTML=h; g.insertBefore(t.content, g.firstChild);
+  }
+
+  /* ---- Trial: only after checkout. Everything is open, and Home leads with the trial card ---- */
+  function trialCard(){
+    var g=document.querySelector('.hm-page .grid2'), ex=document.querySelector('.hm-page .tier-tcard'); if(ex && ex.offsetParent!==null && g){ var hh=Math.round(g.getBoundingClientRect().top-ex.getBoundingClientRect().top)+'px'; if(B.style.getPropertyValue('--tcard-h')!==hh) B.style.setProperty('--tcard-h', hh); }
+    if(!g || ex) return;
+    var c=document.createElement('section'); c.className='tier-tcard';
+    c.innerHTML='<div><div class="tk">Your PlannerPlus trial</div><h3>14 days, everything open.</h3><p>Your trial started today. Nothing is charged until December 22, and you can cancel any time before then.</p></div>'
+      +'<div class="acts"><button type="button" class="tier-link" data-tier-sub>Manage subscription '+ARR+'</button></div>'
+      +'<div class="tier-days"><span>Day 1 of 14</span><i></i><span>First charge December 22 · $168.00</span></div>';
+    g.parentNode.insertBefore(c, g);   /* above the Home grid, beside Boldin AI */
+  }
+  /* ---- gates ---- */
+  function accTitle(a){ var h=a.querySelector(':scope > .acc-head'); return h? (h.innerText||'').trim().split('\n')[0].replace(/\s*\$.*$/,'').trim() : ''; }
+  function gates(){
+    [].slice.call(document.querySelectorAll('.layout.page .center > .acc')).forEach(function(a){
+      var k=accTitle(a), m=MONEY[k]; if(!m || a.querySelector(':scope > .tier-gate')) return;
+      a.classList.add('tier-locked'); var d=document.createElement('div'); d.className='tier-gate';
+      d.innerHTML='<div>'+CHIP+'<b>'+m[0]+'</b><span class="d">'+m[1]+'</span></div><button type="button" class="cta" data-tier-up>Upgrade to PlannerPlus</button>';
+      var hd=a.querySelector(':scope > .acc-head'); hd.parentNode.insertBefore(d, hd.nextSibling); });
+    [].slice.call(document.querySelectorAll('#sideNav li, #xmNav li')).forEach(function(li){
+      var t=(li.querySelector('.nav-txt')||li).textContent.replace(/\s+/g,' ').trim(), locked=!!MONEY[t] || (li.dataset.xm && !!XM[li.dataset.xm]);
+      if(locked && !li.querySelector('.tier-lock') && document.body.contains(li) && li.closest('.layout.page') && !li.closest('#xpNav')){ var s=document.createElement('span'); s.className='tier-lock'; s.innerHTML=LOCK; s.setAttribute('aria-label','PlannerPlus'); (li.querySelector('.nav-txt')||li).appendChild(s); } });
+    var dl=document.querySelector('.side-download.sd-today'); if(dl && !dl.querySelector('.tier-lock')){ var s2=document.createElement('span'); s2.className='tier-lock'; s2.innerHTML=LOCK; dl.appendChild(s2); }
+    [].slice.call(document.querySelectorAll('#ostGrid .ost-tool')).forEach(function(c){
+      var t=(c.querySelector('.opt-card-t')||c).textContent.trim(), free=FREE_TOOLS.indexOf(t)>=0;
+      c.classList.toggle('tier-locked', !free); if(!free && !c.querySelector(':scope > .tier-chip')){ var w=document.createElement('template'); w.innerHTML=CHIP; c.appendChild(w.content); } });
+    var grid=document.getElementById('ostGrid'); if(grid && !document.querySelector('.tier-note')){ var n=document.createElement('p'); n.className='tier-note'; n.textContent='Two tools are open on Basic. The other seven come with PlannerPlus.'; grid.parentNode.insertBefore(n, grid); }
+  }
+
+  /* ---- Home greeting: the trial member is not told a number they cannot open ---- */
+  var GREET={ trialing:'Good to see you, Marshall. Your trial has started: <b>14 days</b> with everything open. A good first stop is the Roth window in Tax Planning. It closes <b>December 31</b>.', plus:'Good to see you, Marshall. Your plan is <b>on track</b>: retiring in 2045 holds up in 87 of 100 market histories. One thing worth doing before December: converting <b>$17,800</b> to Roth while you are still under the 12% bracket.',
+              trial:'Good to see you, Marshall. You are on <b>Basic</b>. I found three things in your plan that Basic cannot show you. The first one closes <b>December 31</b>.' };
+  var greeted='plus', gt=null;
+  function greet(t){
+    var ai=window.__bai; if(!ai || greeted===t || B.dataset.view!=='home' || !ai.isOpen() || document.querySelector('.bai-thread .bai-msg.user')) return;
+    var first=document.querySelector('.bai-thread .bai-msg'); if(!first || !(first.textContent||'').trim()) return;   /* wait for the stock greeting to land first */
+    greeted=t; clearTimeout(gt); gt=setTimeout(function(){ if(!document.querySelector('.bai-thread .bai-msg.user')) ai.context(GREET[t]); }, 900);
+  }
+
+  /* Demo films: three beats per page. Each beat sets two tiles, a bar shape, a highlighted run of years and a marker. Sample household only. */
+  var DEMO={
+    tax:{ tiles:[['Lifetime taxes',['$212K','$198K','$171K']],['Roth room this year',['$0','$24K','$41K']]], shape:function(i,s){ var v=i<4? 86-i*4 : (i<9? 30+(i-4)*2 : 40+(i-9)*5); return s===2? v*0.82 : v; }, hot:[[0,3],[4,8],[9,17]], mark:[[1,'Working years'],[6,'Low bracket'],[13,'Lower for life']] },
+    budget:{ tiles:[['Monthly surplus',['$1,200','$2,050','$3,100']],['Lifetime spending',['$3.9M','$3.7M','$3.6M']]], shape:function(i,s){ var v=60+Math.sin(i/2.4)*14+(i>6? -18:0); return v+(s*6); }, hot:[[0,6],[7,9],[10,17]], mark:[[3,'Income covers it'],[8,'First tight year'],[14,'Back in surplus']] },
+    retire:{ tiles:[['Chance of success',['71%','82%','91%']],['Safe monthly spending',['$5,400','$6,100','$6,900']]], shape:function(i,s){ var v=i<6? 40+i*8 : 88-(i-6)*(5-s*1.6); return Math.max(8,v); }, hot:[[0,5],[6,11],[12,17]], mark:[[3,'Saving'],[7,'Paycheck stops'],[15,'Still funded']] },
+    invest:{ tiles:[['At retirement',['$1.4M','$1.7M','$2.0M']],['Drift from target',['9 pts','4 pts','0 pts']]], shape:function(i,s){ return 20+i*(3.0+s*0.7); }, hot:[[0,5],[6,11],[12,17]], mark:[[2,'Today'],[9,'Rebalanced'],[16,'At retirement']] },
+    estate:{ tiles:[['Estate at 92',['$0.8M','$1.2M','$1.6M']],['Documents ready',['2 of 7','5 of 7','7 of 7']]], shape:function(i,s){ return 30+i*(1.2+s*1.3)+(i>12? -6+s*4:0); }, hot:[[0,5],[6,12],[13,17]], mark:[[2,'Today'],[10,'Home paid off'],[16,'What remains']] } };
+  var filmStep={}, FDUR=3200;
+  function filmPaint(f, s){
+    if(!f) return; var k=f.getAttribute('data-film'), D=DEMO[k], x=XP[k]; if(!D) return;
+    [].slice.call(f.querySelectorAll('[data-ft]')).forEach(function(b,i){ b.textContent=D.tiles[i][1][s]; });
+    var bars=[].slice.call(f.querySelectorAll('.fchart > i')), mx=0, hs=bars.map(function(_,i){ var v=D.shape(i,s); if(v>mx) mx=v; return v; });
+    bars.forEach(function(b,i){ b.style.height=Math.round(hs[i]/Math.max(mx,100)*100)+'%'; b.classList.toggle('hot', i>=D.hot[s][0] && i<=D.hot[s][1]); });
+    var p=f.querySelector('.fptr'), m=D.mark[s]; p.style.left=((m[0]+0.5)/bars.length*100)+'%'; p.classList.toggle('flip', m[0]>bars.length*0.6); p.querySelector('em').textContent=m[1];
+    f.querySelector('.fcap').textContent=x[4][s];
+    [].slice.call(f.querySelectorAll('.fsteps i')).forEach(function(d,i){ d.classList.toggle('done', i<s); d.classList.remove('on'); if(i===s){ void d.offsetWidth; d.classList.add('on'); } });
+    f.style.setProperty('--fdur', FDUR+'ms');
+  }
+  setInterval(function(){
+    if(!B.classList.contains('tier-trial') || !B.classList.contains('gate-demo')) return;
+    var f=document.querySelector('#xpChapters .view.on > .tier-demo .tier-film'); if(!f || f.offsetParent===null || f.classList.contains('paused')) return;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var k=f.getAttribute('data-film'); filmStep[k]=((filmStep[k]||0)+1)%3; filmPaint(f, filmStep[k]);
+  }, FDUR);
+  function xpGates(){
+    Object.keys(XP).forEach(function(k){
+      var v=document.getElementById('v-'+k), x=XP[k]; if(!v) return;
+      if(!v.classList.contains('tier-locked')) v.classList.add('tier-locked');
+      if(v.querySelector(':scope > .tier-xp')) return;
+      var d=document.createElement('div'); d.className='tier-xp';
+      d.innerHTML='<h1>'+x[0]+'</h1><p class="q">'+x[1]+'</p>'
+        +'<div class="tier-xp-keys">'+x[5].map(function(n){ return '<div class="k"><span>'+n+'</span><b aria-label="Hidden on Basic">&bull;&bull;&bull;&bull;</b></div>'; }).join('')+'</div>'
+        +'<section class="tier-xp-panel">'+CHIP+'<h2>'+x[2]+'</h2><p>'+x[3]+'</p><ul>'+x[4].map(function(b){ return '<li>'+OK+b+'</li>'; }).join('')+'</ul>'
+        +'<div class="row"><button type="button" class="cta" data-tier-up>Upgrade to PlannerPlus</button><small>$168 a year, about $14 a month. Cancel anytime.</small></div></section>';
+      v.insertBefore(d, v.firstChild); });
+    /* approach 2 and 3 share the page with the real content */
+    var trial=B.classList.contains('tier-trial'), g=gateMode();
+    Object.keys(XP).forEach(function(k){
+      var v=document.getElementById('v-'+k), x=XP[k]; if(!v) return;
+      if(!v.querySelector(':scope > .tier-demo')){ var dm=document.createElement('div'); dm.className='tier-demo'; var D=DEMO[k];
+        dm.innerHTML='<h1>'+x[0]+'</h1><p class="q">'+x[1]+'</p><div class="tier-film" data-film="'+k+'" role="img" aria-label="Animated preview of the '+x[0]+' page, using a sample household"><div class="ftop"><span class="ftag">Preview &middot; sample household, not your numbers</span><span class="fsp"></span><button type="button" class="fpause" data-film-pause aria-pressed="false">Pause</button></div>'
+          +'<div class="ftiles">'+D.tiles.map(function(t,i){ return '<div class="ftile"><span>'+t[0]+'</span><b data-ft="'+i+'"></b></div>'; }).join('')+'</div>'
+          +'<div class="fchart">'+new Array(19).join('<i></i>')+'<span class="fptr"><em></em></span></div><div class="fcap" aria-live="off"></div><div class="fsteps"><i></i><i></i><i></i></div></div>'
+          +'<div class="row"><button type="button" class="cta" data-tier-up>See it with your numbers</button><small>$168 a year, about $14 a month. Cancel anytime.</small></div>';
+        v.insertBefore(dm, v.firstChild); filmPaint(dm.querySelector('.tier-film'), 0); }
+      if(!v.querySelector(':scope > .tier-meter')){ var gl=document.createElement('div'); gl.className='tier-meter'; v.insertBefore(gl, v.firstChild); }
+      var stg=v.querySelector(':scope > .stg');
+      var titles=stg? [].slice.call(stg.querySelectorAll(':scope > .stg-card ~ .stg-card')).map(function(c){ var h=c.querySelector('h2,h3'); return h? h.textContent.trim() : ''; }).filter(Boolean) : [];
+      if(!titles.length) titles=x[4];
+      var sm=v.querySelector(':scope > .tier-sample'), sig=titles.join('|');
+      if(!sm){ sm=document.createElement('section'); sm.className='tier-sample'; v.appendChild(sm); }
+      if(sm.getAttribute('data-sig')!==sig){ sm.setAttribute('data-sig', sig);
+        sm.innerHTML=CHIP+'<h2>'+titles.length+' more in '+x[0]+'</h2><p>'+x[3]+'</p><ul>'+titles.map(function(t){ return '<li data-tier-up>'+LOCK+'<span>'+t+'</span><em>Unlock</em></li>'; }).join('')+'</ul><div class="row"><button type="button" class="cta" data-tier-up>Upgrade to PlannerPlus</button><small>$168 a year, about $14 a month. Cancel anytime.</small></div>'; }
+      if(v.lastElementChild!==sm) v.appendChild(sm);
+      if(!v.querySelector('.tier-xp .outnote')){ var xp=v.querySelector(':scope > .tier-xp .tier-xp-panel'); if(xp){ var on=document.createElement('p'); on.className='outnote'; on.textContent='You have used your '+LOOKS+' free looks this month.'; xp.insertBefore(on, xp.querySelector('h2')); } }
+    });
+    /* Meter: opening a gated page spends a look; with none left the page is the wall */
+    if(trial && g==='meter'){
+      var cur=B.classList.contains('xp-open') && B.dataset.view!=='today' ? document.querySelector('#xpChapters .view.on.tier-locked') : null, id=cur? cur.id : null;
+      if(id!==lookView){ lookView=id; if(cur){ if(opened[id]){ cur.classList.remove('tier-out'); }   /* a page you already spent a look on stays open */ else if(looks>0){ looks--; opened[id]=true; cur.classList.remove('tier-out'); } else cur.classList.add('tier-out'); } }
+      var used=LOOKS-looks, mh='<span class="dots">'+[0,1,2].map(function(i){ return '<i'+(i<used?' class="used"':'')+'></i>'; }).join('')+'</span><span><b>Free look '+used+' of '+LOOKS+'.</b> '+(looks? looks+' left this month.' : 'This is your last one this month.')+'</span><span class="sp"></span><button type="button" class="cta" data-tier-up>Upgrade to PlannerPlus</button>';
+      [].slice.call(document.querySelectorAll('#xpChapters .tier-meter')).forEach(function(m){ if(m.getAttribute('data-h')!==String(used)){ m.setAttribute('data-h', String(used)); m.innerHTML=mh; } });
+    } else lookView=null;
+    var left=looks+' left';
+    [].slice.call(document.querySelectorAll('#xpNav .tier-lock')).forEach(function(l){ if(l.getAttribute('data-left')!==left) l.setAttribute('data-left', left); });
+    [].slice.call(document.querySelectorAll('#xpNav li[data-xp]')).forEach(function(li){ if(XP[li.dataset.xp] && !li.querySelector('.tier-lock')){ var s=document.createElement('span'); s.className='tier-lock'; s.innerHTML=LOCK; s.setAttribute('aria-label','PlannerPlus'); li.appendChild(s); } });
+  }
+
+  /* ---- toggle ---- */
+  var tog=null;
+  function toggle(){
+    if(!tog){ tog=document.createElement('div'); tog.id='tierToggle'; tog.setAttribute('role','group'); tog.setAttribute('aria-label','Demo member');
+      tog.innerHTML='<div class="seg"><button type="button" data-t="plus">Plus</button><button type="button" data-t="trial">Basic</button><button type="button" data-t="trialing">Trial</button></div><div class="seg g" role="group" aria-label="Gate approach"><button type="button" data-g="wall">Wall</button><button type="button" data-g="meter">Meter</button><button type="button" data-g="sample">Sample</button><button type="button" data-g="demo">Demo</button></div>'; B.appendChild(tog);
+      tog.addEventListener('click', function(e){ e.stopPropagation();   /* switching member must not navigate */ var b=e.target.closest('button[data-t]'); if(b) set(b.dataset.t); var gb=e.target.closest('button[data-g]'); if(gb) setGate(gb.dataset.g); }); }
+    var tn=document.querySelector('.topnav'), on=!!tn && getComputedStyle(tn).display!=='none';
+    if(tog.classList.contains('show')!==on) tog.classList.toggle('show', on);
+    var t=tier(), gm=gateMode(); [].slice.call(tog.querySelectorAll('button')).forEach(function(b){ var p=(b.dataset.t? b.dataset.t===t : b.dataset.g===gm) ? 'true':'false'; if(b.getAttribute('aria-pressed')!==p) b.setAttribute('aria-pressed', p); });
+    GATES.forEach(function(x){ var on=x===gm; if(B.classList.contains('gate-'+x)!==on) B.classList.toggle('gate-'+x, on); });
+  }
+  var busy=false;
+  function apply(t){
+    if(busy) return; busy=true;
+    try{
+      t=t||tier(); var trial=t==='trial', trialing=t==='trialing';
+      if(B.classList.contains('tier-trialing')!==trialing) B.classList.toggle('tier-trialing', trialing);
+      if(B.classList.contains('tier-trial')!==trial){ B.classList.toggle('tier-trial', trial);
+        var chip=document.querySelector('#pfSubDemo .rm-chip[data-v="'+(trial?'basic':'plus')+'"]'); if(chip && !chip.classList.contains('on')) chip.click();
+        if(!trial) closeGate(); }
+      toggle(); homeCards(); trialCard(); gates(); xpGates(); greet(t);
+    } finally { busy=false; }
+  }
+
+  /* ---- clicks ---- */
+  window.addEventListener('click', function(e){
+    var path=e.composedPath? e.composedPath() : [e.target], i, n;
+    for(i=0;i<path.length;i++){ n=path[i]; if(n && n.getAttribute && n.getAttribute('data-tier') && n.classList && n.classList.contains('login')){ set(n.getAttribute('data-tier')); return; } }
+    var t=e.target; if(!t.closest) return;
+    var fp=t.closest('[data-film-pause]'); if(fp){ var fl=fp.closest('.tier-film'), on=!fl.classList.contains('paused'); fl.classList.toggle('paused', on); fp.setAttribute('aria-pressed', on?'true':'false'); fp.textContent=on? 'Play':'Pause'; return; }
+    if(t.closest('[data-tier-up]')){ e.preventDefault(); upgrade(); return; }
+    /* checkout is what starts the trial */
+    if(t.closest('#ppTrialGo')){ setTimeout(function(){ set('trialing'); var h=document.querySelector('.topnav nav.modes a[data-view="home"]'); if(h) h.click(); window.scrollTo(0,0); }, 350); return; }
+    if(t.closest('[data-tier-sub]')){ var m=document.querySelector('.topnav .iconbtn[aria-label="Menu"]'); if(m){ m.click(); setTimeout(function(){ var me=document.querySelector('.tm-item.tm-me'); if(me) me.click(); setTimeout(function(){ var sec=document.getElementById('pf-sec-subscription'); if(sec) sec.scrollIntoView({block:'start'}); }, 400); }, 200); } return; }
+    var go=t.closest('[data-tier-go]'); if(go){ var a=document.querySelector('.topnav nav.modes a[data-view="'+go.getAttribute('data-tier-go')+'"]'); if(a) a.click(); return; }
+    if(!B.classList.contains('tier-trial')) return;
+    var g=t.closest('[data-tier-gate]'); if(g){ var k=g.getAttribute('data-tier-gate'), m=TOOLS[k]; if(m) openGate(k, m[0], m[1]); return; }
+    var card=t.closest('#ostGrid .ost-tool.tier-locked'); if(card){ var nm=(card.querySelector('.opt-card-t')||card).textContent.trim(), tm=TOOLS[nm]||['This tool comes with PlannerPlus.','Upgrade to PlannerPlus to open it.']; e.preventDefault(); e.stopPropagation(); openGate(nm, tm[0], tm[1]); return; }
+    var li=t.closest('#xmNav li[data-xm]'); if(li && XM[li.dataset.xm]){ var x=XM[li.dataset.xm]; e.preventDefault(); e.stopPropagation(); openGate(x[0], x[1], x[2]); return; }
+    if(t.closest('.side-download.sd-today')){ e.preventDefault(); e.stopPropagation(); openGate('TrueView', 'Your whole financial picture, on paper.', 'Reports and exports come with PlannerPlus. Take your plan to your spouse, your accountant or your advisor.'); return; }
+  }, true);
+  window.addEventListener('keydown', function(e){ if((e.key==='Enter'||e.key===' ') && B.classList.contains('tier-trial')){ var c=e.target.closest && e.target.closest('#ostGrid .ost-tool.tier-locked'); if(c){ e.preventDefault(); e.stopPropagation(); c.click(); } } }, true);
+
+  apply(); setInterval(function(){ apply(); }, 600);
+  window.__tier={ get:tier, set:set };
 })();
 </script>
 </body>
@@ -26740,7 +27162,7 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('#xpNav [data-xp]');if(x){show(x.dataset.xp,true);return;}
   const g=e.target.closest('#xpChapters [data-go]');if(g){show(g.dataset.go,true);return;}
   /* anything else in the plan nav hands the column back to the app */
-  if(!e.target.closest('.rail, .bai') && e.target.closest('#sideNav li, .side-top, .snap-pill, .topnav a, [data-goto], [data-view], [data-ins], [data-key]')) close();   /* talking to Boldin AI in the rail is not leaving the page */
+  if(!e.target.closest('.rail, .bai, #tierToggle, #tierGate') && e.target.closest('#sideNav li, .side-top, .snap-pill, .topnav a, [data-goto], [data-view]:not(body), [data-ins], [data-key]')) close();   /* talking to Boldin AI in the rail is not leaving the page */
   const xa=e.target.closest('#xpChapters [data-xp-ask]');
   if(xa){ e.preventDefault(); const q=xa.dataset.xpAsk; if(window.__railAI && window.__railAI.send){ window.__railAI.expand && window.__railAI.expand(); setTimeout(()=>window.__railAI.send(q), 120); } return; }
   const t=e.target.closest('#xpChapters [data-table]');if(t){const c=$('#'+t.dataset.table);const w=c.querySelector('.tablewrap');const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);
@@ -36862,7 +37284,7 @@ body.fb-open #futrates-block{ display:none !important; }
     <li class="keep"><a href="#trust">Trust</a></li>
   </ul>
   <span class="sp"></span>
-  <a class="login" href="#app">Log in</a>
+  <a class="login" href="#app" data-tier="trial" style="margin-right:22px">Log in as Basic</a>   <a class="login" href="#app" data-tier="plus">Log in as Plus</a>
   <a class="btn" href="#signup">Get started</a>
 </div></nav>
 
@@ -37479,7 +37901,7 @@ body.fb-open #futrates-block{ display:none !important; }
     <li class="on">Trust</li>
   </ul>
   <span class="sp"></span>
-  <a class="login" href="#app">Log in</a>
+  <a class="login" href="#app" data-tier="trial" style="margin-right:22px">Log in as Basic</a>   <a class="login" href="#app" data-tier="plus">Log in as Plus</a>
   <a class="btn" href="#onboarding">Get started</a>
 </div></nav>
 
