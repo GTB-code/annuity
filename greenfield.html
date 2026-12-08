@@ -18637,6 +18637,9 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
 </script>
 
 <style id="scnNoteCSS">
+/* scenario rows: no summary line, the member's note is the only line under the name */
+html body #scnPage tr[data-row] .cc-tx .cc-chg{ display:none !important; }
+
 /* ---------- Scenario notes: the member's own words about why a scenario exists ---------- */
 #scnPage .cc-note{ display:flex; align-items:flex-start; gap:7px; margin-top:6px; font-size:14px; line-height:1.45; color:var(--text-secondary); max-width:62ch; white-space:normal; cursor:pointer; background:none; border:0; padding:0; font-family:inherit; text-align:left; }
 #scnPage .cc-note svg{ width:14px; height:14px; flex:none; margin-top:3px; color:var(--text-muted); }
@@ -18760,6 +18763,126 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
   window.__scnNotes={ get:get, set:set, open:open, all:all };
 })();
 </script>
+<style id="scnOrderCSS">
+/* ---------- Manage scenarios: first three, View more, and drag to reorder ---------- */
+html body #scnPage .cc-tbl tr.cc-hid{ display:none !important; }
+html body #scnPage .cc-grip{ appearance:none; flex:none; width:20px; height:32px; margin:0 -6px 0 -4px; padding:0; border:0; background:none; border-radius:6px; color:var(--text-muted); cursor:grab; touch-action:none; display:flex; align-items:center; justify-content:center; opacity:.8; }
+html body #scnPage .cc-grip svg{ width:18px; height:18px; }
+html body #scnPage tr[data-row]:hover .cc-grip, html body #scnPage .cc-grip:focus-visible{ opacity:1; color:var(--ink); }
+html body #scnPage .cc-grip:focus-visible{ outline:2px solid #0E794E; outline-offset:1px; }
+html body #scnPage .cc-tbl.cc-sorting{ user-select:none; -webkit-user-select:none; }
+html body #scnPage .cc-tbl.cc-sorting tr[data-row]{ cursor:grabbing; }
+html body #scnPage .cc-tbl.cc-sorting tr[data-row]:hover td{ background:transparent; }
+html body #scnPage .cc-tbl tr.cc-dragging td{ background:#EEF6F1 !important; border-top:1px solid #0E794E; border-bottom:1px solid #0E794E; }
+html body #scnPage .cc-tbl tr.cc-dragging .cc-grip{ opacity:1; color:#0E794E; cursor:grabbing; }
+html body #scnPage .cc-viewmore{ appearance:none; display:inline-flex; align-items:center; gap:6px; margin:14px 0 0 12px; padding:4px 0; border:0; background:none; font:inherit; font-size:14.5px; font-weight:600; color:#0E794E; cursor:pointer; }
+html body #scnPage .cc-viewmore:hover{ text-decoration:underline; text-underline-offset:3px; }
+html body #scnPage .cc-viewmore svg{ width:14px; height:14px; transition:transform .18s ease; }
+html body #scnPage .cc-viewmore[aria-expanded="true"] svg{ transform:rotate(180deg); }
+html body #scnPage .cc-ord-live{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+@media (prefers-reduced-motion:reduce){ html body #scnPage .cc-viewmore svg{ transition:none; } }
+</style>
+<script id="scnOrderJS">
+(function(){
+  'use strict';
+  var KEY='boldin.scn.order', LIMIT=3, OPEN=false, DRAG=null, BUSY=false;
+  var GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
+  var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'null'); return Array.isArray(a)? a : (window.__scnOrderMem||null); }catch(e){ return window.__scnOrderMem||null; } }
+  function store(a){ window.__scnOrderMem=a; try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+  function rows(tb){ return [].slice.call(tb.querySelectorAll(':scope > tr[data-row]')); }
+  function idOf(tr){ return tr.getAttribute('data-row'); }
+  function nameOf(tr){ var n=tr.querySelector('.cc-nm'); return n? n.textContent.trim() : 'scenario'; }
+  function say(pg, t){ var l=pg.querySelector('.cc-ord-live'); if(l){ l.textContent=''; setTimeout(function(){ l.textContent=t; }, 30); } }
+
+  /* the member's order: saved ids first-to-last; a scenario made since goes to the top so it is never tucked under View more */
+  function wanted(ids){ var o=load(); if(!o){ store(ids.slice()); return ids.slice(); }
+    var fresh=ids.filter(function(id){ return o.indexOf(id)<0; }), kept=o.filter(function(id){ return ids.indexOf(id)>=0; }), w=fresh.concat(kept);
+    if(fresh.length || kept.length!==o.length) store(w); return w; }
+
+  function apply(){
+    var pg=document.getElementById('scnPage'); if(!pg || DRAG) return; var tb=pg.querySelector('.cc-tbl > tbody'); if(!tb) return;
+    BUSY=true;
+    try{
+      var rs=rows(tb), ids=rs.map(idOf), w=wanted(ids);
+      if(ids.join('|')!==w.join('|')){ w.forEach(function(id){ var tr=rs.filter(function(r){ return idOf(r)===id; })[0]; if(tr) tb.appendChild(tr); }); rs=rows(tb); }
+      var many=rs.length>LIMIT;
+      rs.forEach(function(tr, i){
+        var hide=many && !OPEN && i>=LIMIT && !tr.querySelector('.cc-note-ed, .cc-conf, .cc-menu, .cc-nm[contenteditable="true"]');
+        if(tr.classList.contains('cc-hid')!==hide) tr.classList.toggle('cc-hid', hide);
+        var row=tr.querySelector('.cc-row');
+        if(row && !row.querySelector('.cc-grip')){ var g=document.createElement('button'); g.type='button'; g.className='cc-grip'; g.innerHTML=GRIP; g.title='Drag to reorder'; row.insertBefore(g, row.firstChild); }
+        var gb=tr.querySelector('.cc-grip'), lab='Reorder '+nameOf(tr)+'. Position '+(i+1)+' of '+rs.length+'. Use the up and down arrow keys.'; if(gb && gb.getAttribute('aria-label')!==lab) gb.setAttribute('aria-label', lab);
+      });
+      var tbl=tb.parentNode, vm=pg.querySelector('.cc-viewmore'), hidden=rs.length-LIMIT;
+      if(!many){ if(vm) vm.remove(); }
+      else { if(!vm){ vm=document.createElement('button'); vm.type='button'; vm.className='cc-viewmore'; vm.setAttribute('data-scn-more',''); tbl.parentNode.insertBefore(vm, tbl.nextSibling); }
+        var txt=(OPEN? 'View fewer' : 'View '+hidden+' more'), ex=String(OPEN);
+        if(vm.getAttribute('data-t')!==txt){ vm.setAttribute('data-t', txt); vm.innerHTML='<span>'+txt+'</span>'+CHEV; }
+        if(vm.getAttribute('aria-expanded')!==ex) vm.setAttribute('aria-expanded', ex); }
+      if(!pg.querySelector('.cc-ord-live')){ var l=document.createElement('div'); l.className='cc-ord-live'; l.setAttribute('aria-live','polite'); (pg.querySelector('.cc')||pg).appendChild(l); }
+    } finally { setTimeout(function(){ BUSY=false; }, 0); }
+  }
+  function saveFromDom(tb){ store(rows(tb).map(idOf)); }
+
+  /* ---- drag with the grip: the row moves as you go, the order saves when you let go ---- */
+  function start(e, grip){
+    var tr=grip.closest('tr[data-row]'), tb=tr && tr.parentNode; if(!tr) return;
+    DRAG={ tr:tr, tb:tb, moved:false, pid:e.pointerId, grip:grip }; tr.classList.add('cc-dragging'); tb.parentNode.classList.add('cc-sorting');
+    try{ grip.setPointerCapture(e.pointerId); }catch(x){}
+    e.preventDefault();
+  }
+  function move(e){
+    if(!DRAG) return; var y=e.clientY, tb=DRAG.tb, tr=DRAG.tr;
+    var vis=rows(tb).filter(function(r){ return r!==tr && !r.classList.contains('cc-hid'); });
+    for(var i=0;i<vis.length;i++){ var b=vis[i].getBoundingClientRect(), mid=b.top+b.height/2;
+      var above=!!(tr.compareDocumentPosition(vis[i]) & Node.DOCUMENT_POSITION_PRECEDING);
+      if(above && y<mid){ tb.insertBefore(tr, vis[i]); DRAG.moved=true; break; }
+      if(!above && y>mid){ tb.insertBefore(tr, vis[i].nextSibling); DRAG.moved=true; } }
+    e.preventDefault();
+  }
+  function end(){
+    if(!DRAG) return; var d=DRAG; DRAG=null; d.tr.classList.remove('cc-dragging'); d.tb.parentNode.classList.remove('cc-sorting');
+    try{ d.grip.releasePointerCapture(d.pid); }catch(x){}
+    if(d.moved){ saveFromDom(d.tb); var pg=document.getElementById('scnPage'), rs=rows(d.tb); say(pg, nameOf(d.tr)+' moved to position '+(rs.indexOf(d.tr)+1)+' of '+rs.length+'.'); }
+    apply();
+  }
+  window.addEventListener('pointerdown', function(e){ var g=e.target.closest && e.target.closest('#scnPage .cc-grip'); if(g && (e.button===0 || e.pointerType!=='mouse')) start(e, g); }, true);
+  window.addEventListener('pointermove', move, true);
+  window.addEventListener('pointerup', end, true);
+  window.addEventListener('pointercancel', end, true);
+
+  /* the grip never opens the scenario; View more opens and closes the rest of the list */
+  window.addEventListener('click', function(e){
+    var t=e.target; if(!t.closest) return;
+    if(t.closest('#scnPage .cc-grip')){ e.stopPropagation(); e.preventDefault(); return; }
+    var vm=t.closest('#scnPage [data-scn-more]'); if(vm){ e.stopPropagation(); e.preventDefault(); OPEN=!OPEN; apply();
+      var pg=document.getElementById('scnPage'), tb=pg.querySelector('.cc-tbl > tbody'), rs=rows(tb);
+      if(OPEN && rs[LIMIT]){ var g=rs[LIMIT].querySelector('.cc-grip'); say(pg, (rs.length-LIMIT)+' more scenarios shown.'); }
+      else say(pg, 'Showing the first '+LIMIT+' scenarios.');
+      var nv=pg.querySelector('.cc-viewmore'); if(nv) nv.focus(); }
+  }, true);
+
+  /* keyboard: with the grip focused, up and down move the row */
+  window.addEventListener('keydown', function(e){
+    var g=e.target.closest && e.target.closest('#scnPage .cc-grip'); if(!g) return;
+    if(e.key!=='ArrowUp' && e.key!=='ArrowDown') return;
+    e.preventDefault(); e.stopPropagation();
+    var tr=g.closest('tr[data-row]'), tb=tr.parentNode, vis=rows(tb).filter(function(r){ return !r.classList.contains('cc-hid'); }), i=vis.indexOf(tr), j=i+(e.key==='ArrowUp'?-1:1);
+    if(j<0 || j>=vis.length) return;
+    if(j<i) tb.insertBefore(tr, vis[j]); else tb.insertBefore(tr, vis[j].nextSibling);
+    saveFromDom(tb); apply(); var ng=tr.querySelector('.cc-grip'); if(ng) ng.focus();
+    var rs=rows(tb); say(document.getElementById('scnPage'), nameOf(tr)+' moved to position '+(rs.indexOf(tr)+1)+' of '+rs.length+'.');
+  }, true);
+
+  /* the page redraws itself often: put the order, the fold and the grips back before the next frame */
+  var mo=new MutationObserver(function(){ if(BUSY || DRAG) return; apply(); });
+  function watch(){ var pg=document.getElementById('scnPage'); if(pg && !pg._ord){ pg._ord=true; mo.observe(pg, { childList:true, subtree:true }); apply(); } }
+  setInterval(function(){ watch(); if(!BUSY && !DRAG) apply(); }, 500);
+  window.__scnOrder={ get:load, set:function(a){ store(a); apply(); }, open:function(v){ OPEN=!!v; apply(); } };
+})();
+</script>
+
 </body>
 
 
