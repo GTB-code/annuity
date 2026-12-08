@@ -18883,6 +18883,15 @@ html body #scnPage .cc-ord-live{ position:absolute; width:1px; height:1px; overf
 })();
 </script>
 
+<style id="scnAwayCSS">
+/* in a scenario but away from My Plans: the scenario bar is hidden there, so the room made for it goes too */
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on, html body.whatif-solid:not([data-view="plan"]) .hm-page.on,
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on.opt-index, html body.whatif-solid:not([data-view="plan"]) .layout.page.on.sub-layout,
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on.alo-layout, html body.whatif-solid:not([data-view="plan"]) .layout.page.on.bud-layout{ margin-top:var(--tb, 0px) !important; }
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on > .side{ top:calc(96px + var(--tb, 0px)) !important; max-height:calc(100vh - 96px - var(--tb, 0px) - 20px) !important; }
+html body.whatif-solid:not([data-view="plan"]) .layout.page.on > .rail{ top:calc(97px + var(--tb, 0px)) !important; }
+html body.whatif-solid:not([data-view="plan"]) #powerMode, html body.whatif-solid:not([data-view="plan"]) .ps-wrap{ top:calc(73px + var(--tb, 0px)) !important; }
+</style>
 </body>
 
 
@@ -39131,6 +39140,8 @@ body.bai-open .hm-page .bai-col{ margin-top:calc(-1 * var(--gp-bai-lift, 0px)) !
 .gp-fresh .gp-choices > *, .gp-fresh .gp-rows > *, .gp-fresh .gp-chips > *, .gp-fresh .gp-grid > .gp-fld{ animation:none; }
 .gp-art{ animation:gpArtFade .3s var(--ease-out) both !important; }
 @keyframes gpArtFade{ from{ opacity:0; } to{ opacity:1; } }
+/* demo: nothing on Home or in the top nav is a link except the guided plan card (Boldin AI still takes questions) */
+.topnav :is(a,button), .hm-page :is(a,button,[role="button"]):not(.gp-home *):not(.bai-col *), .hm-page .bai-col a{ cursor:default !important; }
 </style>
 <script id="guidedPlanJS">
 /* ===== Guided plan =====
@@ -39433,7 +39444,7 @@ body.bai-open .hm-page .bai-col{ margin-top:calc(-1 * var(--gp-bai-lift, 0px)) !
   function mood(pct){ return pct>=100 ? 'Every answer is in.' : pct>=75 ? 'Nearly there.' : pct>=50 ? 'Over halfway.' : pct>=25 ? 'Finding your rhythm.' : 'Off to a good start.'; }
 
   /* ---------- pieces ---------- */
-  function head(k, h, lead){ return art()+(k?'<div class="gp-kick">'+k+'</div>':'')+'<h1 tabindex="-1">'+h+'</h1>'+(lead?'<p class="gp-lead">'+lead+'</p>':''); }
+  function head(k, h, lead){ return art()+'<h1 tabindex="-1">'+h+'</h1>'+(lead?'<p class="gp-lead">'+lead+'</p>':''); }
   function row(ic, tt, ss, v, warn, acts){ return '<div class="gp-row"><span class="ic'+(warn?' warn':'')+'">'+ic+'</span><div class="tx"><div class="t">'+tt+'</div>'+(ss?'<div class="s">'+ss+'</div>':'')+'</div>'+(v?'<div class="v">'+v+'</div>':'')+(acts||'')+'</div>'; }
   function note(txt, gap){ return '<div class="gp-note'+(gap?' gap':'')+'">'+INFO+'<div>'+txt+'</div></div>'; }
   function input(f, k, v, extra){
@@ -39732,7 +39743,7 @@ body.bai-open .hm-page .bai-col{ margin-top:calc(-1 * var(--gp-bai-lift, 0px)) !
     if(!S.started || S.done){ card.hidden=true; return; }
     var r=tallyBy(function(){ return true; }), st=find(S.cur), n=me();
     card.hidden=false;
-    card.innerHTML='<div><div class="ey">Your plan · saved</div><h3>Pick up where you left off'+(n?', '+esc(n):'')+'</h3><p><b>'+r[1]+' of '+r[0]+' answers in</b>, about '+Math.max(2,Math.round((r[0]-r[1])/5))+' minutes left. Next: '+esc(st.grp.toLowerCase())+'.</p>'
+    card.innerHTML='<div><h3>Pick up where you left off'+(n?', '+esc(n):'')+'</h3><p><b>'+r[1]+' of '+r[0]+' answers in</b>, about '+Math.max(2,Math.round((r[0]-r[1])/5))+' minutes left. Next: '+esc(st.grp.toLowerCase())+'.</p>'
       +'<div class="gp-meter" style="max-width:420px"><i style="width:'+(r[0]?Math.round(r[1]/r[0]*100):0)+'%"></i></div></div><div><button class="btn btn-green" type="button" data-gp-open="resume">Resume</button></div>';
   }
   document.addEventListener('click', function(e){ var b=e.target.closest && e.target.closest('[data-gp-open]'); if(b){ e.preventDefault(); open(b.dataset.gpOpen); } });
@@ -39753,6 +39764,23 @@ body.bai-open .hm-page .bai-col{ margin-top:calc(-1 * var(--gp-bai-lift, 0px)) !
   document.addEventListener('boldin:view', function(){ setTimeout(demoShell, 60); }); addEventListener('resize', demoShell); addEventListener('load', function(){ demoShell(); setTimeout(demoShell, 800); });
   addEventListener('load', function(){ var pg=document.querySelector('.hm-page'); if(pg && window.ResizeObserver) new ResizeObserver(function(){ demoShell(); }).observe(pg); });
   new MutationObserver(function(){ var on=document.body.classList.contains('bai-open'); if(on!==demoShell.last){ demoShell.last=on; setTimeout(demoShell, 30); } }).observe(document.body, {attributes:true, attributeFilter:['class']});
+  /* demo: the guided plan is the only way through. Every other link is inert: on Home, in the top nav, and on the index page */
+  function gpBlocked(t){
+    if(!t || !t.closest || document.body.classList.contains('gp-open') || t.closest('#gpHost, .gp-home')) return false;
+    if(t.closest('.topnav')) return true;
+    if(t.closest('.hm-page')) return t.closest('.bai-col') ? !!t.closest('a') : true;
+    return false;
+  }
+  ['click','dblclick','auxclick'].forEach(function(ev){ document.addEventListener(ev, function(e){ if(gpBlocked(e.target)){ e.preventDefault(); e.stopPropagation(); } }, true); });
+  document.addEventListener('keydown', function(e){ if((e.key==='Enter'||e.key===' ') && gpBlocked(e.target) && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){ e.preventDefault(); e.stopPropagation(); } }, true);
+  function gpIndexLinks(){
+    var fh=document.getElementById('flowHost'), sr=fh && fh.shadowRoot; if(!sr) return;
+    sr.querySelectorAll('a').forEach(function(a){ if(a.getAttribute('href')==='#signup' || a.hasAttribute('data-gp-off')) return;
+      a.setAttribute('data-gp-off',''); a.setAttribute('aria-disabled','true'); a.setAttribute('tabindex','-1'); a.style.pointerEvents='none'; a.style.cursor='default'; });
+    if(!sr.__gpOff){ sr.__gpOff=1; sr.addEventListener('click', function(e){ var a=e.target.closest && e.target.closest('a'); if(a && a.getAttribute('href')!=='#signup'){ e.preventDefault(); e.stopPropagation(); } }, true);
+      new MutationObserver(function(){ clearTimeout(gpIndexLinks.t); gpIndexLinks.t=setTimeout(gpIndexLinks, 80); }).observe(sr, {childList:true, subtree:true}); }
+  }
+  addEventListener('load', function(){ gpIndexLinks(); setTimeout(gpIndexLinks, 600); }); gpIndexLinks();
   window.__guidedPlan={ open:open, close:close, show:show, state:function(){ return S; }, reset:function(){ S=fresh(); warned={}; navSig=''; save(); homeCard(); } };
   var boot=(window.__bootHash||'').replace('#','');
   if(boot==='guided'){ if(window.FLOW) window.FLOW.enter(); open(S.started?'resume':''); }
