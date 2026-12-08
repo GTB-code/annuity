@@ -18102,7 +18102,30 @@ html body .topnav #navAction{ display:none !important; }
 body.flow-open #tierToggle, body.bai-full #tierToggle{ display:none !important; }
 .tier-chip{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:#0E794E; background:#EAF5EF; border-radius:999px; padding:3px 9px; white-space:nowrap; }
 .tier-chip svg{ width:11px; height:11px; }
-/* Trial card: Home only, and only once the member has checked out */
+/* Trial banner: 80px across the very top of every page, only once the member has checked out. It replaces the Home trial card. */
+.tier-tcard{ display:none !important; }
+#trialBanner{ display:none; }
+html body.tier-trialing #trialBanner{ display:flex; position:fixed; left:0; right:0; top:0; height:80px; z-index:61; align-items:center; gap:22px; padding:0 max(24px, calc((100vw - 1350px) / 2 + 32px)); background:#EAF5EF; border-bottom:1px solid #CFE6DA; box-sizing:border-box; }
+body.flow-open #trialBanner{ display:none !important; }
+#trialBanner .tb-tag{ font-size:12.5px; font-weight:600; color:#fff; background:#0E794E; border-radius:999px; padding:4px 12px; }
+#trialBanner .tb-txt{ min-width:0; }
+#trialBanner .tb-txt b{ display:block; font-size:16.5px; font-weight:600; color:#10182C; }
+#trialBanner .tb-txt span{ display:block; font-size:13.5px; color:#3D4658; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#trialBanner .tb-sp{ flex:1; }
+#trialBanner .tb-days{ display:flex; align-items:center; gap:10px; font-size:12.5px; color:#3D4658; white-space:nowrap; }
+#trialBanner .tb-days i{ width:150px; height:6px; border-radius:999px; background:#fff; position:relative; overflow:hidden; }
+#trialBanner .tb-days i::after{ content:''; position:absolute; inset:0 auto 0 0; width:7%; background:#0E794E; border-radius:999px; }
+#trialBanner .tier-link{ margin:0; white-space:nowrap; }
+@media (max-width:1180px){ #trialBanner .tb-days{ display:none; } }
+/* everything pinned to the top of the window moves down by the banner's height */
+html body.tier-trialing{ --tb:80px; }
+html body.tier-trialing .topnav{ top:80px !important; }
+html body.tier-trialing .layout.page{ margin-top:80px; }
+html body.tier-trialing .layout.page > aside.side{ top:176px !important; max-height:calc(100vh - 176px - 20px); }
+html body.tier-trialing .layout.page > .rail, html body.tier-trialing.rs-on .rail.bai-host{ top:177px !important; }
+html body.tier-trialing.rs-on .rail.bai-host{ height:calc(100vh - 177px - 20px) !important; }
+html body.tier-trialing .hm-page .bai-col .bai:not(.is-full):not(.is-moving){ top:153px !important; height:calc(100vh - 173px) !important; }
+html body.tier-trialing .wi-band, html body.tier-trialing .wi-scrim{ top:153px !important; }
 body:not(.tier-trialing) .tier-tcard{ display:none !important; }
 .tier-tcard{ margin:0 calc(var(--rail-w) + 24px) 22px 0; border:1px solid var(--hairline); border-radius:16px; background:#fff; padding:22px 26px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 28px; align-items:center; min-width:0; }
 .tier-tcard .tk{ font-size:12.5px; font-weight:600; color:#0E794E; margin-bottom:6px; }
@@ -18362,6 +18385,13 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
       +'<div class="tier-days"><span>Day 1 of 14</span><i></i><span>First charge December 22 · $168.00</span></div>';
     g.parentNode.insertBefore(c, g);   /* above the Home grid, beside Boldin AI */
   }
+  function trialBanner(){
+    if(document.getElementById('trialBanner')) return;
+    var d=document.createElement('div'); d.id='trialBanner'; d.setAttribute('role','region'); d.setAttribute('aria-label','Trial');
+    d.innerHTML='<span class="tb-tag">Trial</span><div class="tb-txt"><b>14 days of PlannerPlus, everything open.</b><span>Nothing is charged until December 22. Cancel any time before then.</span></div><span class="tb-sp"></span>'
+      +'<div class="tb-days"><span>Day 1 of 14</span><i></i><span>First charge December 22 &middot; $168.00</span></div><button type="button" class="tier-link" data-tier-sub>Manage subscription '+ARR+'</button>';
+    B.insertBefore(d, B.firstChild);
+  }
   /* ---- gates ---- */
   function accTitle(a){ var h=a.querySelector(':scope > .acc-head'); return h? (h.innerText||'').trim().split('\n')[0].replace(/\s*\$.*$/,'').trim() : ''; }
   function gates(){
@@ -18478,7 +18508,7 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
       if(B.classList.contains('tier-trial')!==trial){ B.classList.toggle('tier-trial', trial);
         var chip=document.querySelector('#pfSubDemo .rm-chip[data-v="'+(trial?'basic':'plus')+'"]'); if(chip && !chip.classList.contains('on')) chip.click();
         if(!trial) closeGate(); }
-      toggle(); homeCards(); trialCard(); gates(); xpGates(); greet(t);
+      toggle(); homeCards(); trialBanner(); gates(); xpGates(); greet(t);
     } finally { busy=false; }
   }
 
