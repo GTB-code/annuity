@@ -43178,7 +43178,7 @@ body[data-view="today"] #sideNav > .side-download{ order:9; align-self:flex-star
     var so=window.WHATIF && WHATIF.state && WHATIF.state.solid;
     [].forEach.call(document.querySelectorAll('p.pf-sub.snap-sub'), function(p){
       if(p.dataset.orig===undefined) p.dataset.orig=p.innerHTML;
-      var h= so ? 'This is a scenario, a safe copy of your plan. Make it yours: <button type="button" class="scn-sublink" data-scnadd="1">Add milestones and other inputs →</button>' : p.dataset.orig;
+      var h= so ? 'This is a scenario, a safe copy of your plan.' : p.dataset.orig;
       if(p.dataset.scn!==(so?so.id:'')){ p.dataset.scn=so?so.id:''; p.innerHTML=h; }
     });
   }
