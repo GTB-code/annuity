@@ -18635,6 +18635,104 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
   window.__tier={ get:tier, set:set };
 })();
 </script>
+
+<style id="scnNoteCSS">
+/* ---------- Scenario notes: the member's own words about why a scenario exists ---------- */
+#scnPage .cc-note{ display:flex; align-items:flex-start; gap:7px; margin-top:6px; font-size:14px; line-height:1.45; color:var(--text-secondary); max-width:62ch; white-space:normal; cursor:pointer; background:none; border:0; padding:0; font-family:inherit; text-align:left; }
+#scnPage .cc-note svg{ width:14px; height:14px; flex:none; margin-top:3px; color:var(--text-muted); }
+#scnPage .cc-note:hover span{ text-decoration:underline; text-decoration-color:var(--hairline); text-underline-offset:3px; }
+#scnPage .cc-note.add{ color:#0E794E; font-weight:600; font-size:13.5px; }
+#scnPage .cc-note.add svg{ color:#0E794E; }
+#scnPage .nw-note{ display:block; margin-top:16px; }
+#scnPage .nw-note > span{ display:block; font-size:13.5px; font-weight:600; color:var(--ink); margin-bottom:6px; }
+#scnPage .nw-note > span em{ font-style:normal; font-weight:400; color:var(--text-muted); margin-left:6px; }
+#scnPage .nw-note textarea, #scnNoteDlg textarea{ display:block; width:100%; box-sizing:border-box; min-height:84px; resize:vertical; font:inherit; font-size:15px; line-height:1.45; color:var(--ink); background:#fff; border:1px solid var(--hairline); border-radius:12px; padding:11px 13px; outline:none; }
+#scnPage .nw-note textarea:focus, #scnNoteDlg textarea:focus{ border-color:#0E794E; }
+#scnPage .nw-note small, #scnNoteDlg .cnt{ display:flex; justify-content:space-between; gap:12px; margin-top:6px; font-size:12.5px; color:var(--text-muted); }
+.ps-menu .ps-list button:has(.ps-note){ flex-wrap:wrap; row-gap:0; height:auto; padding-top:9px; padding-bottom:9px; }
+.ps-menu .ps-note{ flex:0 0 100%; box-sizing:border-box; padding-left:30px; text-align:left; font-size:12px; font-weight:400; line-height:1.35; color:var(--text-muted); margin-top:2px; white-space:normal; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+#scnNoteDlg{ position:fixed; inset:0; z-index:620; display:none; align-items:center; justify-content:center; background:rgba(16,24,44,.34); padding:24px; }
+#scnNoteDlg.show{ display:flex; }
+#scnNoteDlg .panel{ background:#fff; border:1px solid var(--hairline); border-radius:18px; width:min(480px,100%); padding:22px 24px 20px; }
+#scnNoteDlg .hd{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#scnNoteDlg h2{ margin:0; font-size:18px; font-weight:600; color:var(--ink); }
+#scnNoteDlg .x{ appearance:none; border:0; background:none; font-size:22px; line-height:1; color:var(--text-secondary); cursor:pointer; padding:2px 6px; border-radius:8px; }
+#scnNoteDlg .sub{ margin:4px 0 14px; font-size:14px; color:var(--text-secondary); }
+#scnNoteDlg label{ display:block; font-size:13.5px; font-weight:600; color:var(--ink); margin-bottom:6px; }
+#scnNoteDlg .row{ display:flex; align-items:center; gap:10px; margin-top:16px; }
+#scnNoteDlg .sp{ flex:1; }
+#scnNoteDlg .btn{ appearance:none; font:inherit; font-size:14.5px; font-weight:600; border-radius:999px; padding:9px 18px; cursor:pointer; border:1px solid var(--hairline); background:#fff; color:var(--ink); }
+#scnNoteDlg .btn.go{ background:#0E794E; border-color:#0E794E; color:#fff; }
+#scnNoteDlg .rm{ appearance:none; border:0; background:none; font:inherit; font-size:14px; font-weight:600; color:#B42318; cursor:pointer; padding:8px 2px; }
+</style>
+<script id="scnNoteJS">
+(function(){
+  'use strict';
+  var KEY='boldin.scn.notes', MAX=280, DRAFT='';
+  var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10l-5 5H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M20 15h-4a1 1 0 0 0-1 1v4"/><path d="M8 9h8M8 13h5"/></svg>';
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function all(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return window.__scnNotesMem||{}; } }
+  function put(o){ window.__scnNotesMem=o; try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function get(id){ return all()[id]||''; }
+  function set(id, t){ var o=all(); t=(t||'').trim().slice(0,MAX); if(t) o[id]=t; else delete o[id]; put(o); paint(); }
+  function items(){ return (window.WHATIF && window.WHATIF.list && window.WHATIF.list())||[]; }
+  function nameOf(id){ var it=items().filter(function(x){ return String(x.id)===String(id); })[0]; return it? it.name : 'this scenario'; }
+
+  /* ---- the dialog: same shape as staging's Rename scenario dialog ---- */
+  var dlg=null, cur=null, last=null;
+  function open(id){
+    if(!dlg){ dlg=document.createElement('div'); dlg.id='scnNoteDlg'; dlg.setAttribute('role','dialog'); dlg.setAttribute('aria-modal','true'); dlg.setAttribute('aria-labelledby','scnNoteH');
+      dlg.innerHTML='<div class="panel"><div class="hd"><h2 id="scnNoteH">Scenario note</h2><button type="button" class="x" data-x aria-label="Close">×</button></div><p class="sub"></p><label for="scnNoteTa">Note</label><textarea id="scnNoteTa" maxlength="'+MAX+'" placeholder="Why you are trying this, or what to remember about it."></textarea><div class="cnt"><span>Only your household sees this.</span><span data-n></span></div><div class="row"><button type="button" class="rm" data-rm>Remove note</button><span class="sp"></span><button type="button" class="btn" data-x>Cancel</button><button type="button" class="btn go" data-ok>Save</button></div></div>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', function(e){ e.stopPropagation(); if(e.target===dlg || e.target.closest('[data-x]')) close(); else if(e.target.closest('[data-ok]')){ set(cur, dlg.querySelector('textarea').value); close(); } else if(e.target.closest('[data-rm]')){ set(cur, ''); close(); } });
+      dlg.querySelector('textarea').addEventListener('input', count);
+      dlg.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ set(cur, dlg.querySelector('textarea').value); close(); } }); }
+    cur=id; last=document.activeElement; var ta=dlg.querySelector('textarea'), has=!!get(id); ta.value=get(id);
+    dlg.querySelector('h2').textContent=has? 'Edit scenario note' : 'Add scenario note'; dlg.querySelector('.sub').textContent=nameOf(id); dlg.querySelector('[data-rm]').style.display=has? '' : 'none';
+    count(); dlg.classList.add('show'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  }
+  function count(){ var ta=dlg.querySelector('textarea'); dlg.querySelector('[data-n]').textContent=ta.value.length+' / '+MAX; }
+  function close(){ if(dlg && dlg.classList.contains('show')){ dlg.classList.remove('show'); if(last && last.focus && document.contains(last)) last.focus(); } }
+
+  /* ---- paint notes into what the scenario page and the scenario menu draw; safe to run again and again ---- */
+  function paint(){
+    var pg=document.getElementById('scnPage');
+    if(pg){
+      [].slice.call(pg.querySelectorAll('tr[data-row]')).forEach(function(tr){
+        var id=tr.getAttribute('data-row'), tx=tr.querySelector('.cc-tx'), n=get(id); if(!tx) return; var el=tx.querySelector('.cc-note'), sig=n||'+';
+        if(el && el.getAttribute('data-sig')===sig) return; if(el) el.remove();
+        el=document.createElement('button'); el.type='button'; el.className='cc-note'+(n?'':' add'); el.setAttribute('data-scn-note', id); el.setAttribute('data-sig', sig);
+        el.setAttribute('aria-label', n? 'Edit note for '+nameOf(id) : 'Add a note to '+nameOf(id)); el.innerHTML=ICO+'<span>'+(n? esc(n) : 'Add a note')+'</span>'; tx.appendChild(el); });
+      [].slice.call(pg.querySelectorAll('.cc-menu')).forEach(function(m){
+        if(m.querySelector('[data-scn-note]')) return; var rn=m.querySelector('[data-cc="rename"]'); if(!rn) return; var id=rn.getAttribute('data-id');
+        var b=document.createElement('button'); b.type='button'; b.setAttribute('data-scn-note', id); b.textContent=get(id)? 'Edit note' : 'Add note'; rn.parentNode.insertBefore(b, rn.nextSibling); });
+      var nw=pg.querySelector('.cc.nw');
+      if(nw && !nw.querySelector('.nw-note')){ var nm=nw.querySelector('.nw-name'); if(nm){ var l=document.createElement('label'); l.className='nw-note';
+          l.innerHTML='<span>Note<em>optional</em></span><textarea maxlength="'+MAX+'" placeholder="Why you are trying this, or what to remember about it."></textarea><small><span>Only your household sees this.</span><span data-n>'+DRAFT.length+' / '+MAX+'</span></small>';
+          nm.parentNode.insertBefore(l, nm.nextSibling); var ta=l.querySelector('textarea'); ta.value=DRAFT; ta.addEventListener('input', function(){ DRAFT=ta.value; l.querySelector('[data-n]').textContent=ta.value.length+' / '+MAX; }); } }
+      if(!nw && !pg.querySelector('.cc.nw')) { /* form closed without creating: the draft is kept until a scenario is made or the page reloads */ }
+    }
+    /* the scenario menu on My Plans: a note shows under its scenario's name */
+    var byName={}; items().forEach(function(it){ var n=get(it.id); if(n) byName[it.name]=n; });
+    [].slice.call(document.querySelectorAll('.ps-menu button, .ps-menu [role="option"], .ps-menu li, .ps-menu a')).forEach(function(o){
+      if(o.querySelector('button, li, a')) return; var lab=o.querySelector('.ps-nm, b, span') || o, nm=(lab.childNodes.length? [].slice.call(lab.childNodes).filter(function(n){ return n.nodeType===3; }).map(function(n){ return n.nodeValue; }).join('') : '').trim() || (lab.textContent||'').trim();
+      var n=byName[nm] || byName[(o.textContent||'').replace(/\s+/g,' ').trim()], ex=o.querySelector('.ps-note');
+      if(!n){ if(ex) ex.remove(); return; } if(ex){ if(ex.textContent!==n) ex.textContent=n; return; }
+      ex=document.createElement('span'); ex.className='ps-note'; ex.textContent=n; o.appendChild(ex); });
+  }
+
+  window.addEventListener('click', function(e){
+    var t=e.target; if(!t.closest) return;
+    var nb=t.closest('[data-scn-note]'); if(nb && !nb.closest('#scnNoteDlg')){ e.preventDefault(); e.stopPropagation(); open(nb.getAttribute('data-scn-note')); return; }
+    /* a new scenario takes the note typed in its form */
+    if(t.closest('#scnPage [data-cc="create"]')){ var before=items().map(function(x){ return String(x.id); }), note=DRAFT;
+      setTimeout(function(){ var made=items().filter(function(x){ return before.indexOf(String(x.id))<0; })[0]; if(made){ if(note.trim()) set(made.id, note); DRAFT=''; } paint(); }, 250); }
+    setTimeout(paint, 30); setTimeout(paint, 300);
+  }, true);
+  setInterval(paint, 400);
+  window.__scnNotes={ get:get, set:set, open:open, all:all };
+})();
+</script>
 </body>
 
 
