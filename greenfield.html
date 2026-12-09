@@ -18014,10 +18014,14 @@ html body.rs-on.bai-open:not(.graph-expanded) .dock{ display:none !important; }
     c.addEventListener('focusin', function(e){ hot(idx(e)); }); c.addEventListener('focusout', function(){ hot(null); });
     r.appendChild(c); return c;
   }
+  var sumSeen=false;
   function keep(){
     if(busy) return; busy=true;
     try{
       var ai=window.__bai;
+      /* the route (See the route, on My Plans) keeps its own right rail: the milestones. Boldin AI steps aside once on arrival and only comes back if the member asks for it */
+      if(B.classList.contains('sum-open')){ if(!sumSeen){ sumSeen=true; if(ai && ai.isOpen() && document.querySelector('.sum-layout .sum-route.bai-host')) ai.close(); } return; }
+      sumSeen=false;
       if(ai && !blocked()){
         B.classList.add('rs-on');
         if(!home() && ai.active()){ if(!ai.isOpen()) ai.open(); else ai.rehost(); }
@@ -18029,7 +18033,7 @@ html body.rs-on.bai-open:not(.graph-expanded) .dock{ display:none !important; }
   window.addEventListener('click', soon, true);   /* capture: some pages stop their clicks before they bubble */
   window.addEventListener('boldin:view', soon);
   window.addEventListener('resize', function(){ setTimeout(keep, 60); });
-  setInterval(function(){ var ai=window.__bai; if(ai && !blocked() && !home() && ai.active() && (!ai.isOpen() || !document.querySelector('.rail.bai-host'))) keep(); }, 700);
+  setInterval(function(){ var ai=window.__bai; if(B.classList.contains('sum-open')){ keep(); return; } if(ai && !blocked() && !home() && ai.active() && (!ai.isOpen() || !document.querySelector('.rail.bai-host'))) keep(); }, 700);
   var lastView=B.dataset.view;
   new MutationObserver(function(){ if(B.dataset.view!==lastView){ lastView=B.dataset.view; inputted=false; } soon(); }).observe(B,{attributes:true,attributeFilter:['data-view']});   /* every arrival on a page starts without a graph */
   /* older rail-chat entry points now talk to the one Boldin AI */
@@ -18745,7 +18749,7 @@ html body #scnPage tr[data-row] .cc-tx .cc-chg{ display:none !important; }
     [].slice.call(document.querySelectorAll('.ps-menu button, .ps-menu [role="option"], .ps-menu li, .ps-menu a')).forEach(function(o){
       if(o.querySelector('button, li, a')) return; var lab=o.querySelector('.ps-nm, b, span') || o, nm=(lab.childNodes.length? [].slice.call(lab.childNodes).filter(function(n){ return n.nodeType===3; }).map(function(n){ return n.nodeValue; }).join('') : '').trim() || (lab.textContent||'').trim();
       var n=byName[nm] || byName[(o.textContent||'').replace(/\s+/g,' ').trim()], ex=o.querySelector('.ps-note');
-      if(!n){ if(ex) ex.remove(); return; } if(ex){ if(ex.textContent!==n) ex.textContent=n; return; }
+      /* notes stay on Manage scenarios; the dropdown shows names only */ if(ex) ex.remove(); return; if(!n){ if(ex) ex.remove(); return; } if(ex){ if(ex.textContent!==n) ex.textContent=n; return; }
       ex=document.createElement('span'); ex.className='ps-note'; ex.textContent=n; o.appendChild(ex); });
   }
 
