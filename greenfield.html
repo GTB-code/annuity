@@ -18896,6 +18896,44 @@ html body.whatif-solid:not([data-view="plan"]) .layout.page.on > .side{ top:calc
 html body.whatif-solid:not([data-view="plan"]) .layout.page.on > .rail{ top:calc(97px + var(--tb, 0px)) !important; }
 html body.whatif-solid:not([data-view="plan"]) #powerMode, html body.whatif-solid:not([data-view="plan"]) .ps-wrap{ top:calc(73px + var(--tb, 0px)) !important; }
 </style>
+<style id="routeToolsCSS">
+/* the route: scenarios get their own chooser on one line; the time filters sit on their own line under it */
+html body .sum-layout .rs-toolrow{ display:flex !important; flex-direction:column !important; align-items:stretch !important; justify-content:flex-start !important; flex-wrap:nowrap !important; gap:12px !important; margin:0 0 10px; }
+html body .sum-layout .rs-toolrow .sum-chips{ margin:0 !important; justify-content:flex-start !important; flex-wrap:wrap !important; gap:6px; }
+html body .sum-layout .rs-bar{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0; min-height:36px; }
+html body .sum-layout .rs-bar .rs-lab{ font-size:14px; font-weight:500; color:var(--text-secondary); margin-right:2px; }
+html body .sum-layout .rs-pill{ display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 6px 0 12px; border:1px solid var(--hairline-strong, #D5D9E0); border-radius:999px; background:#fff; font-size:14px; font-weight:600; color:var(--ink); max-width:260px; }
+html body .sum-layout .rs-pill i, html body .sum-layout .rs-on i{ flex:none; width:10px; height:10px; border-radius:50%; background:var(--c); display:inline-block; }
+html body .sum-layout .rs-pill .rs-pn{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html body .sum-layout .rs-px{ appearance:none; flex:none; width:22px; height:22px; border:0; border-radius:50%; background:none; padding:0; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); cursor:pointer; }
+html body .sum-layout .rs-px:hover{ background:#F1F3F6; color:var(--ink); }
+html body .sum-layout .rs-px svg{ width:12px; height:12px; }
+html body .sum-layout .rs-pick{ position:relative; }
+html body .sum-layout .rs-pickbtn{ appearance:none; display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 12px 0 14px; border:1px solid var(--hairline-strong, #D5D9E0); border-radius:10px; background:#fff; font:inherit; font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; }
+html body .sum-layout .rs-pickbtn:hover, html body .sum-layout .rs-pick.open .rs-pickbtn{ border-color:#0E794E; }
+html body .sum-layout .rs-pickbtn svg{ width:14px; height:14px; color:var(--text-secondary); transition:transform .16s ease; }
+html body .sum-layout .rs-pick.open .rs-pickbtn svg{ transform:rotate(180deg); }
+html body .sum-layout .rs-menu{ display:none; position:absolute; left:0; top:calc(100% + 6px); z-index:30; width:340px; max-width:calc(100vw - 48px); background:#fff; border:1px solid var(--hairline-strong, #D5D9E0); border-radius:14px; padding:8px; box-sizing:border-box; }
+html body .sum-layout .rs-pick.open .rs-menu{ display:block; }
+html body .sum-layout .rs-mh{ font-size:13px; font-weight:500; color:var(--text-secondary); padding:6px 10px 8px; }
+html body .sum-layout .rs-me{ font-size:14px; line-height:1.45; color:var(--text-secondary); padding:8px 10px 10px; }
+html body .sum-layout .rs-opt{ appearance:none; width:100%; display:flex; align-items:flex-start; gap:12px; padding:10px; border:0; border-radius:10px; background:none; font:inherit; text-align:left; cursor:pointer; color:var(--ink); }
+html body .sum-layout .rs-opt:hover{ background:#F5F7F9; }
+html body .sum-layout .rs-opt[aria-selected="true"]{ background:#EEF6F1; }
+html body .sum-layout .rs-ck{ flex:none; width:20px; height:20px; margin-top:1px; border:1.5px solid #A9B0BC; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; box-sizing:border-box; }
+html body .sum-layout .rs-ck svg{ width:12px; height:12px; opacity:0; }
+html body .sum-layout .rs-opt[aria-selected="true"] .rs-ck{ background:#0E794E; border-color:#0E794E; }
+html body .sum-layout .rs-opt[aria-selected="true"] .rs-ck svg{ opacity:1; }
+html body .sum-layout .rs-ot{ min-width:0; display:flex; flex-direction:column; gap:2px; }
+html body .sum-layout .rs-on{ display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600; line-height:1.3; }
+html body .sum-layout .rs-od{ font-size:13px; line-height:1.35; color:var(--text-secondary); }
+html body .sum-layout .rs-mf{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:6px; padding:10px 10px 4px; border-top:1px solid var(--hairline); }
+html body .sum-layout .rs-new, html body .sum-layout .rs-clear{ appearance:none; border:0; background:none; padding:2px 0; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+html body .sum-layout .rs-new{ color:#0E794E; } html body .sum-layout .rs-clear{ color:var(--text-secondary); font-weight:500; }
+html body .sum-layout .rs-new:hover, html body .sum-layout .rs-clear:hover{ text-decoration:underline; text-underline-offset:3px; }
+html body .sum-layout .rs-pickbtn:focus-visible, html body .sum-layout .rs-opt:focus-visible, html body .sum-layout .rs-px:focus-visible, html body .sum-layout .rs-new:focus-visible, html body .sum-layout .rs-clear:focus-visible{ outline:2px solid #0E794E; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){ html body .sum-layout .rs-pickbtn svg{ transition:none; } }
+</style>
 </body>
 
 
@@ -41480,12 +41518,45 @@ body[data-view="today"] .rail.mr-story-on > :not(.mr-story):not(.bai):not(.scn-p
     return out;
   }
   /* ---------- the bar above the chart ---------- */
+  /* ---------- the scenario chooser: a labelled menu of scenarios by name; the ones you compare sit beside it as named pills ---------- */
+  var pickOpen=false;
+  var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var XIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function pickHTML(items){
+    var on=items.filter(function(it){ return isOn(it.id); });
+    var pills=on.map(function(it){ return '<span class="rs-pill" style="--c:'+colorOf(it.id)+'"><i></i><span class="rs-pn">'+esc(it.name)+'</span><button type="button" class="rs-px" data-rs-off="'+it.id+'" aria-label="Stop comparing '+esc(it.name)+'">'+XIC+'</button></span>'; }).join('');
+    var opts=items.map(function(it){ var d=shortDiff(it); return '<button type="button" role="option" class="rs-opt" aria-selected="'+(isOn(it.id)?'true':'false')+'" data-rs-opt="'+it.id+'" style="--c:'+colorOf(it.id)+'"><span class="rs-ck">'+TICK+'</span><span class="rs-ot"><span class="rs-on"><i></i>'+esc(it.name)+'</span>'+(d?'<span class="rs-od">'+esc(d)+'</span>':'')+'</span></button>'; }).join('');
+    var label=items.length? (on.length? 'Add or remove' : 'Choose a scenario') : 'New scenario';
+    return '<span class="rs-lab" id="rsPickLab">Compare with</span>'+pills
+      +'<div class="rs-pick'+(pickOpen?' open':'')+'">'
+      +'<button type="button" class="rs-pickbtn" aria-haspopup="listbox" aria-expanded="'+(pickOpen?'true':'false')+'" aria-labelledby="rsPickLab rsPickBtnT" data-rs-pick><span id="rsPickBtnT">'+label+'</span>'+CHEV+'</button>'
+      +'<div class="rs-menu" role="listbox" aria-multiselectable="true" aria-label="Scenarios to compare with your plan">'
+      +(items.length? '<div class="rs-mh">Your scenarios</div>'+opts : '<div class="rs-me">No scenarios yet. A scenario is a safe copy of your plan with something changed.</div>')
+      +'<div class="rs-mf"><button type="button" class="rs-new" data-rs-new>+ New scenario</button>'+(on.length?'<button type="button" class="rs-clear" data-rs-clear>Clear all</button>':'')+'</div>'
+      +'</div></div>';
+  }
+  function setPick(v, focus){ pickOpen=v; bar(); var L=lay(); if(!L) return; var el=L.querySelector(v? '.rs-menu .rs-opt, .rs-menu .rs-new' : '.rs-pickbtn'); if(focus && el) el.focus(); }
+  function wirePick(b){ if(b._pick) return; b._pick=true;
+    b.addEventListener('click', function(e){ var t=e.target;
+      if(t.closest('[data-rs-pick]')){ e.stopPropagation(); if(!list().length){ openAdd(); return; } setPick(!pickOpen, true); return; }
+      var off=t.closest('[data-rs-off]'); if(off){ e.stopPropagation(); var id=off.getAttribute('data-rs-off'); show(active.filter(function(x){ return x!==id; })); return; }
+      var o=t.closest('[data-rs-opt]'); if(o){ e.stopPropagation(); var oid=o.getAttribute('data-rs-opt'), nx=active.slice(), i=nx.indexOf(oid); if(i>=0) nx.splice(i,1); else nx.push(oid); show(nx); var L=lay(), again=L && L.querySelector('[data-rs-opt="'+oid+'"]'); if(again) again.focus(); return; }
+      if(t.closest('[data-rs-new]')){ e.stopPropagation(); pickOpen=false; bar(); openAdd(); return; }
+      if(t.closest('[data-rs-clear]')){ e.stopPropagation(); show([]); return; }
+    });
+    b.addEventListener('keydown', function(e){ if(!pickOpen) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); setPick(false, true); return; }
+      if(e.key==='ArrowDown' || e.key==='ArrowUp'){ var els=[].slice.call(b.querySelectorAll('.rs-menu .rs-opt, .rs-menu .rs-new, .rs-menu .rs-clear')), i=els.indexOf(document.activeElement); e.preventDefault(); var n=els[(i+(e.key==='ArrowDown'?1:-1)+els.length)%els.length]; if(n) n.focus(); }
+    });
+    document.addEventListener('click', function(e){ if(pickOpen && !(e.target.closest && e.target.closest('.rs-pick'))){ pickOpen=false; bar(); } }, true);
+  }
   function bar(){
     var L=lay(); if(!L) return; var top=L.querySelector('.center .alo-top'); if(!top) return;
     var b=L.querySelector('.rs-bar'); if(!b){ b=document.createElement('div'); b.className='rs-bar'; var chips=L.querySelector('.center .sum-chips'); if(!chips) return; var row=document.createElement('div'); row.className='rs-toolrow'; chips.insertAdjacentElement('beforebegin', row); row.appendChild(b); row.appendChild(chips);
       b.addEventListener('click', function(e){ var c=e.target.closest('.rs-chip'); if(!c) return; if(c.classList.contains('add')){ openAdd(); return; } var id=c.dataset.id||null; if(id===null) return; var next=active.slice(); var i=next.indexOf(id); if(i>=0) next.splice(i,1); else next.push(id); show(next); }); }
     var items=list();
-    b.innerHTML=''+items.map(function(it){ return '<button type="button" class="rs-chip alt'+(isOn(it.id)?' on':'')+'" data-id="'+it.id+'" title="'+esc(it.name)+'"><i style="--c:'+colorOf(it.id)+'"></i>'+esc(it.letter)+'</button>'; }).join('')+'<button type="button" class="rs-chip add">+ Scenario</button>';
+    b.innerHTML=pickHTML(items); wirePick(b);
   }
   function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   /* ---------- the overlay on the chart ---------- */
