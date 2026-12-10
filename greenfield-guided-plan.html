@@ -39611,14 +39611,14 @@ body.bai-open .hm-page .bai-col{ margin-top:calc(-1 * var(--gp-bai-lift, 0px)) !
     return '';
   }
   function introScreen(){
-    return head('Welcome to Boldin','Let’s build your plan, together','A few short questions at a time. About 25 minutes, and you can stop anytime: everything saves as you go.')
+    return head('Welcome to Boldin','Let’s build your plan, together','A few short questions at a time. It takes a few minutes, and you can stop anytime: everything saves as you go.')
       +'<div class="gp-sec"><div class="gp-rows">'+row('1','Your profile','Who the plan is for and how you like to plan')+row('2','Your goals','When you retire and what matters most')+row('3','Your money','What you own and what you owe today')+row('4','Your plans','Income, spending and how money moves')+row('5','Your result','Your chance of success and a first what-if')+'</div></div>'
       +'<div class="gp-sec">'+note('There are no wrong answers here. A best guess is fine, and you can change anything later.')+'</div>'
       +'<div class="gp-actions"><button class="btn btn-quiet" type="button" data-gp-exit>Not now</button><span class="grow"></span><button class="btn btn-green" type="button" data-gp-begin>Let’s start</button></div>';
   }
   function backScreen(){
     var st=find(S.cur), n=me(), r=tallyBy(function(){ return true; });
-    return head('','Welcome back'+(n?', <em>'+esc(n)+'</em>':''),'You stopped at <b>'+esc(st.grp.toLowerCase())+'</b>. It’s all saved, about '+Math.max(2,Math.round((r[0]-r[1])/5))+' minutes left.')
+    return head('','Welcome back'+(n?', <em>'+esc(n)+'</em>':''),'You stopped at <b>'+esc(st.grp.toLowerCase())+'</b>. It’s all saved, just a few minutes left.')
       +'<div class="gp-sec"><div class="gp-rows">'+PHASES.filter(function(ph){ return ph[0]!=='result'; }).map(function(ph){ var x=tallyBy(function(y){ return y.ph===ph[0]; }), full=x[0]>0&&x[1]===x[0];
           return row(full?CHECK:x[1]+'/'+x[0], ph[1], groups().filter(function(g){ return g.ph===ph[0]; }).map(function(g){ return g.grp; }).join(', '), '', !full, '<span class="chip '+(full?'up':x[1]?'warn':'flat')+'">'+(full?'Done':x[1]?'In progress':'Not started')+'</span>'); }).join('')+'</div></div>'
       +'<div class="gp-actions"><button class="btn btn-quiet" type="button" data-gp-restart>Start over</button><span class="grow"></span><button class="btn btn-green" type="button" data-gp-continue>Continue with '+esc(st.grp.toLowerCase())+'</button></div>';
@@ -39813,7 +39813,7 @@ body.bai-open .hm-page .bai-col{ margin-top:calc(-1 * var(--gp-bai-lift, 0px)) !
     if(!S.started || S.done){ card.hidden=true; return; }
     var r=tallyBy(function(){ return true; }), st=find(S.cur), n=me();
     card.hidden=false;
-    card.innerHTML='<div><h3>Pick up where you left off'+(n?', '+esc(n):'')+'</h3><p><b>'+r[1]+' of '+r[0]+' answers in</b>, about '+Math.max(2,Math.round((r[0]-r[1])/5))+' minutes left. Next: '+esc(st.grp.toLowerCase())+'.</p>'
+    card.innerHTML='<div><h3>Pick up where you left off'+(n?', '+esc(n):'')+'</h3><p><b>'+r[1]+' of '+r[0]+' answers in</b>, just a few minutes left. Next: '+esc(st.grp.toLowerCase())+'.</p>'
       +'<div class="gp-meter" style="max-width:420px"><i style="width:'+(r[0]?Math.round(r[1]/r[0]*100):0)+'%"></i></div></div><div><button class="btn btn-green" type="button" data-gp-open="resume">Resume</button></div>';
   }
   document.addEventListener('click', function(e){ var b=e.target.closest && e.target.closest('[data-gp-open]'); if(b){ e.preventDefault(); open(b.dataset.gpOpen); } });
