@@ -2874,7 +2874,7 @@ body[data-view="today"] .ps-wrap::before{ display:none; }
 .oli-dact svg{width:12px;height:12px;}
 
 
-/* ===== Asset Allocation sub-view ===== */
+/* ===== Investments: Future sub-view ===== */
 .layout.page.alo-layout.on{display:none;}
 body.alo-open .layout.page.alo-layout.on{display:grid;}
 body.alo-open .layout.page.opt-index.on{display:none;}
@@ -3553,7 +3553,7 @@ body.mpanel-open{ overflow:hidden; }
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10182C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
       <span class="alert-count" id="alertCount">3</span>
     </button>
-    <button class="iconbtn" aria-label="Vault" data-tip="File vault" data-view="vault">
+    <button class="iconbtn" aria-label="Vault" data-tip="File vault" data-view="vault" hidden style="display:none" tabindex="-1">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#10182C" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" stroke="#10182C" stroke-width="1.8"/><path d="M12 12v3" stroke="#10182C" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <button class="iconbtn" aria-label="Menu" data-tip="More"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="#10182C" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -3728,9 +3728,9 @@ body.mpanel-open{ overflow:hidden; }
     </section>
 
         <div class="stat-cards">
-      <div class="stat-card" data-key="spend" role="button" tabindex="0" aria-expanded="false"><div class="stat-label">Monthly Spending</div><div class="stat-figure">$8,850</div><div class="stat-delta"><span class="tri">&#9660;</span><span class="amt">$120</span><span class="since">since last visit</span></div></div>
-      <div class="stat-card" data-key="income" role="button" tabindex="0" aria-expanded="false"><div class="stat-label">Monthly Income</div><div class="stat-figure">$12,300</div><div class="stat-delta pos"><span class="tri">&#9650;</span><span class="amt">$85</span><span class="since">since last visit</span></div></div>
-      <div class="stat-card" data-key="savings" role="button" tabindex="0" aria-expanded="false"><div class="stat-label">Current Savings</div><div class="stat-figure">$106,750</div><div class="stat-delta pos"><span class="tri">&#9650;</span><span class="amt">$1,070</span><span class="since">since last visit</span></div></div>
+      <div class="stat-card" data-key="spend" role="button" tabindex="0" aria-expanded="false"><div class="stat-label">Monthly Spending</div><div class="stat-figure">$8,850</div><div class="stat-delta"><span class="tri">&#9660;</span><span class="amt">$120</span><span class="since">this month</span></div></div>
+      <div class="stat-card" data-key="income" role="button" tabindex="0" aria-expanded="false"><div class="stat-label">Monthly Income</div><div class="stat-figure">$12,300</div><div class="stat-delta pos"><span class="tri">&#9650;</span><span class="amt">$85</span><span class="since">this month</span></div></div>
+      <div class="stat-card" data-key="savings" role="button" tabindex="0" aria-expanded="false"><div class="stat-label">Savings Rate</div><div class="stat-figure">28%</div><div class="stat-delta pos"><span class="tri">&#9650;</span><span class="amt">1 pt</span><span class="since">this month</span></div></div>
     </div>
 
     <div class="ps-wrap">
@@ -3945,22 +3945,19 @@ body.mpanel-open{ overflow:hidden; }
           <div class="add-row">Add a recurring expense</div>
         </div>
         <div class="bucket" data-bucket="onetime">
-          <div class="bucket-label">One-time expenses</div>
-          <div class="acct"><div><div class="nm">Kitchen remodel</div><div class="ty">2027 &middot; one-time</div></div><div class="amt">$38,000</div></div>
-          <div class="add-row">Add a one-time expense</div>
+          <div class="bucket-label">Planned expenses</div>
+          <div class="acct"><div><div class="nm">Kitchen remodel</div><div class="ty">2027 &middot; one time</div></div><div class="amt">$38,000</div></div>
+          <div class="add-row">Add a planned expense</div>
         </div>
         <div class="bucket" data-bucket="medical-pre65">
-          <div class="bucket-label">Medical expenses before 65</div>
+          <div class="bucket-label">Healthcare before 65</div>
           <div class="acct"><div><div class="nm">Health insurance bridge</div><div class="ty">Until Medicare at 65</div></div><div class="amt">$1,180</div></div>
-          <div class="add-row">Add a pre-65 medical expense</div>
+          <div class="add-row">Add a healthcare expense</div>
         </div>
         <div class="bucket" data-bucket="ltc">
           <div class="bucket-label">Long-term care</div>
           <div class="acct"><div><div class="nm">Long-term care reserve</div><div class="ty">Planned from age 82</div></div><div class="amt">$6,500</div></div>
-          <div class="add-row-line">
-            <div class="add-row">Add a long-term care expense</div>
-            <span class="exp-budgeter-cta" role="button" tabindex="0">Try detailed budgeter <svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
+          <div class="add-row">Add a long-term care expense</div>
         </div>
       </div>
     </div>
@@ -3993,7 +3990,7 @@ body.mpanel-open{ overflow:hidden; }
       </div>
       <div class="acc-body" id="ratesBody" style="height:0;opacity:0;overflow:hidden;">
         <div class="bucket">
-          <div class="acct row-clickable ra-all" role="button" tabindex="0"><div><div class="nm">Inflation and appreciation</div><div class="ty">General, medical, Social Security, and housing</div></div><div class="ra-val">Historical</div></div>
+          <div class="acct row-clickable ra-all" role="button" tabindex="0"><div><div class="nm">Inflation and appreciation</div><div class="ty">General, healthcare, Social Security, and housing</div></div><div class="ra-val">Historical</div></div>
         </div>
       </div>
     </div>
@@ -4060,12 +4057,12 @@ body.mpanel-open{ overflow:hidden; }
       <!-- SnapShot lens -->
       <div class="lens-body" data-lens="snapshot">
         <div class="snap-stats">
-          <div class="snap-stat" data-key="conf" role="button" tabindex="0" aria-expanded="false"><div class="lab">Confidence</div><div class="fig">87%</div><div class="sub">Monte Carlo +</div></div>
+          <div class="snap-stat" data-key="conf" role="button" tabindex="0" aria-expanded="false"><div class="lab">Chance of Success</div><div class="fig">87%</div><div class="sub">Monte Carlo +</div></div>
           <div class="snap-stat" data-key="fire" role="button" tabindex="0" aria-expanded="false"><div class="lab">Fire number</div><div class="fig">$2.16M</div><div class="sub">50% funded</div></div>
           <div class="snap-stat" data-key="depleted" role="button" tabindex="0" aria-expanded="false"><div class="lab">Funds depleted</div><div class="fig">2099</div><div class="sub">Age 82 &middot; 12 years</div></div>
           <div class="snap-stat" data-key="networth" role="button" tabindex="0" aria-expanded="false"><div class="lab">Net worth</div><div class="fig">$1.14M</div><div class="sub"><span class="up-g">&#9650; $8,200</span></div></div>
           <div class="snap-stat" data-key="alloc" role="button" tabindex="0"><div class="lab">Asset allocation</div><div class="fig">72 / 28</div><div class="sub">2.4% off target</div></div>
-          <div class="snap-stat"><div class="lab">Debt to assets</div><div class="fig">23%</div><div class="sub">Falling yearly</div></div>
+          <div class="snap-stat"><div class="lab">Total debt ratio</div><div class="fig">23%</div><div class="sub">Falling yearly</div></div>
         </div>
 
         <div class="snap-ultra">
@@ -4759,17 +4756,17 @@ body.mpanel-open{ overflow:hidden; }
               <div class="sbox">
                 <span class="lab">Monthly income</span>
                 <div class="fig">$11,300</div>
-                <div class="subfig">Take-home, after tax</div>
+                <div class="subfig">This month</div>
               </div>
               <div class="sbox">
                 <span class="lab">Monthly spending</span>
                 <div class="fig">$6,450</div>
-                <div class="subfig">12-mo average $6,180</div>
+                <div class="subfig">This month</div>
               </div>
               <div class="sbox">
-                <span class="lab">Financial wellness</span>
-                <div class="fig fig-word">Excelling</div>
-                <div class="meter"><i style="width:88%"></i></div>
+                <span class="lab">Savings rate</span>
+                <div class="fig">28%</div>
+                <div class="subfig">Of income this year</div>
               </div>
             </div>
           </div>
@@ -5557,6 +5554,7 @@ body.mpanel-open{ overflow:hidden; }
       <div class="pf-nav-item on" data-target="pf-sec-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19.5c1.2-3.3 3.6-4.9 6.5-4.9s5.3 1.6 6.5 4.9"/></svg>Household</div>
       <div class="pf-nav-item" data-target="pf-sec-members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19c1-3 3.1-4.4 5.8-4.4s4.8 1.4 5.8 4.4"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.4 14.4c2.1.1 3.6 1.3 4.4 3.6"/></svg>Members</div>
       <div class="pf-nav-item" data-target="pf-sec-account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</div>
+      <div class="pf-nav-item" data-target="pf-sec-vault"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#10182C" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" stroke="#10182C" stroke-width="1.8"/><path d="M12 12v3" stroke="#10182C" stroke-width="1.8" stroke-linecap="round"/></svg>Vault</div>
       <div class="pf-nav-item" data-target="pf-sec-connections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5a4.6 4.6 0 0 0 6.5 0l2-2a4.6 4.6 0 0 0-6.5-6.5L11.2 6.3"/><path d="M13.5 10.5a4.6 4.6 0 0 0-6.5 0l-2 2a4.6 4.6 0 0 0 6.5 6.5l1.3-1.3"/></svg>Connections</div>
       <div class="pf-nav-item" data-target="pf-sec-security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.1c0 4.8-3.4 7.7-7 9.6-3.6-1.9-7-4.8-7-9.6V5.8z"/><path d="M9 12l2.1 2.1L15.4 9.8"/></svg>Security</div>
       <div class="pf-nav-item" data-target="pf-sec-subscription"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10.5h17"/><path d="M7 14.5h3"/></svg>Subscription</div>
@@ -5620,6 +5618,11 @@ body.mpanel-open{ overflow:hidden; }
       </div>
       <div class="pfa-panel" data-pfap="gen"><div class="pf-srows"><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.2"/><path d="M4.5 7.5l7.5 5.6 7.5-5.6"/></svg></div><div class="pf-stxt"><div class="pf-sl">Newsletter</div><div class="pf-ss">Our weekly note on financial wellness, retirement planning, and product updates.</div></div><button type="button" class="pf-tgl on" role="switch" aria-checked="true" aria-label="Newsletter"><span class="knob"></span></button></div><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5"/><path d="M10.5 3.5v5.2L5.6 17.3a2 2 0 0 0 1.8 3.2h9.2a2 2 0 0 0 1.8-3.2l-4.9-8.6V3.5"/><path d="M8 14.5h8"/></svg></div><div class="pf-stxt"><div class="pf-sl">Beta features</div><div class="pf-ss">Try early features first. Members, our plan sharing, is in beta.</div></div><button type="button" class="pf-tgl on" role="switch" aria-checked="true" aria-label="Beta features"><span class="knob"></span></button></div><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/></svg></div><div class="pf-stxt"><div class="pf-sl">Dark mode</div><div class="pf-ss">A darker look for the whole app.</div></div><button type="button" class="pf-tgl" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"></span></button></div><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 5v3.5H8"/></svg></div><div class="pf-stxt"><div class="pf-sl">Reset</div><div class="pf-ss">Clear your plan and start over from a blank slate.</div></div><span class="pf-slink" role="button" tabindex="0" data-toast="Reset is not wired up in the prototype.">Reset <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div>
       <div class="pfa-panel" data-pfap="ai" hidden><div class="ret-seclabel">Enable Ask Boldin</div><div class="pf-srows"><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l1.7 4.6L18.4 10l-4.7 1.4L12 16l-1.7-4.6L5.6 10l4.7-1.4z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></div><div class="pf-stxt"><div class="pf-sl">Opt in to Boldin AI</div><div class="pf-ss">Boldin AI helps you explore ideas and understand your plan better, but it isn&#8217;t a substitute for personalized financial, tax, or legal advice. Your use of Boldin AI constitutes acceptance of our <a href="#" data-classic-link style="color:inherit; text-decoration:underline; text-underline-offset:3px">Privacy Policy</a>.</div></div><button type="button" class="pf-tgl on" role="switch" aria-checked="true" aria-label="Opt in to Boldin AI"><span class="knob"></span></button></div><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h3.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14"/><path d="M4.5 12h10"/><path d="M11 8.5l3.5 3.5-3.5 3.5"/></svg></div><div class="pf-stxt"><div class="pf-sl">Open Boldin AI on login</div><div class="pf-ss">Boldin AI will open every time you log in.</div></div><button type="button" class="pf-tgl on" role="switch" aria-checked="true" aria-label="Open Boldin AI on login"><span class="knob"></span></button></div><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 5v3.5H8"/><path d="M12 8.2V12l2.6 1.6"/></svg></div><div class="pf-stxt"><div class="pf-sl">Opt in to keep conversation history</div><div class="pf-ss">When selected, conversations will be kept past 90 days.</div></div><button type="button" class="pf-tgl on" role="switch" aria-checked="true" aria-label="Opt in to keep conversation history"><span class="knob"></span></button></div></div><div class="ret-seclabel" style="margin-top:22px; margin-bottom:0">Connect AI tools</div><div class="pf-card-s">Use your plan in Claude, ChatGPT, and other AI tools that support MCP. They can read it, run what-ifs, and save changes you approve.</div><div class="pf-srows"><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5a4.6 4.6 0 0 0 6.5 0l2-2a4.6 4.6 0 0 0-6.5-6.5L11.2 6.3"/><path d="M13.5 10.5a4.6 4.6 0 0 0-6.5 0l-2 2a4.6 4.6 0 0 0 6.5 6.5l1.3-1.3"/></svg></div><div class="pf-stxt"><div class="pf-sl">Server URL</div><div class="pf-ss" id="pfaMcpUrl">https://staging.boldin.com/mcp</div></div><span class="pf-slink" id="pfaMcpCopy" role="button" tabindex="0">Copy</span></div><div class="pf-srow"><div class="pf-jico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v4"/><path d="M15 3.5v4"/><path d="M6.5 7.5h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5v4"/></svg></div><div class="pf-stxt"><div class="pf-sl">Connect to</div></div><span class="pf-seg" id="pfaMcpSeg"><button type="button" class="rm-chip on">Claude Code</button><button type="button" class="rm-chip">Claude</button><button type="button" class="rm-chip">Codex</button><button type="button" class="rm-chip">ChatGPT</button></span></div></div><a class="pf-link" href="#" data-classic-link id="pfaMcpGuide"><span>Visit Claude Code&#8217;s setup guide for instructions</span> <svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </section>
+    <section class="pf-card" id="pf-sec-vault">
+      <div class="pf-card-t">Vault</div>
+      <div class="pf-card-s">Your important documents, kept in one secure place.</div>
+      <a class="pf-link" href="#" data-open-vault>Open your Vault <svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
     <section class="pf-card pf-conn" id="pf-sec-connections">
       <div class="pf-conn-head">
@@ -5882,12 +5885,13 @@ body.mpanel-open{ overflow:hidden; }
   <aside class="side">
     <h1>Optimize</h1>
     <div class="onav">
-      <div class="onav-item" data-opt="stress">Stress Test</div>
-      <div class="onav-item" data-opt="alloc">Asset Allocation</div>
+      <div class="onav-item" data-opt="stress">What If</div>
+      <div class="onav-item" data-jump="st-scenario" role="button" tabindex="0">Market Risk Explorer</div>
+      <div class="onav-item" data-opt="alloc">Investments: Future</div>
       <div class="onav-item" data-opt="budget">Detailed Budgeter</div>
       <div class="onav-item" data-opt="ss"><span class="onav-lbl">Social Security<span class="onav-alert" aria-label="1 action needed">1</span></span></div>
-      <div class="onav-item" data-opt="tax">Tax Planning</div>
-      <div class="onav-item" data-opt="withdraw">Withdrawal Strategy</div>
+      <div class="onav-item" data-opt="tax">Tax Planning: Roth Conversions</div>
+      <div class="onav-item" data-opt="withdraw">Tax Planning: Withdrawal Strategy</div>
     </div>
   </aside>
 
@@ -5940,7 +5944,7 @@ body.mpanel-open{ overflow:hidden; }
       </div>
       <div class="opt-hero opt-budget" id="optHero" data-opt="alloc" role="link" tabindex="0">
       <div>
-        <div class="opt-budget-t">Asset Allocation</div>
+        <div class="opt-budget-t">Investments: Future</div>
         <div class="opt-budget-s">Your mix drifted. One click puts every dollar back on plan.</div>
         <svg class="card-mini" viewBox="0 0 240 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="cm-arc " d="M74.0 60.0 A46 46 0 0 1 131.4 15.4" fill="none" stroke="#0D3F4A" stroke-opacity="1" stroke-width="10" pathLength="1"/><path class="cm-arc " d="M131.4 15.4 A46 46 0 0 1 159.6 36.6" fill="none" stroke="#04B477" stroke-opacity="1" stroke-width="10" pathLength="1"/><path class="cm-arc " d="M159.6 36.6 A46 46 0 0 1 166.0 60.0" fill="none" stroke="#9FDFC6" stroke-opacity="1" stroke-width="10" pathLength="1"/><path class="cm-arc cm-arc2" d="M89.0 60.0 A31 31 0 0 1 121.9 29.1" fill="none" stroke="#0D3F4A" stroke-opacity="0.62" stroke-width="8" pathLength="1"/><path class="cm-arc cm-arc2" d="M121.9 29.1 A31 31 0 0 1 147.6 45.9" fill="none" stroke="#04B477" stroke-opacity="0.62" stroke-width="8" pathLength="1"/><path class="cm-arc cm-arc2" d="M147.6 45.9 A31 31 0 0 1 151.0 60.0" fill="none" stroke="#9FDFC6" stroke-opacity="0.62" stroke-width="8" pathLength="1"/></svg>
       </div>
@@ -5969,7 +5973,7 @@ body.mpanel-open{ overflow:hidden; }
         <span class="opt-card-go">Model both ages <svg viewBox="0 0 24 24" fill="none" width="12" height="12"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <div class="opt-card" data-opt="tax">
-        <div class="opt-card-t">Tax Planning</div>
+        <div class="opt-card-t">Tax Planning: Roth Conversions</div>
         <div class="opt-card-sub">Six low-bracket Decembers. The first closes December 31.</div>
         <svg class="card-mini" viewBox="0 0 240 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <line x1="6" y1="9" x2="226" y2="9" stroke="#B4540A" stroke-width="1.2" stroke-dasharray="2.5 3.5" opacity="0.8"/>
@@ -5978,7 +5982,7 @@ body.mpanel-open{ overflow:hidden; }
         <span class="opt-card-go">Open the ladder <svg viewBox="0 0 24 24" fill="none" width="12" height="12"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <div class="opt-card" data-opt="withdraw">
-        <div class="opt-card-t">Withdrawal Strategy</div>
+        <div class="opt-card-t">Tax Planning: Withdrawal Strategy</div>
         <div class="opt-card-sub">Which dollars you spend first decides how long they last.</div>
         <svg class="card-mini" viewBox="0 0 240 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <rect x="4" y="8" width="224" height="28" rx="7" fill="rgba(4,180,119,0.07)"/>
@@ -6109,7 +6113,7 @@ body.mpanel-open{ overflow:hidden; }
   </aside>
 </div>
 
-<!-- ===== Asset Allocation sub-view (Optimize) ===== -->
+<!-- ===== Investments: Future sub-view (Optimize) ===== -->
 <div class="layout page alo-layout" data-page="optimize">
   <aside class="side">
     <button class="bud-back" onclick="ALO.closeAlloc()"><span aria-hidden="true">←</span> Optimize</button>
@@ -8350,13 +8354,26 @@ document.addEventListener('click', function(e){
     if(v) return '<div class="field"><label>'+label+'</label><div class="val"><span class="vtext" contenteditable="true">'+v+'</span>'+car+'</div></div>';
     return '<div class="field is-empty"><label>'+label+'</label><div class="val"><span class="vtext is-placeholder" contenteditable="true">'+hint+'</span>'+car+'</div></div>';
   }
+  /* How often: one control for planned expenses, income, contributions and transfers (Monthly, Annual, Periodic) */
+  var FQ_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var FQ_ACCTS=['Joint brokerage','Joint savings','Marshall’s 401(k)','Lily’s 403(b)','Marshall’s Roth IRA','Lily’s Roth IRA','HSA'];
+  function fqHTML(kind, cur){
+    var f=function(k, html){ return html.replace('<div class="field">', '<div class="field" data-fqk="'+k+'">'); };
+    return '<div class="fq" data-fq="'+kind+'">'+
+      (kind==='con' ? f('type', selectHTML('Type', ['Contribution','Transfer'], 'Contribution'))+f('from', selectHTML('From', FQ_ACCTS, 'Joint brokerage'))+f('to', selectHTML('To', FQ_ACCTS, 'Marshall’s Roth IRA')) : '')+
+      f('how', selectHTML('How often?', ['Monthly','Annual','Periodic'], cur))+
+      f('month', selectHTML('In which month?', FQ_MONTHS, kind==='inc'?'December':'January'))+
+      f('every', selectHTML('Repeats every', ['2 years','3 years','5 years','7 years','10 years','15 years','20 years'], '7 years'))+
+      '<div class="pe-effect" data-fqk="sum"></div>'+
+    '</div>';
+  }
   function selectHTML(label, opts, cur){
     return '<div class="field"><label>'+label+'</label><div class="val">'+
       '<select class="vselect">'+opts.map(o=>'<option'+(o===cur?' selected':'')+'>'+o+'</option>').join('')+'</select></div></div>';
   }
   const RA_CFG={
     gen:{ label:'General inflation rate', pess:3.8, avg:2.5, opt:2.0 },
-    med:{ label:'Medical inflation rate', pess:6.5, avg:5.5, opt:4.5 },
+    med:{ label:'Healthcare inflation rate', pess:6.5, avg:5.5, opt:4.5 },
     ss:{ label:'Social Security cost of living adjustment', pess:2.0, avg:2.4, opt:2.8 },
     home:{ label:'Housing appreciation rate', pess:2.5, avg:3.5, opt:4.5 }
   };
@@ -8532,15 +8549,18 @@ document.addEventListener('click', function(e){
             ? selectHTML('Who is earning the income?', ['Me','Spouse'], 'Me')+
               fieldHTML('Name', nm, false)+
               fieldHTML('Pre-tax income', amt, false)+
+              fqHTML('inc', 'Monthly')+
               '<div class="cf-inline-link" role="button" tabindex="0">+ Add contribution</div><div class="cf-inline" hidden></div>'
             : sectionTitle==='Expenses'
-            ? fieldHTML('Name', nm, false, 'e.g. Streaming services')+
+            ? fieldHTML('Name', nm, false, (row.closest && row.closest('.bucket[data-bucket="onetime"]')) ? 'e.g. Roof replacement' : 'e.g. Streaming services')+
               fieldHTML('Category', (ty && ty!=='Monthly') ? ty : '', false, 'e.g. Entertainment')+
-              fieldHTML('Monthly amount', amt, false, 'e.g. $48')
+              fieldHTML('Monthly amount', amt, false, 'e.g. $48')+
+              ((row.closest && row.closest('.bucket[data-bucket="onetime"]')) ? fqHTML('exp', 'Annual') : '')
             : sectionTitle==='Money Flows'
             ? fieldHTML('Name', nm, false, 'e.g. Savings contribution')+
               fieldHTML('Monthly amount', amt, false, 'e.g. $1,000')+
-              fieldHTML('Timing', ty, false, 'e.g. Monthly, while working')
+              fieldHTML('Timing', ty, false, 'e.g. Monthly, while working')+
+              fqHTML('con', 'Monthly')
             : fieldHTML('Name', nm, false, acctNamePH(sectionTitle))+
               fieldHTML('Account type', ty, true, acctTypePH(sectionTitle))+
               fieldHTML(rowBalanceLabel(sectionTitle), amt, false, acctAmtPH(sectionTitle)))+
@@ -9714,7 +9734,7 @@ document.addEventListener('click', function(e){
       if(sg){ sg.parentElement.querySelectorAll('.rm-chip').forEach(function(c){ c.classList.remove('on'); }); sg.classList.add('on');
         var owner=sg.closest('.pf-ask'); if(owner){ var s=owner.querySelector('.pf-ask-seg'); s.style.maxHeight=s.scrollHeight+'px'; } }
     });
-    var ids=['pf-sec-profile','pf-sec-members','pf-sec-account','pf-sec-connections','pf-sec-security','pf-sec-subscription'];
+    var ids=['pf-sec-profile','pf-sec-members','pf-sec-account','pf-sec-vault','pf-sec-connections','pf-sec-security','pf-sec-subscription'];
     function setActive(id){ document.querySelectorAll('.pf-nav-item').forEach(function(n){ n.classList.toggle('on', n.dataset.target===id); }); }
     var visible={};
     var spy=new IntersectionObserver(function(ents){
@@ -11155,7 +11175,7 @@ function guideHtml(){
       </div>
       <div class="g-col exc">
         <div class="g-lab">Leave out</div>
-        <p>Rent, mortgage, and debt payments. Medical expenses, long-term care costs, and non-real-estate taxes. Your plan already accounts for these, and they appear below automatically.</p>
+        <p>Rent, mortgage, and debt payments. Healthcare expenses, long-term care costs, and non-real-estate taxes. Your plan already accounts for these, and they appear below automatically.</p>
       </div>
     </div>
     <div class="g-foot"><strong>Must spend</strong> covers essentials. <strong>Like to spend</strong> covers essentials plus wants. If groceries cost at least $400 and you would happily spend $200 more, enter $400 and $600.</div>
@@ -11706,7 +11726,7 @@ const DETAIL = {
    {t:'Model claiming ages side by side in your plan', act:'plan'},
    {t:'Add the pension record so both paths are live', act:'today'},
    {t:'Set the 401(k) match to auto-escalate 1% a year'}]},
- savings:{ label:'Current Savings', fig:'$106,750',
+ savings:{ label:'Savings Rate', fig:'28%',
   series:{pts:[96730,97930,99260,99560,97150,99300,100760,102040,103150,104440,105680,106750], months:['Jul','Oct','Jan','Apr','Jun'], note:'October\u2019s dip healed in nine weeks. Saving through it is why the line ends higher.'}, sub:'Twelve months of essentials. The strong kind of boring.',
   opps:[
    {t:'Put idle cash to work', g:'+$59 / mo', s:'<b>$18,300</b> sits at 0.4%. A 4.3% money market earns the difference without adding risk.'},
@@ -12706,7 +12726,7 @@ if(document.body.dataset.view==='optimize') setTimeout(play, 400);
 
 
 <script>
-/* ===== Asset Allocation sub-view ===== */
+/* ===== Investments: Future sub-view ===== */
 (function(){
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -13790,7 +13810,7 @@ body.story-open{ overflow:hidden; }
         '<h2 class="st-head rv rv2" style="font-size:30px;margin-bottom:2px">The hard part is behind you.</h2>'+
         '<div class="st-sharecard rv rv3"><div class="in">'+
           '<div class="st-sr"><span class="k">Days planning</span><span class="v">412</span></div>'+
-          '<div class="st-sr"><span class="k">Confidence</span><span class="v">64% \u2192 87%</span></div>'+
+          '<div class="st-sr"><span class="k">Chance of Success</span><span class="v">64% \u2192 87%</span></div>'+
           '<div class="st-sr"><span class="k">Net worth</span><span class="v">$1.14M</span></div>'+
           '<div class="st-sr"><span class="k">Tax saved</span><span class="v">$93K</span></div>'+
           '<div class="st-sr"><span class="k">Saver rank</span><span class="v">Top 5%</span></div>'+
@@ -16937,7 +16957,7 @@ body.scn-open .wi-band .fc-bar{ display:none !important; }
    Each view carries one .stg block that mirrors the staging page section for section.
    On My Plans the older chapter content in these five views is hidden; My Money keeps its own. */
 body:not([data-view="today"]) #xpChapters #v-first > :not(.stg),
-body:not([data-view="today"]) #xpChapters #v-budget > :not(.stg),
+body:not([data-view="today"]) #xpChapters #v-budget > :not(.stg), body:not([data-view="today"]) #xpChapters #v-invest > :not(.stg):not(.tier-meter):not(.tier-xp):not(.tier-sample):not(.tier-demo),
 body:not([data-view="today"]) #xpChapters #v-retire > :not(.stg),
 body:not([data-view="today"]) #xpChapters #v-tax > :not(.stg),
 body:not([data-view="today"]) #xpChapters #v-estate > :not(.stg){ display:none !important; }
@@ -17025,7 +17045,7 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
 (function(){
   'use strict';
   var Y0=2026, Y1=2059, INF=1.025, RET=2029, WHO={a:'Marshall', b:'Lily'};
-  var S={ fut:true, pick:'Summary', range:'All' };
+  var S={ fut:true, pick:'Summary', range:'All', cfY:2026, exp:'total', wd:'rate', tx:'gross', sv:'bal' };
   var C={ g1:'#0E794E', g2:'#5CB88F', g3:'#BFE3D1', navy:'#1F3B4D', slate:'#6B7A90', coral:'#E9967A', red:'#B42318', teal:'#3E7C8C', lilac:'#8A7FB5', gold:'#C9A227', ink:'#10182C' };
   var ARR='<svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CARET='<svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -17081,7 +17101,7 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var xb=function(i){ return L+bw*i; };
     var yv=function(v){ return T+(H-T-B)*(1-(v-lo)/(hi-lo)); };
     var g='', t;
-    for(t=0;t<=4;t++){ var v=lo+(hi-lo)*t/4, yy=yv(v); g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(16,24,44,'+(Math.abs(v)<1e-6?'.28':'.10')+')" stroke-dasharray="'+(Math.abs(v)<1e-6?'0':'3 4')+'"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end">'+short(v)+'</text>'; }
+    for(t=0;t<=4;t++){ var v=lo+(hi-lo)*t/4, yy=yv(v); g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(16,24,44,'+(Math.abs(v)<1e-6?'.28':'.10')+')" stroke-dasharray="'+(Math.abs(v)<1e-6?'0':'3 4')+'"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end">'+(o.fmt||short)(v)+'</text>'; }
     var step=n>24?4:n>12?2:1;
     for(t=0;t<n;t+=step){ g+='<text x="'+(o.bars? xb(t)+bw/2 : x(t))+'" y="'+(H-8)+'" text-anchor="middle">'+(o.y0+t)+'</text>'; }
     if(o.mark!=null && o.mark>=0 && o.mark<n){ var mx=o.bars? xb(o.mark)+bw/2 : x(o.mark); var lab=esc(o.markLabel||'Retire'); var lw=lab.length*6.2+16;
@@ -17089,17 +17109,17 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     return { W:W, H:H, L:L, R:R, T:T, B:B, x:x, xb:xb, bw:bw, y:yv, grid:g };
   }
   function hits(fr,o,tips){ var s=''; for(var i=0;i<o.n;i++){ var x0=o.bars? fr.xb(i) : fr.x(i)-(fr.W-fr.L-fr.R)/(o.n-1)/2; var w=o.bars? fr.bw : (fr.W-fr.L-fr.R)/(o.n-1); s+='<rect class="hit" x="'+x0+'" y="'+fr.T+'" width="'+w+'" height="'+(fr.H-fr.T-fr.B)+'" fill="transparent" data-stg-tip="'+esc(tips(i))+'"/>'; } return s; }
-  function tip(year, pairs){ return '<div class="h">'+year+'</div>'+pairs.filter(function(p){ return p; }).map(function(p){ return '<div class="r"><span>'+p[0]+'</span><b>'+p[1]+'</b></div>'; }).join(''); }
+  function tip(year, pairs){ return '<div class="h">'+year+' · '+WHO.a+' '+(year-1966)+' · '+WHO.b+' '+(year-1967)+'</div>'+pairs.filter(function(p){ return p; }).map(function(p){ return '<div class="r"><span>'+p[0]+'</span><b>'+p[1]+'</b></div>'; }).join(''); }
   function legend(items){ return '<div class="stg-legend">'+items.map(function(it){ return '<span><i style="background:'+it[1]+'"></i>'+it[0]+'</span>'; }).join('')+'</div>'; }
   function path(fr, vals, close){ var s=''; vals.forEach(function(v,i){ s+=(i?'L':'M')+fr.x(i).toFixed(1)+' '+fr.y(v).toFixed(1); }); return s; }
   function lineChart(o){   /* o.series:[{name,color,vals,dash,w}], o.bands:[{lo,hi,color,op}] */
     var all=[]; o.series.forEach(function(s){ all=all.concat(s.vals); }); (o.bands||[]).forEach(function(b){ all=all.concat(b.hi).concat(b.lo); });
     var mn=Math.min.apply(null,all), hi=niceMax(Math.max.apply(null,all)), lo=mn<0? -niceMax(-mn):0;
-    var fr=frame({W:o.W,H:o.H,n:o.n,y0:o.y0,lo:lo,hi:hi,mark:o.mark,markLabel:o.markLabel}), g=fr.grid;
+    var fr=frame({W:o.W,H:o.H,n:o.n,y0:o.y0,lo:lo,hi:hi,mark:o.mark,markLabel:o.markLabel,fmt:o.fmt}), g=fr.grid;
     (o.bands||[]).forEach(function(b){ var s=''; b.hi.forEach(function(v,i){ s+=(i?'L':'M')+fr.x(i).toFixed(1)+' '+fr.y(v).toFixed(1); }); for(var i=b.lo.length-1;i>=0;i--) s+='L'+fr.x(i).toFixed(1)+' '+fr.y(b.lo[i]).toFixed(1); g+='<path d="'+s+'Z" fill="'+b.color+'" fill-opacity="'+b.op+'"/>'; });
     o.series.forEach(function(s){ g+='<path d="'+path(fr,s.vals)+'" fill="none" stroke="'+s.color+'" stroke-width="'+(s.w||2.2)+'" stroke-linejoin="round" stroke-linecap="round"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+'/>'; });
     if(o.dots){ o.dots.forEach(function(dt){ g+='<circle cx="'+fr.x(dt.i)+'" cy="'+fr.y(lo)+'" r="7" fill="#fff" stroke="'+C.g1+'" stroke-width="1.6"/><circle cx="'+fr.x(dt.i)+'" cy="'+fr.y(lo)+'" r="2.6" fill="'+C.g1+'"/>'; }); }
-    g+=hits(fr,o,function(i){ var ev=(o.dots||[]).filter(function(x){ return x.i===i; }).map(function(x){ return [x.t,'']; }); return tip(o.y0+i, o.series.map(function(s){ return [s.name, short(s.vals[i])]; }).concat(ev)); });
+    g+=hits(fr,o,function(i){ var ev=(o.dots||[]).filter(function(x){ return x.i===i; }).map(function(x){ return [x.t,'']; }); return tip(o.y0+i, o.series.map(function(s){ return [s.name, (o.fmt||short)(s.vals[i])]; }).concat(ev)); });
     return '<div class="stg-chart"><svg viewBox="0 0 '+fr.W+' '+fr.H+'" role="img" aria-label="'+esc(o.label||'')+'">'+g+'</svg></div>';
   }
   function barChart(o){    /* o.stacks:[{name,color,vals}] positive and negative stack separately; o.line:{name,color,vals} */
@@ -17139,7 +17159,10 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
       '</div></div>';
   }
   function tile(k,v,dd,ink){ return '<div class="stg-tile"><div class="k">'+k+'</div><div class="v'+(ink?' ink':'')+'">'+v+'</div>'+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'; }
-  function options(items){ return '<section class="stg-sec"><div><h2>Explore your options</h2><p class="stg-sub">Tools and people that can help you act on this.</p></div><div class="stg-links">'+items.map(function(it){ return '<a class="stg-link" href="#" data-stg="classic"><span class="t">'+it[0]+'</span><span class="s">'+it[1]+'</span><span class="go">'+(it[2]||'Open in the planner')+' '+ARR+'</span></a>'; }).join('')+'</div></section>'; }
+  /* every chart carries its numbers: a table that opens under it */
+  function tbl(label, names, cols, fmt){ return '<div><button type="button" class="stg-go" data-stg="tbl" aria-expanded="false">Show table '+CARET+'</button><div style="display:none"><table class="stg-tbl"><caption style="position:absolute;left:-9999px">'+esc(label)+'</caption><thead><tr><th style="text-align:left">Year</th>'+names.map(function(n){ return '<th>'+n+'</th>'; }).join('')+'</tr></thead><tbody>'+M.map(function(r,i){ return '<tr><td>'+r.y+'</td>'+cols.map(function(c){ return '<td>'+(fmt||money)(c[i])+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div></div>'; }
+  function seg(key, opts, label){ return '<span class="stg-seg" role="group" aria-label="'+label+'">'+opts.map(function(o){ return '<button type="button" data-stg="set" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(S[key]===o[0])+'">'+o[1]+'</button>'; }).join('')+'</span>'; }
+  function options(items){ return '<section class="stg-sec"><h2>Explore your options</h2><div class="stg-links">'+items.map(function(it){ return '<a class="stg-go" href="#" data-stg="classic" title="'+esc(it[1])+'">'+it[0]+' '+ARR+'</a>'; }).join('')+'</div></section>'; }
   var mk=RET-Y0, mkLabel='Retire 63', N=M.length;
 
   /* ---------- Summary ---------- */
@@ -17153,39 +17176,50 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var strengths=[['Lifetime interest payments', money(d(148300))],['Housing wealth at retirement age', money(d(row(RET).home-row(RET).mort,RET))],['Projected retirement savings to need','112%'],['Next month’s cash flow', money(3450)],['Financial legacy goal','100.0%']];
     var risks=[['Long-term care risk','70%'],['Roth conversion opportunity for maximizing estate value', money(d(38400))],['Retirement savings opportunity for you and your spouse this year', money(21500)],['Housing expense as a percentage of income','29.7%']];
     var rows=function(a){ return '<div class="stg-rows">'+a.map(function(x){ return '<div class="stg-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'; }).join('')+'</div>'; };
-    var deeper=[['Am I spending and saving the right amount?','Budgeting','budget'],['Can I retire when I want to?','Retirement','retire'],['Is my money invested the right way?','Investments','invest'],['Am I paying more tax than I need to?','Taxes','tax'],['What will I leave behind?','Estate planning','estate']];
+    var deeper=[['Am I spending and saving the right amount?','Budgeting','budget'],['Is my money invested the right way?','Investments','invest'],['Can I retire when I want to?','Retirement','retire'],['Am I paying more tax than I need to?','Taxes','tax'],['What will I leave behind?','Estate planning','estate']];
     return head('Summary','What do I need to know first?')+
       /* the large chart that opened this page (Summary / Net worth / Cash flow picker and time-range filter) was removed on request */
 
-      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles three">'+tile('Confidence',conf,'Excelling')+tile('Net worth today',short(620000),'<span class="up">▲</span> $18.4K more than last month')+tile('Final estate',short(d(last.nw,Y1)),WHO.b+'’s age 92 in '+Y1)+'</div></section>'+
+      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles three">'+tile('Chance of Success',conf,'Excelling')+tile('Net worth',short(620000),'Today')+tile('Net worth at age 92',short(d(last.nw,Y1)),WHO.b+'’s longevity age, in '+Y1)+'</div></section>'+
       '<section class="stg-sec"><div><h2>Key strengths and risks</h2><p class="stg-sub">Your Financial Wellness metrics that rate Excelling, and those that rate Vulnerable.</p></div><div class="stg-two"><div class="stg-card" style="gap:6px"><h3>Key strengths</h3>'+rows(strengths)+'</div><div class="stg-card" style="gap:6px"><h3>Key risks</h3>'+rows(risks)+'</div></div></section>'+
       '<section class="stg-sec"><div><h2>Go deeper</h2><p class="stg-sub">Each question opens the part of your plan that answers it.</p></div><div class="stg-links col">'+deeper.map(function(x){ return '<a class="stg-link" href="#" data-stg-go="'+x[2]+'"><span class="t">'+x[0]+'</span><span class="s">'+x[1]+'</span></a>'; }).join('')+'</div></section>';
   }
 
   /* ---------- Budgeting ---------- */
   function vBudget(){
-    var r=row(Y0);
+    var cy=Math.min(Y1,Math.max(Y0,S.cfY||Y0)), r=row(cy);
     var ins=[['Work',r.work,C.g2],['Interest & dividends',r.other,C.g3]]; if(r.wd>1) ins.push(['Savings drawdown',r.wd,C.slate]);
-    var outs=[['Living expenses',r.living,C.g2],['Housing',r.housing,C.g1],['Healthcare',r.health,C.g3],['Taxes',r.tax,C.coral],['Debt payments',r.debt,C.lilac]]; if(r.onetime>1) outs.push(['One-time expenses',r.onetime,C.teal]); outs.push(['Savings & contributions',r.saved+r.unsaved,C.navy]);
+    var outs=[['Living expenses',r.living,C.g2],['Housing',r.housing,C.g1],['Healthcare',r.health,C.g3],['Taxes',r.tax,C.coral],['Debt payments',r.debt,C.lilac]]; if(r.onetime>1) outs.push(['Planned expenses',r.onetime,C.teal]); outs.push(['Savings & contributions',r.saved+r.unsaved,C.navy]);
     ins=ins.map(function(a){ return [a[0],Math.round(a[1]),a[2]]; }); outs=outs.map(function(a){ return [a[0],Math.round(a[1]),a[2]]; });
     var tin=sum(ins.map(function(a){ return a[1]; })), tout=sum(outs.map(function(a){ return a[1]; })), diff=Math.abs(tin-tout);
     var moneyIn=col(function(x){ return x.work+x.ss+x.other+x.wd; }), outAll=col(function(x){ return x.exp+x.tax; });
     var a=row(Y0), b=row(RET), mo=function(x,k){ return d(x[k],x.y)/12; };
-    var cats=[['Living expenses','living'],['Housing','housing'],['Healthcare','health'],['Debt payments','debt'],['One-time & other','onetime']];
+    var cats=[['Living expenses','living'],['Housing','housing'],['Healthcare','health'],['Debt payments','debt'],['Planned & other','onetime']];
     var now=sum(cats.map(function(c){ return mo(a,c[1]); })), then=sum(cats.map(function(c){ return mo(b,c[1]); })), mx=Math.max.apply(null,cats.map(function(c){ return Math.max(mo(a,c[1]),mo(b,c[1])); }));
     var less=now-then;
+    var ex={ total:['All expenses','Everything your plan spends each year, by category.',[{name:'Living expenses',color:C.g2,vals:col('living')},{name:'Home and real estate',color:C.g1,vals:col('housing')},{name:'Healthcare',color:C.g3,vals:col('health')},{name:'Debt payments',color:C.lilac,vals:col('debt')},{name:'Planned expenses',color:C.teal,vals:col('onetime')}]],
+      home:['Home and real estate','Your mortgage, and the taxes, insurance and upkeep that continue after it.',[{name:'Mortgage',color:C.g1,vals:col(function(x){ return x.y<=2040?30000:0; })},{name:'Taxes, insurance and upkeep',color:C.g2,vals:col(function(x){ return 13800*x.f; })}]],
+      health:['Healthcare','Premiums and out-of-pocket costs, before and after Medicare.',[{name:'Healthcare',color:C.g3,vals:col('health')}]],
+      debt:['Debt balance over time','What you still owe at the end of each year.',[{name:'Mortgage balance',color:C.navy,vals:col('mort')}]] }[S.exp];
+    var cft=[['Income',col(function(x){ return x.work+x.ss+x.other; })],['Savings drawdowns',col('wd')],['Expenses',col('exp')],['Taxes',col('tax')],['Saved surplus',col('saved')]];
     return head('Budgeting','Am I spending and saving the right amount?')+
-      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles one">'+tile('Next month’s cash flow',money(3450),'Excelling')+'</div></section>'+
+      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles">'+tile('Savings rate','28%','Of income, this year')+tile('Next month’s cash flow',money(3450),'Excelling')+tile('Total debt ratio','15%','Debts against assets')+tile('Lifetime interest',money(d(148300)),'Across all your debts')+tile('Debt freedom date','2028','Non-mortgage debt')+'</div></section>'+
       '<p class="stg-note">Projections are shown in '+dollarsWord()+'. Financial Wellness key numbers use the values reported by your plan.</p>'+
-      '<section class="stg-card" id="stg-budgeting-cash-flow"><div><h2>Money in / out this year</h2><p class="stg-sub">Projected cash flow in '+Y0+', including savings withdrawals, borrowing, expenses, and contributions.</p></div>'+sankey(ins,outs)+'<p class="stg-line">'+money(tin)+' in · '+money(tout)+' to expenses, taxes, and savings</p>'+(diff>0?'<p class="stg-note">The reported inflows and outflows differ by '+money(diff)+'. This breakdown does not add a balancing amount.</p>':'')+'</section>'+
-      '<section class="stg-card" id="stg-budgeting-income-expenses"><div><h2>Income &amp; expenses over time</h2><p class="stg-sub">Annual money in compared with expenses and taxes. Money in includes withdrawals from savings and borrowing, not just earned income.</p></div>'+lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, series:[{name:'Expenses & taxes',color:C.coral,vals:outAll},{name:'Money in',color:C.g1,vals:moneyIn}], label:'Income and expenses over time' })+legend([['Expenses & taxes',C.coral],['Money in',C.g1]])+'</section>'+
-      '<section class="stg-card" id="stg-budgeting-surplus-gap"><div><h2>Surplus / gap by year</h2><p class="stg-sub">See what is saved, what is assumed spent, and when savings cover a gap. An unfunded gap is spending the plan cannot cover from available savings.</p></div>'+barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:'Saved surplus',color:C.g2,vals:col('saved')},{name:'Unsaved surplus',color:C.navy,vals:col('unsaved')},{name:'Funded gap',color:C.coral,vals:col(function(x){ return -x.wd; })},{name:'Unfunded gap',color:C.red,vals:col(function(x){ return -x.unfunded; })}], label:'Surplus or gap by year' })+legend([['Funded gap',C.coral],['Saved surplus',C.g2],['Unfunded gap',C.red],['Unsaved surplus',C.navy]])+'</section>'+
+      '<section class="stg-card" id="stg-budgeting-cash-flow"><div><h2>Cash flow breakdown</h2><p class="stg-sub">Where your money comes from and where it goes in '+cy+'.</p></div><div class="stg-ctl"><button type="button" class="stg-btn" data-stg="cf-prev" aria-label="Previous year"'+(cy<=Y0?' disabled':'')+'>Earlier</button><span class="stg-line"><b>'+cy+'</b></span><button type="button" class="stg-btn" data-stg="cf-next" aria-label="Next year"'+(cy>=Y1?' disabled':'')+'>Later</button></div>'+sankey(ins,outs)+'<p class="stg-line">'+money(tin)+' in · '+money(tout)+' to expenses, taxes, and savings</p>'+(diff>0?'<p class="stg-note">The reported inflows and outflows differ by '+money(diff)+'. This breakdown does not add a balancing amount.</p>':'')+'</section>'+
+      '<section class="stg-card" id="stg-budgeting-income-expenses"><div><h2>Cashflow</h2><p class="stg-sub">Annual money in compared with expenses and taxes. Money in includes withdrawals from savings and borrowing, not just earned income.</p></div>'+lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, series:[{name:'Expenses & taxes',color:C.coral,vals:outAll},{name:'Money in',color:C.g1,vals:moneyIn}], label:'Cashflow over time' })+legend([['Expenses & taxes',C.coral],['Money in',C.g1]])+tbl('Cashflow by year',['Money in','Expenses & taxes'],[moneyIn,outAll])+'</section>'+
+      '<section class="stg-card" id="stg-budgeting-surplus-gap"><div><h2>Surplus / gap by year</h2><p class="stg-sub">See what is saved, what is assumed spent, and when savings cover a gap. An unfunded gap is spending the plan cannot cover from available savings.</p></div>'+barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:'Saved surplus',color:C.g2,vals:col('saved')},{name:'Unsaved surplus',color:C.navy,vals:col('unsaved')},{name:'Funded gap',color:C.coral,vals:col(function(x){ return -x.wd; })},{name:'Unfunded gap',color:C.red,vals:col(function(x){ return -x.unfunded; })}], label:'Surplus or gap by year' })+legend([['Funded gap',C.coral],['Saved surplus',C.g2],['Unfunded gap',C.red],['Unsaved surplus',C.navy]])+tbl('Surplus or gap by year',['Saved surplus','Unsaved surplus','Funded gap','Unfunded gap'],[col('saved'),col('unsaved'),col(function(x){ return -x.wd; }),col(function(x){ return -x.unfunded; })])+'</section>'+
+      '<section class="stg-card" id="stg-budgeting-expenses"><div><h2>Expenses over time</h2><p class="stg-sub">Your spending each year, and the parts that change most.</p></div>'+
+        '<div>'+seg('exp',[['total','Total'],['home','Home and real estate'],['health','Healthcare'],['debt','Debt balance']],'Expenses view')+'</div>'+
+        '<div><h3>'+ex[0]+'</h3><p class="stg-sub">'+ex[1]+'</p></div>'+
+        (S.exp==='debt' ? lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, series:ex[2], label:ex[0] }) : barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:ex[2], label:ex[0] }))+legend(ex[2].map(function(x){ return [x.name,x.color]; }))+
+        tbl(ex[0],ex[2].map(function(x){ return x.name; }),ex[2].map(function(x){ return x.vals; }))+'</section>'+
+      '<section class="stg-card" id="stg-budgeting-cash-flow-table"><div><h2>Lifetime cash flow table</h2><p class="stg-sub">Every year of your plan, in '+dollarsWord()+'.</p></div>'+tbl('Lifetime cash flow',cft.map(function(x){ return x[0]; }),cft.map(function(x){ return x[1]; }))+'</section>'+
       '<section class="stg-card" id="stg-budgeting-spending-comparison"><div><h2>Spending now vs. retirement</h2><p class="stg-sub">Compare your household’s projected average monthly spending this year with your first full year in retirement.</p></div>'+
         '<div class="stg-tiles two">'+tile('Spending now',money(now),'Average per month · '+Y0,true)+tile('Spending in retirement',money(then),'Average per month · '+RET)+'</div>'+
         '<p class="stg-line">Your projected spending is <b>'+money(Math.abs(less))+' '+(less>=0?'less':'more')+' per month</b> in '+RET+'.</p>'+
         '<table class="stg-tbl"><caption style="position:absolute;left:-9999px">Average monthly spending by category in '+Y0+' and '+RET+'</caption><thead><tr><th>Category</th><th>Now<br>'+Y0+'</th><th>Retirement<br>'+RET+'</th></tr></thead><tbody>'+cats.map(function(c){ var x=mo(a,c[1]), y=mo(b,c[1]); return '<tr><td>'+c[0]+'</td><td>'+money(x)+'<div class="stg-bar"><i style="width:'+(x/mx*100).toFixed(1)+'%;background:'+C.navy+'"></i></div></td><td>'+money(y)+'<div class="stg-bar"><i style="width:'+(y/mx*100).toFixed(1)+'%;background:'+C.g1+'"></i></div></td></tr>'; }).join('')+'</tbody></table>'+
         '<p class="stg-note">Retirement uses your first full calendar year in retirement. These are household spending projections, averaged over 12 months. They include one-time expenses and exclude taxes and savings contributions.'+(S.fut?' In future dollars, the difference also includes projected inflation.':'')+'</p></section>'+
-      options([['Debt payoff','Compare ways to pay down what you owe.'],['Market risk','See how a market drop would change your plan.']]);
+      options([['Detailed Budgeter','Go line by line through what you spend.'],['Debt Explorer','Compare ways to pay down what you owe.']]);
   }
 
   /* ---------- Retirement ---------- */
@@ -17194,34 +17228,50 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var band=function(k){ return { hi:med.map(function(v,i){ return v*(1+k*Math.sqrt(i+1)); }), lo:med.map(function(v,i){ return Math.max(0, v*(1-k*0.82*Math.sqrt(i+1))); }) }; };
     var b50=band(0.055), b80=band(0.105);
     var need=M.map(function(r,i){ var pv=0; for(var j=i;j<M.length;j++){ var q=M[j]; pv+=Math.max(0, q.exp+q.tax-q.ss-q.other-q.work)/Math.pow(1.06, j-i); } return d(pv, r.y); });   /* savings needed today to cover every remaining shortfall */
-    var ssPlan=col(function(r){ return r.ss/12; });
-    var ss70=M.map(function(r){ var a=r.y>=2035? 47280*Math.pow(INF,r.y-2035):0, b=r.y>=2037? 26520*1.24*Math.pow(INF,r.y-2034):0; return d((a+b)/12, r.y); });
-    var ssMax=M.map(function(r){ var a=r.y>=2035? 47280*Math.pow(INF,r.y-2035):0, b=r.y>=2036? 26520*1.16*Math.pow(INF,r.y-2034):0; return d((a+b)/12, r.y); });
-    var opt=function(t,s,rows){ return '<div class="stg-opt"><div><h3>'+t+'</h3><p class="stg-sub">'+s+'</p></div>'+rows.map(function(x){ return '<div><div class="who">'+x[0]+'</div><div class="amt">'+x[1]+'</div></div>'; }).join('')+'</div>'; };
+    var ssA=col(function(r){ return r.ssA/12; }), ssB=col(function(r){ return r.ssB/12; });
     var safe=d(7200*Math.pow(INF,3),RET);
+    var ret=M.filter(function(r){ return r.y>=RET; });
+    var rate=M.map(function(r){ return r.start>0? r.wd/r.start*100 : 0; });
+    var avgRate=sum(ret.map(function(r){ return r.start>0? r.wd/r.start*100 : 0; }))/ret.length, firstRate=row(RET).start>0? row(RET).wd/row(RET).start*100 : 0;
+    var out=M.filter(function(r){ return r.unfunded>1; })[0];
+    var pc=function(v){ return v.toFixed(1)+'%'; };
+    var wdDef=col(function(r){ return Math.min(r.wd, Math.max(r.rmd, r.wd*0.35)); }), wdRest=col(function(r){ return r.wd-Math.min(r.wd, Math.max(r.rmd, r.wd*0.35)); });
+    var wdTax=wdRest.map(function(v){ return v*0.75; }), wdFree=wdRest.map(function(v){ return v*0.25; });
+    var lip=[{name:'Work',color:C.g1,vals:col('work')},{name:'Social Security',color:C.g2,vals:col('ss')},{name:'Other income',color:C.g3,vals:col('other')},{name:'Savings drawdown',color:C.slate,vals:col('wd')}];
+    var guard=[['Below the lower guardrail','An early warning. Consider a temporary spending trim, not a permanent lifestyle change.'],['Between the guardrails','Stay the course. Your plan is on track as is.'],['Above the upper guardrail','You’re underspending. There’s room to enjoy more.']];
     return head('Retirement','Can I retire when I want to?')+
-      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles two">'+tile('Confidence','87%','Excelling')+tile('Safe monthly spending',money(S.fut?safe:7200),'In '+dollarsWord())+'</div></section>'+
-      '<section class="stg-card" id="stg-retirement-range-of-outcomes"><div><h2>Range of outcomes</h2><p class="stg-sub">How your savings could grow or shrink across many simulated markets, next to your plan’s own projection.</p></div><p class="stg-line">Chance of success: <b>87%</b>, across 1,000 simulated markets. Success means your savings last through your plan.</p>'+
-        lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, bands:[{hi:b80.hi,lo:b80.lo,color:C.g2,op:.16},{hi:b50.hi,lo:b50.lo,color:C.g2,op:.26}], series:[{name:'Median outcome',color:C.g1,vals:med},{name:'Your plan',color:C.navy,vals:sav,dash:'5 4'}], label:'Range of outcomes' })+
-        legend([['Median outcome',C.g1],['Middle 50% of outcomes','rgba(92,184,143,.55)'],['Middle 80% of outcomes','rgba(92,184,143,.28)'],['Your plan',C.navy]])+'<p class="stg-note">Savings at the end of each year, in '+dollarsWord()+', on pessimistic rates.</p></section>'+
-      '<section class="stg-card" id="stg-retirement-income-need"><div><h2>Income sources vs. need</h2><p class="stg-sub">Where each year’s money comes from compared with what you spend, and the savings your plan needs to last.</p></div>'+
-        '<div><h3>Lifetime income projection</h3><p class="stg-sub">Each year’s income by source, with what your plan draws from savings or borrows stacked on top, against your expenses and taxes.</p></div>'+
-        barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:'Work',color:C.g1,vals:col('work')},{name:'Social Security',color:C.g2,vals:col('ss')},{name:'Other income',color:C.g3,vals:col('other')},{name:'Savings drawdown',color:C.slate,vals:col('wd')}], line:{name:'Expenses & taxes',color:C.coral,vals:col(function(r){ return r.exp+r.tax; })}, label:'Lifetime income projection' })+
+      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles">'+tile('Chance of Success','87%','Excelling')+tile('Monthly safe spending',money(S.fut?safe:7200),'Average monthly spending from retirement age to goal age including taxes, in '+dollarsWord()+'.')+tile('Planned monthly spending',money(S.fut?d(6900*Math.pow(INF,3),RET):6900),'Adjust spending to stay on track over time')+tile('Average retirement withdrawal rate',pc(avgRate),'Of savings, each year in retirement')+tile('Out of money',out?String(out.y):'Never',out?'Savings run short this year':'Savings last through '+WHO.b+'’s age 92')+'</div></section>'+
+      '<section class="stg-card" id="stg-retirement-chance-of-success"><div><h2>Chance of Success</h2><p class="stg-sub">How your savings could grow or shrink across many simulated markets, next to your plan’s own projection.</p></div><p class="stg-line">Chance of Success: <b>87%</b>, across 1,000 simulated markets. Success means your savings last through your plan.</p>'+
+        lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, bands:[{hi:b80.hi,lo:b80.lo,color:C.g2,op:.16},{hi:b50.hi,lo:b50.lo,color:C.g2,op:.26}], series:[{name:'Median outcome',color:C.g1,vals:med},{name:'Your plan',color:C.navy,vals:sav,dash:'5 4'}], label:'Chance of Success' })+
+        legend([['Median outcome',C.g1],['Middle 50% of outcomes','rgba(92,184,143,.55)'],['Middle 80% of outcomes','rgba(92,184,143,.28)'],['Your plan',C.navy]])+'<p class="stg-note">Savings at the end of each year, in '+dollarsWord()+', on pessimistic rates.</p>'+
+        tbl('Savings by year',['Median outcome','Your plan'],[med,sav])+'</section>'+
+      '<section class="stg-card" id="stg-retirement-lifetime-income"><div><h2>Lifetime income projection</h2><p class="stg-sub">Each year’s income by source, with savings drawdowns on top, against expenses and taxes.</p></div>'+
+        barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:lip, line:{name:'Expenses & taxes',color:C.coral,vals:col(function(r){ return r.exp+r.tax; })}, label:'Lifetime income projection' })+
         legend([['Expenses & taxes',C.coral],['Other income',C.g3],['Savings drawdown',C.slate],['Social Security',C.g2],['Work',C.g1]])+
-        '<div><h3>What you need</h3><p class="stg-sub">The savings your plan needs each year to reach your longevity age without running out of money. It counts everything in your plan, including income, investment returns, and expenses. The need is worked out every five years and at the end of your plan, and the line joins those points.</p></div>'+
+        tbl('Lifetime income projection by year',lip.map(function(s){ return s.name; }).concat(['Expenses & taxes']),lip.map(function(s){ return s.vals; }).concat([col(function(r){ return r.exp+r.tax; })]))+'</section>'+
+      '<section class="stg-card" id="stg-retirement-what-you-need"><div><h2>What you need</h2><p class="stg-sub">The savings your plan needs each year to reach your longevity age.</p></div>'+
         lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, series:[{name:'What you have',color:C.g1,vals:col('start')},{name:'What you need',color:C.navy,vals:need,dash:'5 4'}], label:'What you have and what you need' })+
-        legend([['What you have',C.g1],['What you need',C.navy]])+'<p class="stg-line">In '+Y0+', you have <b>'+money(M[0].start)+'</b> in savings, and your plan needs <b>'+money(need[0])+'</b>.</p></section>'+
-      '<section class="stg-card" id="stg-retirement-social-security"><div><h2>Social Security claiming</h2><p class="stg-sub">When you start Social Security changes how much you receive each month. Compare your plan with claiming at 70 and with the ages that pay the most over your lifetime.</p></div>'+
-        '<div class="stg-tiles three">'+
-          opt('Your current plan','The claiming ages your plan holds now.',[['You claim at 70','$3,940 / mo to start'],['Your spouse claims at 67','$2,210 / mo to start']])+
-          opt('Claiming at 70','Waiting raises the monthly benefit by roughly 8% a year until 70, when it stops growing.',[['You claim at 70','$3,940 / mo to start'],['Your spouse claims at 70','$2,740 / mo to start']])+
-          opt('Maximum lifetime benefit','The claiming ages that pay the most over your lifetimes, given the longevity ages in your plan.',[['You claim at 70','$3,940 / mo to start'],['Your spouse claims at 69','$2,564 / mo to start']])+
-        '</div><div><h3>Monthly benefit over time</h3><p class="stg-sub">Your household’s Social Security a month in each year of your plan, in '+dollarsWord()+'.</p></div>'+
-        lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, series:[{name:'Claiming at 70',color:C.navy,vals:ss70},{name:'Maximum lifetime benefit',color:C.g2,vals:ssMax},{name:'Your current plan',color:C.g1,vals:ssPlan}], label:'Monthly Social Security benefit over time' })+
-        legend([['Claiming at 70',C.navy],['Maximum lifetime benefit',C.g2],['Your current plan',C.g1]])+'</section>'+
-      '<section class="stg-card" id="stg-retirement-safe-spending"><div><h2>Safe spending range</h2><p class="stg-sub">How much you can spend each month, and when to spend less or more as your savings rise and fall. In today’s dollars.</p></div>'+
-        '<div class="stg-tiles three">'+tile('Spend less below',money(6300),'If savings fall this far, trim back',true)+tile('Safe monthly spending',money(7200),'What your plan supports today')+tile('Spend more above',money(8400),'If savings rise this far, you have room',true)+'</div></section>'+
-      options([['Monte Carlo','See how your plan holds up across many possible markets.'],['Social Security','Compare claiming ages for you and your spouse.'],['What if','Try a change to your plan without saving it.']]);
+        legend([['What you have',C.g1],['What you need',C.navy]])+'<p class="stg-line">In '+Y0+', you have <b>'+money(M[0].start)+'</b> in savings, and your plan needs <b>'+money(need[0])+'</b>.</p>'+
+        '<p class="stg-note">The need counts everything in your plan, including income, investment returns, and expenses. It is worked out every five years and at the end of your plan, and the line joins those points.</p>'+
+        tbl('What you have and what you need by year',['What you have','What you need'],[col('start'),need])+'</section>'+
+      '<section class="stg-card" id="stg-retirement-social-security"><div><h2>Social Security</h2><p class="stg-sub">Your household’s monthly benefit under your current plan, by spouse.</p></div>'+
+        '<div class="stg-tiles two">'+tile(WHO.a+' claims at 70','$3,940 / mo','To start',true)+tile(WHO.b+' claims at 67','$2,210 / mo','To start',true)+'</div>'+
+        barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:WHO.a,color:C.g1,vals:ssA},{name:WHO.b,color:C.g2,vals:ssB}], label:'Monthly Social Security benefit by spouse' })+
+        legend([[WHO.a,C.g1],[WHO.b,C.g2]])+'<p class="stg-note">Monthly benefit in each year of your plan, in '+dollarsWord()+'.</p>'+
+        tbl('Monthly Social Security benefit by spouse',[WHO.a,WHO.b],[ssA,ssB])+
+        '<div class="stg-links"><a class="stg-go" href="#" data-stg="classic">Change when '+WHO.a+' claims '+ARR+'</a><a class="stg-go" href="#" data-stg="classic">Change when '+WHO.b+' claims '+ARR+'</a><a class="stg-go" href="#" data-stg="classic">Compare claiming ages in the Social Security Explorer '+ARR+'</a></div></section>'+
+      '<section class="stg-card" id="stg-retirement-guardrails"><div><h2>Spending guardrails</h2><p class="stg-sub">How much you can spend each month, and when to spend less or more. In today’s dollars.</p></div>'+
+        '<div class="stg-tiles two">'+tile('Safe spending target',money(7200),'What your plan supports today')+tile('Planned spending',money(6900),'What your plan has you spending',true)+'</div>'+
+        '<div class="stg-tiles two">'+tile('Lower guardrail',money(6300),'If safe spending falls this far, trim back',true)+tile('Upper guardrail',money(8400),'If safe spending rises this far, you have room',true)+'</div>'+
+        '<div><h3>What to do if you hit a guardrail</h3></div><div class="stg-rows">'+guard.map(function(g){ return '<div class="stg-row"><span><b>'+g[0]+'</b></span><span>'+g[1]+'</span></div>'; }).join('')+'</div></section>'+
+      '<section class="stg-card" id="stg-retirement-withdrawals"><div><h2>Withdrawals</h2><p class="stg-sub">What you draw from savings each year, as a rate and by account type.</p></div>'+
+        '<div>'+seg('wd',[['rate','By rate'],['acct','By account']],'Withdrawals view')+'</div>'+
+        '<div class="stg-tiles three">'+tile('Average withdrawal rate',pc(avgRate),'In retirement',true)+tile('First-year rate',pc(firstRate),'In '+RET,true)+tile('Total withdrawals',short(sum(col('wd'))),'Over your plan',true)+'</div>'+
+        (S.wd==='acct'
+          ? barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:'Taxable',color:C.g2,vals:wdTax},{name:'Tax-deferred',color:C.navy,vals:wdDef},{name:'Tax-free',color:C.g3,vals:wdFree}], label:'Withdrawals by account type' })+legend([['Tax-deferred',C.navy],['Tax-free',C.g3],['Taxable',C.g2]])+tbl('Withdrawals by account type',['Taxable','Tax-deferred','Tax-free'],[wdTax,wdDef,wdFree])
+          : lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, fmt:pc, series:[{name:'Withdrawal rate',color:C.g1,vals:rate}], label:'Withdrawal rate by year' })+legend([['Withdrawal rate',C.g1]])+tbl('Withdrawal rate by year',['Withdrawal rate'],[rate],pc))+
+        '</section>'+
+      options([['Social Security Explorer','Compare claiming ages for you and your spouse.'],['What if','Try a change to your plan without saving it.']]);
   }
 
   /* ---------- Taxes ---------- */
@@ -17229,12 +17279,71 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var life=sum(col('tax')), names=['10%','12%','22%','24%'], cols=[C.g3,C.g2,C.g1,C.navy];
     var stacks=names.map(function(nm,k){ return { name:nm, color:cols[k], vals:col(function(r){ return r.br[k]||0; }) }; }).filter(function(s){ return sum(s.vals)>1; });
     var rmd=col('rmd');
+    var eff=sum(M.map(function(r){ return r.tax; }))/sum(M.map(function(r){ return r.work+r.ss+r.other+r.wd; }))*100;
+    var est=[{name:'Federal income tax',color:C.g1,vals:col('fed')},{name:'State income tax',color:C.g2,vals:col('state')},{name:'FICA',color:C.navy,vals:col('fica')}];
+    var gross=[{name:'Work',color:C.g1,vals:col(function(r){ return r.work*0.9; })},{name:'Social Security',color:C.g2,vals:col(function(r){ return r.ss*0.5; })},{name:'Interest & dividends',color:C.g3,vals:col('other')},{name:'Retirement withdrawals',color:C.slate,vals:col(function(r){ return Math.max(r.wd,r.rmd)*0.6; })}];
+    var ded=[{name:'Standard deduction',color:C.teal,vals:col(function(r){ return 32200*r.f; })}];
+    var magi=col(function(r){ return r.work*0.9+r.ss*0.5+r.other+Math.max(r.wd,r.rmd)*0.6; }), first=col(function(r){ return 218000*r.f; });
+    var IRM={ th:[0,218000,274000,342000,410000,750000], b:[0,81,203,325,446,487], dd:[0,15,38,60,83,91] };
+    var over=M.filter(function(r,i){ return magi[i]>first[i]; }).length;
+    var tier=M.map(function(r,i){ var k=0; IRM.th.forEach(function(t,j){ if(j && magi[i]>t*r.f) k=j; }); return r.y>=2031 ? k : 0; });   /* IRMAA applies once Medicare starts */
+    var feeB=tier.map(function(k,i){ return IRM.b[k]*12*2*M[i].f; }), feeD=tier.map(function(k,i){ return IRM.dd[k]*12*2*M[i].f; });
+    var pick={ gross:['Gross taxable income by source','Income that counts toward your taxes, before deductions.',gross], ded:['Federal tax deductions','What comes off your gross taxable income each year.',ded], net:['Net taxable income by federal tax bracket','How much of each year’s taxable income, after deductions, falls in each bracket.',stacks] }[S.tx] ;
     return head('Taxes','Am I paying more tax than I need to?')+
-      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles two">'+tile('Lifetime taxes',short(life),'Federal and state taxes, including FICA and NIIT')+tile('Lifetime IRMAA','$0','None projected')+'</div></section>'+
-      '<section class="stg-card" id="stg-taxes-brackets"><div><h2>Tax bracket by year</h2><p class="stg-sub">How much of each year’s taxable income, after deductions, falls in each federal tax bracket. In years that reach a higher bracket, lowering your taxable income saves the most.</p></div>'+barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:stacks, label:'Tax bracket by year' })+legend(stacks.map(function(s){ return [s.name,s.color]; }))+'</section>'+
-      '<section class="stg-card" id="stg-taxes-by-year"><div><h2>Tax by year</h2><p class="stg-sub">Federal and state income tax, capital gains tax, the net investment income tax (NIIT), payroll tax (FICA), other state taxes, and the early withdrawal penalty. IRMAA, the Medicare surcharge on high income, is a premium rather than a tax, so it is in the key numbers instead.</p></div>'+barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:'Federal income tax',color:C.g1,vals:col('fed')},{name:'State income tax',color:C.g2,vals:col('state')},{name:'FICA',color:C.navy,vals:col('fica')}], label:'Tax by year' })+legend([['FICA',C.navy],['Federal income tax',C.g1],['State income tax',C.g2]])+'</section>'+
-      '<section class="stg-card" id="stg-taxes-required-distributions"><div><h2>Required distributions</h2><p class="stg-sub">The withdrawals the IRS requires each year: required minimum distributions (RMDs) from retirement accounts, and the 10-year rule for inherited accounts. They count as taxable income.</p></div>'+barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:'Required minimum distributions',color:C.teal,vals:rmd}], label:'Required distributions by year' })+legend([['Required minimum distributions',C.teal]])+'</section>'+
-      options([['Roth conversion','Find conversions that could lower your lifetime taxes.'],['IRMAA','See the Medicare surcharges your income could trigger.'],['Boldin Advisors','Flat-fee CFP® professionals who work from this plan.','Opens in a new tab']]);
+      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles two">'+tile('Lifetime taxes',short(life),'Federal and state taxes, including FICA and NIIT')+tile('Lifetime IRMAA',money(sum(feeB)+sum(feeD)),over?'Across '+over+' years':'None projected')+tile('Projected effective tax rate',eff.toFixed(1)+'%','Lifetime average')+tile('Projected IRMAA',over+' years','Years above the first threshold')+'</div></section>'+
+      '<section class="stg-card" id="stg-taxes-by-year"><div><h2>Estimated taxes</h2><p class="stg-sub">How much tax you will pay each year, and over your lifetime.</p></div>'+barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:est, label:'Estimated taxes by year' })+legend([['FICA',C.navy],['Federal income tax',C.g1],['State income tax',C.g2]])+
+        '<p class="stg-note">Federal and state income tax, capital gains tax, the net investment income tax (NIIT), payroll tax (FICA), other state taxes, and the early withdrawal penalty.</p>'+
+        tbl('Estimated taxes by year',est.map(function(s){ return s.name; }),est.map(function(s){ return s.vals; }))+'</section>'+
+      '<section class="stg-card" id="stg-taxes-sources"><div><h2>Where your taxes come from</h2><p class="stg-sub">Your income, your deductions, and the brackets the rest falls in.</p></div>'+
+        '<div>'+seg('tx',[['gross','Gross income'],['ded','Deductions'],['net','Tax brackets']],'Taxable income view')+'</div>'+
+        '<div><h3>'+pick[0]+'</h3><p class="stg-sub">'+pick[1]+'</p></div>'+
+        barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:pick[2], label:pick[0] })+legend(pick[2].map(function(s){ return [s.name,s.color]; }))+
+        tbl(pick[0],pick[2].map(function(s){ return s.name; }),pick[2].map(function(s){ return s.vals; }))+'</section>'+
+      '<section class="stg-card" id="stg-taxes-irmaa"><div><h2>IRMAA</h2><p class="stg-sub">Are you paying extra for Medicare because of high income?</p></div>'+
+        '<p class="stg-line">IRMAA is the Income-Related Monthly Adjustment Amount. It’s an extra monthly fee on top of the standard Medicare Part B and Part D premiums if your modified adjusted gross income (MAGI) is above the annual thresholds.</p>'+
+        '<div><h3>IRMAA income ranges and fees</h3><p class="stg-sub">If your income is even a dollar over a threshold, you pay IRMAA. Filing status: married filing jointly.</p></div>'+
+        '<table class="stg-tbl"><caption style="position:absolute;left:-9999px">IRMAA income ranges and fees, married filing jointly</caption><thead><tr><th style="text-align:left">MAGI range</th><th>Extra monthly Part B premium per person</th><th>Extra monthly Part D premium per person</th></tr></thead><tbody>'+IRM.th.map(function(t,k){ var hi=IRM.th[k+1]; return '<tr><td>'+(k===0?'Up to '+money(IRM.th[1]):hi?money(t+1)+' to '+money(hi):money(t+1)+' or more')+'</td><td>'+money(IRM.b[k])+'</td><td>'+money(IRM.dd[k])+'</td></tr>'; }).join('')+'</tbody></table>'+
+        '<div><h3>Your modified adjusted gross income (MAGI)</h3><p class="stg-sub">Your income each year against the first IRMAA threshold.</p></div>'+
+        lineChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, series:[{name:'Your MAGI',color:C.g1,vals:magi},{name:'First IRMAA threshold',color:C.coral,vals:first,dash:'5 4'}], label:'Your MAGI against the first IRMAA threshold' })+legend([['First IRMAA threshold',C.coral],['Your MAGI',C.g1]])+
+        tbl('Your MAGI by year',['Your MAGI','First IRMAA threshold'],[magi,first])+
+        '<div><h3>Your IRMAA over your lifetime</h3><p class="stg-sub">The surcharges your plan projects, year by year.</p></div>'+
+        '<div class="stg-tiles two">'+tile('Your IRMAA over your lifetime',money(sum(feeB)+sum(feeD)),over?over+' years above the threshold':'Below the first threshold in every year',true)+tile('Highest MAGI',money(Math.max.apply(null,magi)),'In '+(Y0+magi.indexOf(Math.max.apply(null,magi))),true)+'</div>'+
+        tbl('Your IRMAA fees by year',['Part B surcharge','Part D surcharge'],[feeB,feeD],function(v){ return money(v); })+
+        '<p class="stg-note">Thresholds are shown rising with inflation. IRMAA is a Medicare premium rather than a tax, so it is not in your estimated taxes.</p></section>'+
+      '<section class="stg-card" id="stg-taxes-required-distributions"><div><h2>Required distributions</h2><p class="stg-sub">The withdrawals the IRS requires each year. They count as taxable income.</p></div>'+barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:'Required minimum distributions',color:C.teal,vals:rmd}], label:'Required distributions by year' })+legend([['Required minimum distributions',C.teal]])+
+        '<p class="stg-note">Required minimum distributions (RMDs) from retirement accounts, and the 10-year rule for inherited accounts.</p>'+
+        tbl('Required distributions by year',['Required minimum distributions'],[rmd])+'</section>'+
+      options([['Tax Planning: Roth Conversions','Find conversions that could lower your lifetime taxes.'],['Boldin Advisors','Flat-fee CFP® professionals who work from this plan.','Opens in a new tab']]);
+  }
+
+  /* ---------- Investments ---------- */
+  function vInvest(){
+    var hold=[['Stocks',165400,C.g1],['Bonds',43900,C.navy],['Cash',20450,C.g3]], ht=sum(hold.map(function(h){ return h[1]; }));
+    var eq=Math.round(hold[0][1]/ht*100), mixRows=[['Your mix',eq,100-eq],['Moderate target',60,40]];
+    var sh=function(y){ var w=(y-Y0)/(Y1-Y0); return [0.30+0.04*w, 0.55-0.13*w, 0.15+0.09*w]; };   /* taxable, tax-deferred, tax-free */
+    var bal=[{name:'Taxable',color:C.g2,vals:col(function(r){ return r.sav*sh(r.y)[0]; })},{name:'Tax-deferred',color:C.navy,vals:col(function(r){ return r.sav*sh(r.y)[1]; })},{name:'Tax-free',color:C.g3,vals:col(function(r){ return r.sav*sh(r.y)[2]; })}];
+    var con=[{name:'Your contributions',color:C.g1,vals:col('saved')},{name:'Investment returns',color:C.g2,vals:col(function(r){ return (r.start-r.wd+r.saved)*0.06; })}];
+    var dr=[{name:'Savings drawdowns',color:C.coral,vals:col('wd')}];
+    var pick={ bal:['Savings balances','Your projected savings at the end of each year, by how they are taxed.',bal], con:['Contributions and investment returns','What you add each year, and what your investments are projected to earn.',con], dr:['Savings drawdowns and transfers','What your plan takes out of savings each year.',dr] }[S.sv];
+    var t0=sh(Y0), s0=M[0].start, fee=s0*0.0035;
+    var pct=function(v){ return Math.round(v*100)+'%'; };
+    return head('Investments','Is my money invested the right way?')+
+      '<section class="stg-card" id="stg-investments-allocation"><div><h2>Allocation today</h2><p class="stg-sub">Your investments by asset class, from the holdings in your accounts.</p></div>'+
+        '<div class="stg-donut">'+donut(hold)+'<div><div class="stg-tile" style="border:0;padding:0 0 10px"><div class="k">Priced positions</div><div class="v ink">'+money(ht)+'</div></div><div class="stg-rows">'+hold.map(function(p){ return '<div class="stg-row"><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px;background:'+p[2]+'"></i>'+p[0]+'</span><span><b>'+money(p[1])+'</b> <span style="color:var(--text-secondary);margin-left:8px">'+(p[1]/ht*100).toFixed(1)+'%</span></span></div>'; }).join('')+'</div></div></div></section>'+
+      '<section class="stg-card" id="stg-investments-mix-target"><div><h2>Mix vs. target</h2><p class="stg-sub">Your holdings as equities and fixed income, compared with your risk profile.</p></div>'+
+        '<p class="stg-line">Your mix is <b>'+eq+'% equities / '+(100-eq)+'% fixed income and cash</b>, '+(eq-60)+' points above your Moderate target of 60 / 40.</p>'+
+        '<table class="stg-tbl"><caption style="position:absolute;left:-9999px">Your mix compared with your Moderate target</caption><thead><tr><th style="text-align:left">Mix</th><th>Equities</th><th>Fixed income and cash</th></tr></thead><tbody>'+mixRows.map(function(m,i){ return '<tr><td>'+m[0]+'</td><td>'+m[1]+'%<div class="stg-bar"><i style="width:'+m[1]+'%;background:'+(i?C.navy:C.g1)+'"></i></div></td><td>'+m[2]+'%<div class="stg-bar"><i style="width:'+m[2]+'%;background:'+(i?C.navy:C.g1)+'"></i></div></td></tr>'; }).join('')+'</tbody></table></section>'+
+      '<section class="stg-sec"><h2>Insights</h2>'+
+        '<div class="stg-card" id="stg-investments-fees"><div><h3>What you pay in fees</h3><p class="stg-sub">What do your funds cost you each year?</p></div><div class="stg-tiles two">'+tile('Your average fund fee','0.35%','Expense ratio across your holdings',true)+tile('Fees at today’s balances',money(fee)+' a year','Each 0.10 point you trim keeps about '+money(s0*0.001)+' a year invested',true)+'</div><div><a class="stg-go" href="#" data-stg="classic">See what you pay '+ARR+'</a></div></div>'+
+        '<div class="stg-card" id="stg-investments-tax-diversification"><div><h3>Tax diversification</h3><p class="stg-sub">How will your savings be taxed when you take them out?</p></div><p class="stg-line">Today <b>'+pct(t0[1])+' of your savings is tax-deferred</b>, '+pct(t0[0])+' is taxable, and '+pct(t0[2])+' can come out tax-free.</p><div class="stg-rows">'+[['Tax-deferred',t0[1],C.navy],['Taxable',t0[0],C.g2],['Tax-free',t0[2],C.g3]].map(function(p){ return '<div class="stg-row"><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px;background:'+p[2]+'"></i>'+p[0]+'</span><span><b>'+money(s0*p[1])+'</b> <span style="color:var(--text-secondary);margin-left:8px">'+pct(p[1])+'</span></span></div>'; }).join('')+'</div><div><a class="stg-go" href="#" data-stg="classic">See how it compares '+ARR+'</a></div></div>'+
+        '<div class="stg-card" id="stg-investments-concentration"><div><h3>Concentration risk <span class="stg-chip no">Coming soon</span></h3><p class="stg-sub">A flag when a lot rides on a single position.</p></div></div>'+
+      '</section>'+
+      '<section class="stg-card" id="stg-investments-savings"><div><h2>Your savings over time</h2><p class="stg-sub">How your savings grow, what you add and what you take out.</p></div>'+
+        '<div>'+seg('sv',[['bal','Balances'],['con','Contributions and returns'],['dr','Drawdowns and transfers']],'Savings view')+'</div>'+
+        '<div><h3>'+pick[0]+'</h3><p class="stg-sub">'+pick[1]+'</p></div>'+
+        barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:pick[2], label:pick[0] })+legend(pick[2].map(function(s){ return [s.name,s.color]; }))+
+        tbl(pick[0],pick[2].map(function(s){ return s.name; }),pick[2].map(function(s){ return s.vals; }))+'</section>'+
+      options([['Investments: Future','See how your target mix changes by life stage.'],['Market risk','See how a market drop would change your plan.']]);
   }
 
   /* ---------- Estate planning ---------- */
@@ -17242,12 +17351,14 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var last=row(Y1), nw=d(last.nw,Y1), sav=d(last.sav,Y1), home=d(last.home,Y1), owed=d(last.mort,Y1), other=d(38000*last.f,Y1);
     var taxDef=sav*0.42, taxFree=sav*0.24, taxable=sav*0.34, total=sav+home+other;
     var parts=[['Property',home,C.g1,'Your home and other real estate. Heirs generally inherit it at its value on the date of death, so selling soon after usually means little capital gains tax.'],['Tax-deferred',taxDef,C.navy,'Traditional 401(k)s and IRAs. Heirs pay income tax on what they withdraw, usually within ten years.'],['Taxable',taxable,C.g2,'Brokerage and savings accounts. Heirs generally inherit these at their value on the date of death.'],['Tax-free',taxFree,C.g3,'Roth accounts. Heirs generally withdraw these without income tax.'],['Other',other,C.slate,'Other things you own, such as vehicles or a business. How heirs are taxed on these depends on what they are.']];
-    var docs=[['Beneficiary Designations',1],['Last Will and Testament',1],['Letters of Instruction',0],['Financial Power of Attorney',1],['Medical Power of Attorney',1],['Living Will',0],['Living Trust',1]], done=docs.filter(function(x){ return x[1]; }).length;
+    var pnw=[{name:'Savings',color:C.g1,vals:col('sav')},{name:'Real estate',color:C.g2,vals:col('home')},{name:'Debt',color:C.coral,vals:col(function(x){ return -x.mort; })}], docs=[['Beneficiary Designations',1],['Last Will and Testament',1],['Letters of Instruction',0],['Financial Power of Attorney',1],['Medical Power of Attorney',1],['Living Will',0],['Living Trust',1]], done=docs.filter(function(x){ return x[1]; }).length;
     return head('Estate planning','What will I leave behind?')+
+      '<section class="stg-sec"><h2>Key numbers</h2><div class="stg-tiles three">'+tile('Net worth at age 92',money(nw),WHO.b+'’s longevity age, in '+Y1)+tile('Chance of leaving your legacy goal','87%','Your goal: $500,000')+tile('Essential documents',done+' of '+docs.length,'Prepared')+'</div></section>'+
       '<p class="stg-note">Figures are shown in '+dollarsWord()+'.</p>'+
+      '<section class="stg-card" id="stg-estate-goal"><div><h2>Your estate goal</h2><p class="stg-sub">What you want to leave, against what your plan projects.</p></div>'+
+        '<div class="stg-tiles two">'+tile('Your legacy goal','$500,000','Set in your plan',true)+tile('Projected savings at '+WHO.b+'’s age 92',money(sav),'In '+Y1)+'</div>'+
+        '<p class="stg-note">The chance of leaving your legacy goal compares your savings with the goal at the end of your plan. Your home and other assets are not counted.</p></section>'+
       '<section class="stg-card" id="stg-estate-value-range"><div><h2>Estate value range</h2><p class="stg-sub">What your plan leaves behind, and how much that could vary with the markets.</p></div>'+
-        '<div class="stg-tiles two">'+tile('Net worth at '+WHO.b+'’s age 92',money(nw),'In '+Y1+(owed>1?', after '+money(owed)+' still owed':', with nothing still owed'))+tile('Chance of leaving your legacy goal','87%','Your goal: $500,000')+'</div>'+
-        '<p class="stg-note">The chance of leaving your legacy goal compares your savings with the goal at the end of your plan. Your home and other assets are not counted.</p>'+
         '<section class="stg-sec"><h3>Range across simulated markets, at the end of your plan</h3><div class="stg-tiles three">'+tile('10th percentile',money(nw*0.46),'1 in 10 markets ended lower',true)+tile('Median',money(nw*1.04),'Half ended lower, half higher',true)+tile('90th percentile',money(nw*1.92),'1 in 10 markets ended higher',true)+'</div>'+
         '<p class="stg-note">What your plan leaves behind when it ends, across 1,000 simulated markets on pessimistic rates. Your net worth above is stated at '+WHO.b+'’s age 92, the last year of your household’s plan, and this range is measured in that same year.</p></section></section>'+
       '<section class="stg-card" id="stg-estate-heirs-inherit"><div><h2>What heirs inherit</h2><p class="stg-sub">Everything you own at your longevity age, grouped by how heirs are taxed on it.</p></div>'+
@@ -17255,14 +17366,19 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
         '<p class="stg-note">The chart shows everything you own at '+WHO.b+'’s age 92'+(owed>1?', before the '+money(owed)+' you still owe.':'.')+'</p>'+
         '<div class="stg-two">'+parts.map(function(p){ return '<div><h3>'+p[0]+'</h3><p class="stg-sub">'+p[3]+'</p></div>'; }).join('')+'</div>'+
         '<p class="stg-note">A general summary of United States federal rules, not tax advice. Very large estates can also owe estate tax, and some states tax estates or inheritances.</p></section>'+
+      '<section class="stg-card" id="stg-estate-projected-net-worth"><div><h2>Projected net worth</h2><p class="stg-sub">What you own, less what you owe, in each year of your plan.</p></div>'+
+        barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:pnw, line:{name:'Net worth',color:C.ink,vals:col('nw')}, label:'Projected net worth by year' })+legend([['Debt',C.coral],['Net worth',C.ink],['Real estate',C.g2],['Savings',C.g1]])+
+        tbl('Projected net worth by year',['Savings','Real estate','Debt','Net worth'],pnw.map(function(x){ return x.vals; }).concat([col('nw')]))+'</section>'+
+      '<section class="stg-card" id="stg-estate-tax-diversification"><div><h2>Tax diversification</h2><p class="stg-sub">How your savings are split by tax treatment, now and at the end of your plan.</p></div>'+
+        '<table class="stg-tbl"><caption style="position:absolute;left:-9999px">Savings by tax treatment at three points in your plan</caption><thead><tr><th style="text-align:left">Tax treatment</th><th>Today<br>'+Y0+'</th><th>At retirement<br>'+RET+'</th><th>At '+WHO.b+'’s 92<br>'+Y1+'</th></tr></thead><tbody>'+[['Tax-deferred',[0.55,0.53,0.42]],['Taxable',[0.30,0.31,0.34]],['Tax-free',[0.15,0.16,0.24]]].map(function(t){ return '<tr><td>'+t[0]+'</td>'+[Y0,RET,Y1].map(function(y,k){ return '<td>'+money(d(row(y).sav,y)*t[1][k])+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></section>'+
       '<section class="stg-card" id="stg-estate-documents"><div><h2>Documents &amp; beneficiaries</h2><p class="stg-sub">Your Vault upload status and the estate documents you have marked prepared, including beneficiary designations.</p></div>'+
         '<section class="stg-sec"><div><h3>Document Vault uploads</h3><p class="stg-sub">4 files uploaded to your Document Vault.</p></div><div class="stg-tiles">'+tile('Awaiting processing','0','',true)+tile('Processing','0','',true)+tile('Processed','4','',true)+tile('Processing failed','0','',true)+'</div><div><button type="button" class="stg-btn" data-stg="refresh">Refresh upload status</button></div><p class="stg-note">Upload and processing status does not confirm legal readiness or update your prepared-document checklist.</p></section>'+
         '<section class="stg-sec"><div><h3>Prepared-document checklist</h3><p class="stg-sub">You have '+done+' of '+docs.length+' estate documents prepared.</p></div><div class="stg-rows">'+docs.map(function(x){ return '<div class="stg-row" style="align-items:center"><span>'+x[0]+'</span><span class="stg-chip'+(x[1]?'':' no')+'">'+(x[1]?'Prepared':'Not yet')+'</span></div>'; }).join('')+'</div>'+
         '<p class="stg-note">Beneficiary designations on retirement accounts, insurance policies, and transfer-on-death accounts pass that money straight to the people you name, ahead of your will. Boldin tracks them as one checklist item, not account by account, so check the beneficiaries on each account with its provider.</p><p class="stg-note">You can keep copies of these documents in your Document Vault.</p><div><a class="stg-go" href="#" data-stg="checklist">Update your checklist on the Plan page '+ARR+'</a></div></section></section>'+
-      options([['Roth conversion','Find conversions that could lower your lifetime taxes.'],['Document Vault','Keep your will, trust, and other papers in one place.'],['Boldin Advisors','Flat-fee CFP® professionals who work from this plan.','Opens in a new tab']]);
+      options([['Tax Planning: Roth Conversions','Find conversions that could lower your lifetime taxes.'],['Document Vault','Keep your will, trust, and other papers in one place.'],['Boldin Advisors','Flat-fee CFP® professionals who work from this plan.','Opens in a new tab']]);
   }
 
-  var VIEWS={ 'v-first':vFirst, 'v-budget':vBudget, 'v-retire':vRetire, 'v-tax':vTax, 'v-estate':vEstate };
+  var VIEWS={ 'v-first':vFirst, 'v-budget':vBudget, 'v-invest':vInvest, 'v-retire':vRetire, 'v-tax':vTax, 'v-estate':vEstate };
   /* every Explore page carries a right rail: one short read on the page and one question to take further */
   var SPK='<span class="spk"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg></span>';
   var RARR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -17270,6 +17386,7 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
   var RAILS={
     'v-first':['Your Story','Retirement is 2 years away, and the plan projects $7,200 a month of spending once you\u2019re there. Savings last through Lily\u2019s age 92. Monte Carlo puts your chance of success at 87%.','See full story',''],
     'v-budget':['Your cash flow','Income covers this year with about $3,450 a month left over. From 2029, savings fill the gap between spending and income until both Social Security benefits have started in 2035.','Where could I trim spending?','Where could I trim spending without changing how we live?'],
+    'v-invest':['Your investments','Your holdings are 72% stocks, 12 points above the Moderate target your plan forecasts with. Fund fees average 0.35%, and just over half of your savings is tax-deferred.','Is my mix right for my timeline?','Is my investment mix right for retiring in 2029?'],
     'v-retire':['Your retirement','Marshall retires at 63 with an 87% chance of success. The years to watch are 2029 to 2034, when savings carry most of your spending before Social Security starts.','What would raise my chance of success?','What would raise my chance of success the most?'],
     'v-tax':['Your taxes','Taxes are highest while you both work, then fall sharply from 2029. Those lower-income years before required distributions begin in 2040 are when a Roth conversion costs the least.','How much could I convert each year?','How much could I convert to Roth each year without moving up a tax bracket?'],
     'v-estate':['Your legacy','Your plan leaves more than your $500,000 legacy goal in 87% of simulated markets. Five of seven estate documents are prepared; Letters of Instruction and a Living Will are still open.','What should I prepare next?','Which estate document should I prepare next, and why?']
@@ -17301,6 +17418,9 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var go=t.closest('[data-stg-go]'); if(go){ e.preventDefault(); var li=document.querySelector('#xpNav li[data-xp="'+go.getAttribute('data-stg-go')+'"]'); if(li) li.click(); window.scrollTo({top:0}); return; }
     var b=t.closest('[data-stg]'); if(!b){ closeMenus(); return; }
     var k=b.getAttribute('data-stg'); e.preventDefault();
+    if(k==='tbl'){ var box=b.nextElementSibling, opening=box.style.display==='none'; box.style.display=opening?'':'none'; b.setAttribute('aria-expanded', String(opening)); b.firstChild.nodeValue=opening?'Hide table ':'Show table '; return; }
+    if(k==='set'){ S[b.getAttribute('data-k')]=b.getAttribute('data-v'); redrawAll(); return; }
+    if(k==='cf-prev' || k==='cf-next'){ S.cfY=Math.min(Y1, Math.max(Y0, (S.cfY||Y0)+(k==='cf-next'?1:-1))); redraw('v-budget'); return; }
     if(k==='today' || k==='future'){ var f=k==='future'; if(S.fut!==f){ S.fut=f; redrawAll(); } return; }
     if(k==='pick' || k==='filters'){ var was=b.getAttribute('aria-expanded')==='true'; closeMenus(); if(was) return; b.setAttribute('aria-expanded','true');
       var m=document.createElement('div'); m.className='stg-menu '+(k==='pick'?'l':'r'); m.setAttribute('role','menu');
@@ -17392,7 +17512,7 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
       '<div class="cx-s" style="margin-top:10px"><b>Recommended rates</b> include rates such as historical averages and portfolio return expectations.</div>'+
       '<div class="cx-s" style="margin-top:6px"><b>Set a custom rate</b> to enter your own assumption, either a single value, or a range using optimistic and pessimistic values.</div>'+
       P('General inflation rate','Inflation, the increase of the cost of goods and services over time, is an important retirement consideration. It can have a profoundly negative impact on your buying power.')+
-      P('Medical inflation rate','Medical costs have been rising at a much faster pace than general inflation.')+
+      P('Healthcare inflation rate','Healthcare costs have been rising at a much faster pace than general inflation.')+
       P('Social Security COLA','Social Security benefits are adjusted yearly to keep pace with inflation. However, the annual raises are often less than what things actually cost, particularly for healthcare and housing.')+
       P('Housing appreciation rate','Over many years, housing appreciation (or depreciation) can have an enormous impact on your projected finances and estate value.')+
       '<div class="cx-s" style="margin-top:16px">Want to dive deeper? Read the full breakdown of how these rates impact your financial outlook in the Boldin Help Center.</div>';
@@ -17502,6 +17622,9 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
       '<div class="mf-ord">'+list.map(function(id,i){ var a=acct(id); return '<div class="mf-ord-row"'+(cust?' draggable="true" role="button" tabindex="0" aria-label="Reorder '+esc(a.n)+'"':'')+' data-id="'+id+'"><span class="grip">'+(cust?GRIP:'')+'</span><span class="n">'+(i+1)+'</span><div><div class="nm">'+esc(a.n)+'</div><div class="ty"><b style="font-weight:600;color:var(--ink)">'+a.g+': </b>'+a.t+'</div></div><div class="r">'+money(a.v)+'<small>'+a.r+'</small></div></div>'; }).join('')+'</div>'+
       (cust?'<button type="button" class="mf-add" data-mf="resetOrder" style="margin:12px 0 0">Reset order</button>':'')+
       '<div class="edit-actions"><button class="btn-save" type="button" data-mf="save">Save</button></div>'); }
+  var MF_FREQ=[['month','Monthly'],['year','Annual'],['period','Periodic']], MF_MON=['January','February','March','April','May','June','July','August','September','October','November','December'].map(function(m){ return [m,m]; }), MF_EVERY=[2,3,5,7,10,15,20].map(function(n){ return [String(n), n+' years']; });
+  function mfWhen(d){ return (d.freq==='month'?'':field('In which month?', sel('data-mf-in="mon"', MF_MON, d.mon||'January'), 'pe-choice'))+(d.freq==='period'?field('Repeats every', sel('data-mf-in="every"', MF_EVERY, d.every||'7'), 'pe-choice'):''); }
+  function mfHow(d){ return d.freq==='month'?' a month' : d.freq==='year'?' every '+(d.mon||'January') : ' every '+(d.every||'7')+' years, in '+(d.mon||'January'); }
   function edContrib(){ var d=ED.draft, work=d.kind==='work', total=3, body='';
     body+=field('Contribution type', sel('data-mf-in="kind"', [['work','Workplace contribution'],['personal','Personal contribution']], d.kind), 'pe-choice');
     body+='<div class="mf-line" style="margin:14px 0 0"><b>Add '+(work?'workplace':'personal')+' contribution</b><button type="button" class="mf-add" data-mf="close" style="margin:0">Cancel</button></div>';
@@ -17509,17 +17632,21 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
     body+='<p class="mf-steps">Step '+n+' of '+total+'</p>';
     if(step===1){ body+='<div class="pf-sl" style="font-size:15px;font-weight:600">Which job is this connected to?</div><div class="mf-choice">'+JOBS.map(function(j){ return '<button type="button" data-mf-job="'+j.id+'"><span>'+j.who+' · '+j.n+'</span><span>'+j.amt+'</span></button>'; }).join('')+'</div><div class="mf-acts"><button type="button" class="mf-add" data-mf="back" style="margin:0" disabled>Back</button></div>'; }
     else if(step===2){ body+='<div class="mf-line" style="margin-bottom:10px"><span>How do you contribute?</span>'+seg('data-mf-how',[['pct','% of income'],['amt','$ amount']], work? d.how : 'amt')+'</div>'+
-        field('Monthly contribution','<div class="val">'+((work&&d.how==='pct')?'':'<span class="pfx">$</span>')+'<span class="vtext" contenteditable="true" data-mf-in="val">'+esc(d.val)+'</span>'+((work&&d.how==='pct')?'<span class="sfx">%</span>':'')+'</div>')+
+        '<div class="mf-line" style="margin:0 0 10px"><span>How often?</span>'+seg('data-mf-freq', MF_FREQ, d.freq||'month')+'</div>'+
+        field({month:'Monthly contribution',year:'Annual contribution',period:'Contribution each time'}[d.freq||'month'],'<div class="val">'+((work&&d.how==='pct')?'':'<span class="pfx">$</span>')+'<span class="vtext" contenteditable="true" data-mf-in="val">'+esc(d.val)+'</span>'+((work&&d.how==='pct')?'<span class="sfx">%</span>':'')+'</div>')+
+        ((d.freq||'month')==='month'?'':'<div class="pe-two">'+mfWhen(d)+'</div>')+
         (ED.err?'<div class="mf-err" role="alert">'+ED.err+'</div>':'')+
         '<div class="mf-acts">'+(work?'<button type="button" class="mf-add" data-mf="back" style="margin:0">Back</button>':'')+'<button class="btn-save" type="button" data-mf="next">Next</button></div>'; }
     else { body+='<div class="pf-sl" style="font-size:15px;font-weight:600">Which account does it go into?</div><div class="mf-choice">'+ACCTS.filter(function(a){ return a.id!=='cash' && (work? a.g==='Tax-deferred' : true); }).map(function(a){ return '<button type="button" data-mf-into="'+a.id+'"><span>'+esc(a.n)+'</span><span>'+a.g+'</span></button>'; }).join('')+'</div><div class="mf-acts"><button type="button" class="mf-add" data-mf="back" style="margin:0">Back</button></div>'; }
     return card('Add contribution', body, true); }
-  function edTransfer(){ var d=ED.draft, opts=[['','Select…']].concat(ACCTS.filter(function(a){ return a.id!=='cash'; }).map(function(a){ return [a.id,a.n]; })); var ages=[['','Select…']]; for(var a=61;a<=92;a++) ages.push([a, 'Age '+a+' · '+(1965+a)]);
+  function edTransfer(){ var d=ED.draft, opts=[['','Select…']].concat(ACCTS.filter(function(a){ return a.id!=='cash'; }).map(function(a){ return [a.id,a.n]; })); var ages=[['','Select…'],['ret','Your retirement age'],['sret','Spouse retirement age']]; for(var a=61;a<=92;a++) ages.push([a, 'Age '+a+' · '+(1965+a)]); var stops=[['life','Lifetime']].concat(ages.slice(1));
     return card('Add transfer',
       '<div class="pe-two">'+field('From', sel('data-mf-in="from"', opts, d.from), 'pe-choice')+field('To', sel('data-mf-in="to"', opts, d.to), 'pe-choice')+'</div>'+
-      '<div class="mf-line" style="margin:14px 0 8px"><span>Frequency</span>'+seg('data-mf-freq',[['once','One-time'],['year','Annually']], d.freq)+'</div>'+
+      '<div class="mf-line" style="margin:14px 0 8px"><span>How often?</span>'+seg('data-mf-freq', MF_FREQ, d.freq)+'</div>'+
       '<div class="mf-line" style="margin:0 0 12px"><span>Amount type</span>'+seg('data-mf-unit',[['$','$'],['%','%']], d.unit)+'</div>'+
-      '<div class="pe-two">'+field('Transfer amount (when you make it)','<div class="val">'+(d.unit==='$'?'<span class="pfx">$</span>':'')+'<span class="vtext" contenteditable="true" data-mf-in="amt">'+esc(d.amt)+'</span>'+(d.unit==='%'?'<span class="sfx">%</span>':'')+'</div>')+field('At age', sel('data-mf-in="age"', ages, d.age), 'pe-choice')+'</div>'+
+      '<div class="pe-two">'+field({month:'Monthly transfer',year:'Annual transfer',period:'Transfer each time'}[d.freq]||'Transfer amount','<div class="val">'+(d.unit==='$'?'<span class="pfx">$</span>':'')+'<span class="vtext" contenteditable="true" data-mf-in="amt">'+esc(d.amt)+'</span>'+(d.unit==='%'?'<span class="sfx">%</span>':'')+'</div>')+field('Start age', sel('data-mf-in="age"', ages, d.age), 'pe-choice')+'</div>'+
+      '<div class="pe-two">'+field('Stop age', sel('data-mf-in="stop"', stops, d.stop||'ret'), 'pe-choice')+mfWhen(d)+'</div>'+
+      '<p class="mf-steps">Enter the amount in today’s dollars. The stop age is included.</p>'+
       '<textarea class="mf-note" rows="2" aria-label="Notes (optional)" placeholder="Notes (optional)" data-mf-in="note">'+esc(d.note)+'</textarea>'+
       (ED.err?'<div class="mf-err" role="alert">'+ED.err+'</div>':'')+
       '<div class="mf-acts"><button class="btn-save" type="button" data-mf="addTransfer">Add transfer</button><button type="button" class="mf-add" data-mf="close" style="margin:0">Cancel</button></div>', true); }
@@ -17567,15 +17694,15 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
     var b=t.closest('[data-mf]'), k;
     if(b){ k=b.getAttribute('data-mf'); e.preventDefault();
       if(k==='fold'){ var id=b.closest('[data-mf-sec]').getAttribute('data-mf-sec'); S.shut[id]=!S.shut[id]; render(); return; }
-      if(k==='add-contrib'){ S.shut.savings=false; openEd('contrib',{kind:'work', job:'', how:'pct', val:'', into:''}); return; }
-      if(k==='add-transfer'){ S.shut.transfers=false; openEd('transfer',{from:'', to:'', freq:'once', unit:'$', amt:'', age:'', note:''}); return; }
+      if(k==='add-contrib'){ S.shut.savings=false; openEd('contrib',{kind:'work', job:'', how:'pct', val:'', into:'', freq:'month', mon:'January', every:'7'}); return; }
+      if(k==='add-transfer'){ S.shut.transfers=false; openEd('transfer',{from:'', to:'', freq:'year', unit:'$', amt:'', age:'', stop:'life', mon:'January', every:'7', note:''}); return; }
       if(k==='close'){ ED=null; render(); return; }
       if(k==='overtime'){ if(window.__peToast) window.__peToast('Saving different amounts over time is not part of this prototype yet.'); return; }
       if(k==='resetOrder'){ ED.draft.order=TRAD.slice(); render(); return; }
       if(k==='back'){ readInputs(); ED.err=''; ED.step=Math.max(1, ED.step-1); render(); return; }
       if(k==='next'){ readInputs(); var d=ED.draft, work=d.kind==='work'; if(!num(d.val)){ ED.err=(work && d.how==='pct')?'Enter a contribution percentage':'Enter a contribution amount'; render(); return; } ED.err=''; ED.step=3; render(); return; }
-      if(k==='addTransfer'){ readInputs(); var x=ED.draft; if(!x.from || !x.to || x.from===x.to || !num(x.amt) || !x.age){ ED.err = (!x.from||!x.to)?'Choose the account to move money from and the one to move it to' : x.from===x.to ? 'Choose two different accounts' : !num(x.amt) ? 'Enter a transfer amount' : 'Choose the age for this transfer'; render(); return; }
-        S.transfers.push({ nm:acct(x.from).n+' to '+acct(x.to).n, ty:(x.unit==='$'? money(num(x.amt)) : num(x.amt)+'%')+(x.freq==='once'?' once':' a year')+' · '+(x.freq==='once'?'at':'from')+' age '+x.age+(x.note?' · '+x.note:'') }); ED=null; render(); return; }
+      if(k==='addTransfer'){ readInputs(); var x=ED.draft; if(!x.from || !x.to || x.from===x.to || !num(x.amt) || !x.age){ ED.err = (!x.from||!x.to)?'Choose the account to move money from and the one to move it to' : x.from===x.to ? 'Choose two different accounts' : !num(x.amt) ? 'Enter a transfer amount' : 'Choose the start age for this transfer'; render(); return; }
+        S.transfers.push({ nm:acct(x.from).n+' to '+acct(x.to).n, ty:(x.unit==='$'? money(num(x.amt)) : num(x.amt)+'%')+mfHow(x)+' · from '+(x.age==='ret'?'your retirement age':x.age==='sret'?'spouse retirement age':'age '+x.age)+(x.stop && x.stop!=='life'?' to '+(x.stop==='ret'?'your retirement age':x.stop==='sret'?'spouse retirement age':'age '+x.stop):'')+(x.note?' · '+x.note:'') }); ED=null; render(); return; }
       if(k==='remove'){ var key=ED.key, i=+key.slice(1); if(key[0]==='c') S.contribs.splice(i,1); else S.transfers.splice(i,1); ED=null; render(); return; }
       if(k==='save'){ readInputs(); var dr=ED.draft;
         if(ED.key==='excess'){ S.excess={ pct:+dr.pct, acct:dr.acct }; }
@@ -17585,7 +17712,7 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
     }
     var jb=t.closest('[data-mf-job]'); if(jb){ ED.draft.job=jb.getAttribute('data-mf-job'); ED.step=2; render(); return; }
     var into=t.closest('[data-mf-into]'); if(into){ var d2=ED.draft, a=acct(into.getAttribute('data-mf-into')), work2=d2.kind==='work', job=JOBS.filter(function(j){ return j.id===d2.job; })[0];
-      S.contribs.push({ nm:(work2?'Workplace contribution · '+job.who:'Personal contribution'), ty:((work2&&d2.how==='pct')? num(d2.val)+'% of income' : money(num(d2.val))+' a month')+' to '+a.n }); ED=null; render(); return; }
+      S.contribs.push({ nm:(work2?'Workplace contribution · '+job.who:'Personal contribution'), ty:((work2&&d2.how==='pct')? num(d2.val)+'% of income' : money(num(d2.val))+mfHow({freq:d2.freq||'month', mon:d2.mon, every:d2.every}))+' to '+a.n }); ED=null; render(); return; }
     var sg=t.closest('.mf-seg button'); if(sg){ readInputs(); var dd=ED.draft; if(sg.hasAttribute('data-mf-type')){ dd.type=sg.getAttribute('data-mf-type'); if(dd.type==='trad') dd.order=TRAD.slice(); } if(sg.hasAttribute('data-mf-how')){ dd.how=sg.getAttribute('data-mf-how'); dd.val=''; ED.err=''; } if(sg.hasAttribute('data-mf-freq')) dd.freq=sg.getAttribute('data-mf-freq'); if(sg.hasAttribute('data-mf-unit')) dd.unit=sg.getAttribute('data-mf-unit'); render(); return; }
     var r=t.closest('[data-mf-row]'); if(r){ var rk=r.getAttribute('data-mf-row');
       if(rk==='excess') openEd('excess',{ pct:S.excess.pct, acct:S.excess.acct });
@@ -17621,7 +17748,7 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
     'pf-sec-profile':function(){ return ['Your story','+23 pts','Confidence has climbed from 64% to 87% across 412 days of planning together. The market did some of that. Most of it was you.','See the full story','']; },
     'pf-sec-members':function(){ return ['Members','2 people','Marshall owns this plan, and Lily can view and edit it. Invite an advisor or a family member when you want a second set of eyes.','Invite a member','']; },
     'pf-sec-account':function(){ return ['Settings','Boldin AI is on','It reads your plan to answer questions. You choose whether it opens at login and whether conversations are kept past 90 days.','Review Boldin AI settings','ai']; },
-    'pf-sec-connections':function(){ return ['Connections','Read-only','Linked accounts keep your balances current without retyping. Boldin can look at them and can never move money.','Add a connection','conn']; },
+    'pf-sec-vault':function(){ return ['Vault','One secure place','Keep your will, statements and the details your family would need together, so they are easy to find when it matters.','Open your Vault','vault']; }, 'pf-sec-connections':function(){ return ['Connections','Read-only','Linked accounts keep your balances current without retyping. Boldin can look at them and can never move money.','Add a connection','conn']; },
     'pf-sec-security':function(){ return ['Security','Two-step is on','Every new sign-in needs a code sent to •••-7842. To change your password or two-step verification, sign out and sign back in.','Read the security docs','']; },
     'pf-sec-subscription':function(){ return plus() ? ['Subscription','PlannerPlus','Active through Oct 17, 2027. It renews that day for $168.00 on the Visa ending in 4242.','Print an invoice','']
       : ['Subscription','Basic','You are on the free plan. PlannerPlus adds 100+ planning inputs, explorers, scenario comparisons, and more.','Start the 14-day free trial','trial']; }
@@ -17638,7 +17765,7 @@ body[data-view="plan"] #sideNav .nav-more[data-more="in"]{ display:none !importa
     var a=e.target.closest && e.target.closest('#pfRail [data-pf-rail]'); if(!a) return; e.preventDefault();
     var k=a.getAttribute('data-pf-rail');
     if(k==='ai'){ var t=document.querySelector('#pf-sec-account .pfa-tab[data-pfa="ai"]'); if(t) t.click(); document.getElementById('pf-sec-account').scrollIntoView({behavior:'smooth', block:'start'}); }
-    else if(k==='conn'){ document.getElementById('pf-sec-connections').scrollIntoView({behavior:'smooth', block:'start'}); }
+    else if(k==='conn'){ document.getElementById('pf-sec-connections').scrollIntoView({behavior:'smooth', block:'start'}); } else if(k==='vault'){ var vb=document.querySelector('.topnav .iconbtn[data-view="vault"]'); if(vb) vb.click(); }
     else if(k==='trial'){ var u=document.getElementById('pfaUpgrade'); if(u) u.click(); }
   });
   rail.addEventListener('keydown', function(e){ var a=e.target.closest('[data-pf-rail]'); if(a && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); a.click(); } });
@@ -18361,9 +18488,9 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
               'Home & Real Estate':['Your largest asset is sitting outside the plan.','$905,000 in property. PlannerPlus models keeping it, selling it or downsizing, and what each does to your retirement.'] };
   var XM={ invest:['Investments','Is your $472,000 invested the way your plan needs?','Your mix has drifted 8 points toward stocks since June. PlannerPlus checks it against your target and shows the moves, account by account.'],
            budget:['Budgeting','Where does $8,850 a month go, and will it last?','PlannerPlus maps your spending now and through retirement, category by category, so a shortfall shows up years before it arrives.'] };
-  var TOOLS={ 'Stress Test':['Would your plan survive a bad decade?','Stress Test runs your plan through 1,000 market futures. Right now you are planning on one.'],
+  var TOOLS={ 'What If':['Would your plan survive a bad decade?','What If runs your plan through 1,000 market futures. Right now you are planning on one.'],
               'Social Security':['Claiming at the wrong age is permanent.','The gap between your best and worst claiming ages is worth about $65,000. PlannerPlus finds the pair of ages that pays the most.'],
-              'Asset Allocation':['Your mix has drifted since June.','8 points toward stocks, on $472,000. PlannerPlus shows the gap to your target and which account to fix it in.'],
+              'Investments: Future':['Your mix has drifted since June.','8 points toward stocks, on $472,000. PlannerPlus shows the gap to your target and which account to fix it in.'],
               'Tax Planning':['A Roth window closes December 31.','You have $17,800 of room under the 12% bracket this year, and five more low-bracket Decembers after it. PlannerPlus lays out each one.'],
               'Detailed Budgeter':['Retirement spending is not one number.','PlannerPlus maps 70 categories now and after you stop working, so the plan reflects the life you actually intend to live.'],
               'Withdrawal Strategy':['The order you draw from accounts changes your tax bill.','PlannerPlus sequences taxable, tax-deferred and Roth withdrawals year by year, and shows what the order is worth.'],
@@ -18398,9 +18525,9 @@ body:not(.tier-trial) #tierToggle .seg.g{ display:none; }
     h+='<section class="tier-card span2"><div class="tk">Found in your plan</div><h3>Three things Basic cannot show you.</h3><div class="tier-finds">'
       +'<div class="tier-find" data-tier-gate="Tax Planning"><div><b>A Roth conversion window that closes December 31</b><span class="d">Room under the 12% bracket this year. The window does not come back.</span></div><span class="v">$17,800</span>'+CHIP+'</div>'
       +'<div class="tier-find" data-tier-gate="Social Security"><div><b>Claiming ages that pay you more for life</b><span class="d">The difference between your best and worst choice.</span></div><span class="v">$65,000</span>'+CHIP+'</div>'
-      +'<div class="tier-find" data-tier-gate="Asset Allocation"><div><b>A mix that has drifted from your target</b><span class="d">8 points toward stocks since June, across $472,000.</span></div><span class="v">8 pts</span>'+CHIP+'</div>'
+      +'<div class="tier-find" data-tier-gate="Investments: Future"><div><b>A mix that has drifted from your target</b><span class="d">8 points toward stocks since June, across $472,000.</span></div><span class="v">8 pts</span>'+CHIP+'</div>'
       +'</div></section>';
-    h+='<section class="tier-card"><div class="tk">Chance of success</div><div class="tier-big masked" aria-label="Hidden on Basic">&bull;&bull;%</div><p>The one number that says whether the plan works. It comes from 1,000 simulated futures, and that is a PlannerPlus tool.</p><button type="button" class="tier-link" data-tier-gate="Stress Test">See your number '+ARR+'</button></section>';
+    h+='<section class="tier-card"><div class="tk">Chance of success</div><div class="tier-big masked" aria-label="Hidden on Basic">&bull;&bull;%</div><p>The one number that says whether the plan works. It comes from 1,000 simulated futures, and that is a PlannerPlus tool.</p><button type="button" class="tier-link" data-tier-gate="What If">See your number '+ARR+'</button></section>';
     h+='<section class="tier-card"><div class="tk">Net worth today</div><div class="tier-big">$620,000</div><p>Included in Basic: balances you enter by hand, a simple plan and a few questions a day for Boldin AI.</p><button type="button" class="tier-link" data-tier-go="today">Open My Money '+ARR+'</button></section>';
     h+='<section class="tier-card span2"><div class="tk">Basic and PlannerPlus</div><h3>What you have, and what you are missing.</h3><div class="tier-two"><div><div class="h">Included in Basic</div><ul><li>'+OK+'Your plan and the balances you typed in</li><li>'+OK+'Assets, income and expenses</li><li>'+OK+'Two explorers and a limited Boldin AI</li></ul></div>'
       +'<div><div class="h">Only with PlannerPlus</div><ul><li>'+LOCK+'Chance of success and stress testing</li><li>'+LOCK+'Tax, Roth and withdrawal planning</li><li>'+LOCK+'Debts, real estate, investments and budgeting</li><li>'+LOCK+'Linked accounts, alerts and reports</li></ul></div></div></section>';
@@ -18899,7 +19026,7 @@ html body.whatif-solid:not([data-view="plan"]) #powerMode, html body.whatif-soli
 <style id="routeToolsCSS">
 /* the route: scenarios get their own chooser on one line; the time filters sit on their own line under it */
 html body .sum-layout .rs-toolrow{ display:flex !important; flex-direction:column !important; align-items:stretch !important; justify-content:flex-start !important; flex-wrap:nowrap !important; gap:12px !important; margin:0 0 10px; }
-html body .sum-layout .rs-toolrow .sum-chips{ margin:0 !important; justify-content:flex-start !important; flex-wrap:wrap !important; gap:6px; }
+html body .sum-layout .rs-toolrow .sum-chips{ margin:0 !important; justify-content:flex-end !important; flex-wrap:wrap !important; gap:6px; }
 html body .sum-layout .rs-bar{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0; min-height:36px; }
 html body .sum-layout .rs-bar .rs-lab{ font-size:14px; font-weight:500; color:var(--text-secondary); margin-right:2px; }
 html body .sum-layout .rs-pill{ display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 6px 0 12px; border:1px solid var(--hairline-strong, #D5D9E0); border-radius:999px; background:#fff; font-size:14px; font-weight:600; color:var(--ink); max-width:260px; }
@@ -18934,6 +19061,59 @@ html body .sum-layout .rs-new:hover, html body .sum-layout .rs-clear:hover{ text
 html body .sum-layout .rs-pickbtn:focus-visible, html body .sum-layout .rs-opt:focus-visible, html body .sum-layout .rs-px:focus-visible, html body .sum-layout .rs-new:focus-visible, html body .sum-layout .rs-clear:focus-visible{ outline:2px solid #0E794E; outline-offset:2px; }
 @media (prefers-reduced-motion:reduce){ html body .sum-layout .rs-pickbtn svg{ transition:none; } }
 </style>
+
+<script>
+/* How often: shows the month and the repeat only when they apply, names the amount for the choice,
+   and says in words when the money moves. End years are inclusive. */
+(function(){
+  'use strict';
+  var LAB={ inc:{Monthly:'Monthly pre-tax income', Annual:'Annual pre-tax income', Periodic:'Pre-tax amount each time'},
+            exp:{Monthly:'Monthly amount', Annual:'Annual amount', Periodic:'Amount each time'},
+            con:{Monthly:'Monthly contribution', Annual:'Annual contribution', Periodic:'Contribution each time'},
+            tra:{Monthly:'Monthly transfer', Annual:'Annual transfer', Periodic:'Transfer each time'} };
+  var VERB={ inc:'Paid', exp:'Paid', con:'Added', tra:'Moved' };
+  var BORN={ me:['Marshall',1966], sp:['Lily',1967] };
+  function q(fq, k){ return fq.querySelector('[data-fqk="'+k+'"]'); }
+  function v(fq, k){ var f=q(fq,k), s=f && f.querySelector('select'); return s ? s.value : ''; }
+  function show(el, on){ if(el) el.style.display=on?'':'none'; }
+  function sync(fq){
+    var card=fq.closest('.edit-card'); if(!card) return;
+    var kind=fq.dataset.fq; if(kind==='con' || kind==='tra'){ kind=v(fq,'type')==='Transfer'?'tra':'con'; fq.dataset.fq=kind; show(q(fq,'from'), kind==='tra'); }
+    var how=v(fq,'how')||'Monthly', n=parseInt(v(fq,'every'),10)||7, mon=v(fq,'month');
+    show(q(fq,'month'), how!=='Monthly'); show(q(fq,'every'), how==='Periodic');
+    /* the amount field keeps its place; only its name follows the choice */
+    var amt=card.querySelector('.field[data-fq-amt]');
+    if(!amt){ amt=[].slice.call(card.querySelectorAll('.ec-body > .field')).filter(function(f){ var l=f.querySelector('label'); return l && /amount|income|contribution|transfer/i.test(l.textContent) && !/who is/i.test(l.textContent); })[0]; if(amt) amt.setAttribute('data-fq-amt',''); }
+    if(amt) amt.querySelector('label').textContent=LAB[kind][how];
+    var tt=card.querySelector('.ecTitleText'); if(tt && kind==='exp' && /^add\b/i.test(tt.textContent.trim())) tt.textContent='Add planned expense';
+    /* the free-text Timing line gives way to the control */
+    [].slice.call(card.querySelectorAll('.ec-body > .field')).forEach(function(f){ var l=f.querySelector('label'); if(l && l.textContent.trim()==='Timing') f.style.display='none'; });
+    var yr=function(k){ var e=card.querySelector('.plan-range .field[data-pr-key="'+k+'"] .sub'); var y=e && parseInt(e.textContent,10); return y||0; };
+    var a=yr('s')||2026, b=yr('e')||a, who=card.querySelector('.ec-body > .field select'); var sp=who && /spouse/i.test(who.value) && /who/i.test((who.closest('.field').querySelector('label')||{}).textContent||'');
+    var P=sp?BORN.sp:BORN.me, age=function(y){ return P[0]+' is '+(y-P[1]); };
+    var count=how==='Monthly' ? (b-a+1)*12 : how==='Annual' ? (b-a+1) : Math.floor((b-a)/n)+1;
+    var when=how==='Monthly' ? 'every month' : how==='Annual' ? 'every '+mon : 'every '+n+' years, in '+mon;
+    var sum=q(fq,'sum'); if(sum) sum.innerHTML=VERB[kind]+' <b>'+when+'</b>, from '+a+' ('+age(a)+') through '+b+' ('+age(b)+'), the last year included. That is <b>'+count+' '+(count===1?'time':'times')+'</b>. Enter the amount in today’s dollars.';
+  }
+  function all(){ [].slice.call(document.querySelectorAll('.edit-card .fq')).forEach(sync); }
+  document.addEventListener('change', function(e){ if(e.target.closest && e.target.closest('.edit-card')) setTimeout(all, 0); });
+  document.addEventListener('click', function(){ setTimeout(all, 60); setTimeout(all, 500); });
+  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ if(ms[i].addedNodes.length){ setTimeout(all, 0); return; } } }).observe(document.body, { childList:true, subtree:true });
+})();
+</script>
+
+<script>
+/* Market Risk Explorer opens the What If page at its market risk section */
+document.addEventListener('click', function(e){ var j=e.target.closest && e.target.closest('[data-jump]'); if(!j) return; if(!j.hasAttribute('data-opt') && !j.hasAttribute('data-tool')){ var st=document.querySelector('.onav-item[data-opt="stress"]'); if(st) st.click(); } var id=j.getAttribute('data-jump'), n=0; var iv=setInterval(function(){ var el=document.getElementById(id); if(el && el.offsetParent){ el.scrollIntoView({ block:'start', behavior:'smooth' }); clearInterval(iv); } if(++n>30) clearInterval(iv); }, 120); });
+</script>
+
+<script>
+/* Vault: its entry point lives in Profile, under Settings. It opens the same Vault as before. */
+(function(){
+  function go(e){ var it=e.target.closest && e.target.closest('[data-open-vault]'); if(!it) return; if(e.type==='keydown' && e.key!=='Enter' && e.key!==' ') return; e.preventDefault(); e.stopPropagation(); var b=document.querySelector('.topnav .iconbtn[data-view="vault"]'); if(b) b.click(); }
+  document.addEventListener('click', go, true); document.addEventListener('keydown', go, true);
+})();
+</script>
 </body>
 
 
@@ -23360,7 +23540,7 @@ body.stress-open .layout.page.opt-index.on{ display:none; }
 <div class="layout page sub-layout stress-layout" data-page="optimize">
   <aside class="side">
     <button class="bud-back" type="button" data-stress-back><span aria-hidden="true">&larr;</span> Optimize</button>
-    <h1>Stress test</h1>
+    <h1>What If</h1>
     <p class="st-lab" style="margin:0 0 var(--s-6)">Pull one. See the cost.</p>
 
     <div class="fl-row">
@@ -25626,7 +25806,7 @@ var TILE_INSIGHT = {
   'Roth IRA':       { d:1700, grow:'Tax-free to about {g} by 2045. Nothing owed, ever.',
                       act:'Your $3,450 monthly surplus fills this year\u2019s $8,000 limit by December.' },
   'HSA':            { d:600,  grow:'Triple tax advantage: about {g} by 2045 if you let it ride.',
-                      act:'Pay medical bills from cash and let this compound untouched.' }
+                      act:'Pay healthcare bills from cash and let this compound untouched.' }
 };
 function tileTip(it, g){
   var ins = TILE_INSIGHT[it.n] || {};
@@ -25904,10 +26084,10 @@ function renderPlanStats(){
     '<div class="sbox"><span class="lab">Chance of success</span>' +
       '<div class="fig">' + pl.score + '%</div>' +
       '<div class="meter"><i style="width:' + pl.score + '%"></i></div></div>' +
-    '<div class="sbox"><span class="lab">Monthly spending</span>' +
+    '<div class="sbox"><span class="lab">Monthly safe spending</span>' +
       '<div class="fig">' + pl.spend + '</div>' +
-      '<div class="subfig">' + pl.spendSub + '</div></div>' +
-    '<div class="sbox"><span class="lab">At longevity</span>' +
+      '<div class="subfig">In retirement</div></div>' +
+    '<div class="sbox"><span class="lab">Net worth at age 91</span>' +
       '<div class="fig">' + pl.longevity + '</div>' +
       '<div class="subfig">Age 91</div></div>';
 }
@@ -27202,8 +27382,8 @@ const peakGap=Math.min(...M.map(r=>r.surplus));const peakYear=M.find(r=>r.surplu
 const CH=[
  {id:'first',t:'Summary',q:'Am I on track?',chip:['good',`${pct(K.success)} on track`]},
  {id:'budget',t:'Budgeting',q:'Where does my money come from and go?',chip:['good',`${money(K.surplus0)}/yr left over`]},
- {id:'retire',t:'Retirement',q:'Will my money last?',chip:['warn','Watch 2037–2041']},
  {id:'invest',t:'Investments',q:'How should we forecast your investments?',chip:['good','Conservative profile']},
+ {id:'retire',t:'Retirement',q:'Will my money last?',chip:['warn','Watch 2037–2041']},
  {id:'tax',t:'Taxes',q:'Am I paying more tax than I need to?',chip:['good',`${money(K.afterTaxR-K.afterTax)} opportunity`]},
  {id:'estate',t:'Estate planning',q:'What will I leave, and to whom?',chip:['crit','2 documents missing']},
 ];
@@ -29400,7 +29580,7 @@ body.cn-match .layout.page[data-page="profile"] > .rail > #cmRail{ display:block
     { id:'other-sav', cat:'accuracy', pts:2, ic:'refresh', tone:'', d:'Oct 18, 2026', t:'Update your Other Savings balances', s:'Two accounts have not been refreshed since Feb 14.',
       crumb:['Assets and debts','Other assets'], more:['It looks like you have not updated the following Other Savings balances since <b>Feb 14, 2026</b>:','<ul><li>Robinhood, current value $1,000</li><li>New account, current value $1,000</li></ul>'],
       fix:'If the balances or rates of return have changed, head to <a data-hm-go="today:assets">Assets and debts</a> to update them.', cta:'Update balances', go:'today:assets', ask:"Can these be linked?" },
-    { id:'medical', cat:'accuracy', pts:3, ic:'med', tone:'', d:'Oct 17, 2026', t:'Have you included all your medical expenses?', s:'Premiums, out-of-pocket costs and dental are not all in the plan.',
+    { id:'medical', cat:'accuracy', pts:3, ic:'med', tone:'', d:'Oct 17, 2026', t:'Have you included all your healthcare expenses?', s:'Premiums, out-of-pocket costs and dental are not all in the plan.',
       crumb:['Expenses','Healthcare'], more:['Your plan has a Medicare premium but no out-of-pocket, dental or vision costs. For most households these add <b>$3,000 to $6,000</b> a year.'],
       fix:'Add them under <a data-hm-go="plan:expenses">Expenses</a>. A rough figure is better than none.', cta:'Review expenses', go:'plan:expenses', ask:"What do most people spend?" },
     { id:'passive', cat:'accuracy', pts:2, ic:'cash', tone:'', d:'Oct 15, 2026', t:'Verify your passive income stream lasts your lifetime', s:'The rental income is set to end at 80.',
@@ -30218,7 +30398,7 @@ body.home3 .hm-page .content > #home2, body.home4 .hm-page .content > #home2, bo
     return '<div class="'+cls+'"><div class="tl-dot"></div><div class="tl-card"><div class="tl-when">'+when+'</div><div class="tl-t">'+n.t+'</div><div class="tl-s">'+n.s+'</div>'+right+'</div></div>';
   }
   f.innerHTML='<div class="tl-wrap">'
-    +'<aside class="tl-side"><div class="tl-tick"><div class="k">You are looking at</div><div class="yr" id="tlYr">2026</div><div class="age" id="tlAge">Age 56</div><div class="row"><div><div class="k">Net worth</div><div class="v" id="tlNw">$620,000</div></div><div><div class="k">Confidence</div><div class="v" id="tlConf">87%</div></div></div></div>'
+    +'<aside class="tl-side"><div class="tl-tick"><div class="k">You are looking at</div><div class="yr" id="tlYr">2026</div><div class="age" id="tlAge">Age 56</div><div class="row"><div><div class="k">Net worth</div><div class="v" id="tlNw">$620,000</div></div><div><div class="k">Chance of Success</div><div class="v" id="tlConf">87%</div></div></div></div>'
       +'<nav class="tl-nav" id="tlNav">'+CH.map(function(c,i){ return '<a data-tl-go="'+c.id+'"'+(i===0?' class="on"':'')+'><span class="d"></span>'+c.k+'</a>'; }).join('')+'</nav>'
       +'<div class="tl-add"><button type="button" class="ai" data-cn-ask="I want to add a milestone to my plan.">'+SPK3+'Add a milestone</button></div></aside>'
     +'<main class="tl-main"><div class="tl-head"><div class="tl-date">'+DAYS[now.getDay()]+', '+MON[now.getMonth()]+' '+now.getDate()+'</div><h1>Marshall, here is the <em>road</em> from this week to 99.</h1><p>Every turn that matters, in order. The ones that need you are at the top.</p></div>'
@@ -32198,7 +32378,7 @@ body.rail-mini .side #sideNav li, .layout.page[data-page="plan"] .side{ transiti
       +selectHTML('Changes when', EVNAMES(), cur, 'linkev')
       +'<div class="pe-two">'+fieldHTML('New amount', b.newAmt!=null?b.newAmt:'', 'e.g. 360', '$', '/mo')+fieldHTML('Lasts', b.until||'', 'e.g. For life')+'</div>'
       +'<div class="pe-effect">'+(b.note ? 'This line '+esc(b.note)+'. The spending line above already shows it.' : 'Pick a milestone and this line will bend with it. Leave it at Nothing and it holds steady, inflation aside.')+'</div>';
-    ed.innerHTML=cardHTML(b.nm||'Add an expense', once?'One-time expense':'Recurring expense', money(b.amt), body);
+    ed.innerHTML=cardHTML(b.nm||'Add an expense', once?'Planned expense':'Recurring expense', money(b.amt), body);
     /* a one-time line has no new amount to set */
     if(once){ var two=ed.querySelector('.pe-two'); if(two) two.remove(); }
     /* the planning window is the event, so the product's Starts / Ends pair steps aside */
@@ -33950,7 +34130,7 @@ body.plan-focus[data-view="plan"] #snapshotView{ display:none !important; }
   'use strict';
   var R=[
     { k:'gen',  label:'General inflation rate', avg:2.54, dir:1 },
-    { k:'med',  label:'Medical inflation rate', avg:3.36, dir:1 },
+    { k:'med',  label:'Healthcare inflation rate', avg:3.36, dir:1 },
     { k:'ss',   label:'Social Security cost of living adjustment', avg:2.54, dir:1 },
     { k:'home', label:'Housing appreciation rate', avg:4.4, dir:-1 }
   ];
@@ -34948,9 +35128,9 @@ body.bai-open .layout.page.sub-layout.on > .rail.bai-host > :not(.bai), body.bai
     '<span class="opt-card-go">See your number '+GO+'</span>');
   fi.addEventListener('click',function(){ var it=document.querySelector('.onav-item[data-opt="fire"]'); if(it) it.click(); });
 
-  /* Stress Test: the page listens for any [data-opt="stress"] */
+  /* What If: the page listens for any [data-opt="stress"] */
   var st=card('stress',
-    '<div class="opt-card-t">Stress Test</div>'+
+    '<div class="opt-card-t">What If</div>'+
     '<div class="opt-card-sub">Retire at 63 with Social Security at 70 and your plan still holds to <b>92</b>. Pull a lever to see what each change costs; nothing is saved until you say so.</div>'+
     '<svg class="card-mini" viewBox="0 0 240 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 34 C 60 30, 120 22, 226 6" fill="none" stroke="#2F7FB5" stroke-width="2.4" stroke-linecap="round"/><path d="M6 34 C 50 36, 90 34, 130 30 S 200 22, 226 18" fill="none" stroke="#D88A3A" stroke-width="2.4" stroke-linecap="round"/><circle cx="226" cy="6" r="4" fill="#2F7FB5" stroke="#fff" stroke-width="1.6"/></svg>'+
     '<div class="opt-card-num"><div class="opt-card-amt">92</div><div class="opt-card-cap">still funded to, at 87% confidence</div></div>'+
@@ -34965,10 +35145,17 @@ body.bai-open .layout.page.sub-layout.on > .rail.bai-host > :not(.bai), body.bai
     '<div class="opt-card-num"><div class="opt-card-amt">$2,480</div><div class="opt-card-cap">a month at 70 · $1,720 at 62</div></div>'+
     '<span class="opt-card-go">Start '+GO+'</span>');
 
-  /* order: FI, Stress Test, Asset Allocation, Detailed Budgeter, Social Security, Explorer, Tax Planning, Withdrawal Strategy */
+  /* order: FI, What If, Investments: Future, Detailed Budgeter, Social Security, Explorer, Tax Planning, Withdrawal Strategy */
   var hero=document.getElementById('optHero'); if(hero) hero.classList.add('opt-card');
   grid.insertBefore(fi, big.nextSibling);
   grid.insertBefore(st, fi.nextSibling);
+  /* Market Risk Explorer: the same page, opened at its market risk section */
+  var mr=card('stress',
+    '<div class="opt-card-t">Market Risk Explorer</div>'+
+    '<div class="opt-card-sub">See what a decade of poor returns, or three bad years in a row, would do to your plan. Nothing is saved until you say so.</div>'+
+    '<span class="opt-card-go">Test a downturn '+GO+'</span>');
+  mr.setAttribute('data-jump','st-scenario');
+  grid.insertBefore(mr, st.nextSibling);
   var ss=grid.querySelector('.opt-card[data-opt="ss"]'); if(ss) grid.insertBefore(sx, ss.nextSibling); else grid.appendChild(sx);
   /* every card speaks to Marshall and Lily with their own numbers */
   var COPY={
@@ -35797,12 +35984,12 @@ body.whatif-solid::after{ content:''; position:fixed; inset:0; border:3px solid 
     var body='';
     if(mode==='b'){
       var d=function(x, unit, good){ if(!x) return '<span class="qb-d">same</span>'; return '<span class="qb-d '+(good?'pos':'neg')+'">'+(x>0?'+':'−')+(unit==='$'?big(Math.abs(x)):Math.abs(x)+unit)+'</span>'; };
-      body='<div class="qb"><div class="qb-c plan"><div class="qb-h">Your plan</div><div class="qb-r"><span>Confidence</span><b>'+m.plan.conf+'%</b></div><div class="qb-r"><span>Money lasts to</span><b>age '+m.plan.funded+'</b></div><div class="qb-r"><span>Left at 92</span><b>'+big(m.plan.end)+'</b></div>'+EX.map(function(x){ return '<div class="qb-r"><span>'+esc(x.lab)+'</span><b>'+x.a+'</b></div>'; }).join('')+'</div>'+
+      body='<div class="qb"><div class="qb-c plan"><div class="qb-h">Your plan</div><div class="qb-r"><span>Chance of Success</span><b>'+m.plan.conf+'%</b></div><div class="qb-r"><span>Money lasts to</span><b>age '+m.plan.funded+'</b></div><div class="qb-r"><span>Left at 92</span><b>'+big(m.plan.end)+'</b></div>'+EX.map(function(x){ return '<div class="qb-r"><span>'+esc(x.lab)+'</span><b>'+x.a+'</b></div>'; }).join('')+'</div>'+
         '<div class="qb-mid"><div class="qb-arrow">→</div>'+d(dc,' pts',dc>0)+d(df,' yrs',df>0)+d(Math.abs(de)>=1000?de:0,'$',de>0)+EX.map(function(x){ return x.d===0?'<span class="qb-d">same</span>':'<span class="qb-d '+(x.good===null?'':(x.good?'pos':'neg'))+'">'+x.d+'</span>'; }).join('')+'</div>'+
-        '<div class="qb-c what"><div class="qb-h"><i></i>'+esc(nm)+'</div><div class="qb-r"><span>Confidence</span><b>'+m.what.conf+'%</b></div><div class="qb-r"><span>Money lasts to</span><b>age '+m.what.funded+'</b></div><div class="qb-r"><span>Left at 92</span><b>'+big(m.what.end)+'</b></div>'+EX.map(function(x){ return '<div class="qb-r"><span>'+esc(x.lab)+' '+xdel(x.id)+'</span><b>'+x.b+'</b></div>'; }).join('')+'</div></div>'+
+        '<div class="qb-c what"><div class="qb-h"><i></i>'+esc(nm)+'</div><div class="qb-r"><span>Chance of Success</span><b>'+m.what.conf+'%</b></div><div class="qb-r"><span>Money lasts to</span><b>age '+m.what.funded+'</b></div><div class="qb-r"><span>Left at 92</span><b>'+big(m.what.end)+'</b></div>'+EX.map(function(x){ return '<div class="qb-r"><span>'+esc(x.lab)+' '+xdel(x.id)+'</span><b>'+x.b+'</b></div>'; }).join('')+'</div></div>'+
         '<p class="qc-v qb-v">'+verdict+'</p>';
     } else if(mode==='c'){
-      body='<div class="qg-head"><p class="qc-v">'+verdict+'</p><div class="qg-key"><div><span>Confidence</span><b>'+m.plan.conf+'% → '+m.what.conf+'%</b></div><div><span>At 92</span><b class="'+(de<0?'neg':'pos')+'">'+(Math.abs(de)<1000?'same':(de>0?'+':'−')+big(Math.abs(de)))+'</b></div>'+EX.map(function(x){ return '<div><span>'+esc(x.lab)+' '+xdel(x.id)+'</span><b class="'+(x.good===null||x.d===0?'':(x.good?'pos':'neg'))+'">'+x.a+' \u2192 '+x.b+'</b></div>'; }).join('')+'</div></div>'+gapchart(m.plan.rows, m.what.rows, nm);
+      body='<div class="qg-head"><p class="qc-v">'+verdict+'</p><div class="qg-key"><div><span>Chance of Success</span><b>'+m.plan.conf+'% → '+m.what.conf+'%</b></div><div><span>At 92</span><b class="'+(de<0?'neg':'pos')+'">'+(Math.abs(de)<1000?'same':(de>0?'+':'−')+big(Math.abs(de)))+'</b></div>'+EX.map(function(x){ return '<div><span>'+esc(x.lab)+' '+xdel(x.id)+'</span><b class="'+(x.good===null||x.d===0?'':(x.good?'pos':'neg'))+'">'+x.a+' \u2192 '+x.b+'</b></div>'; }).join('')+'</div></div>'+gapchart(m.plan.rows, m.what.rows, nm);
     } else {
       body='<div class="qc-top"><p class="qc-v">'+verdict+'</p></div><div class="qc-mid"><div class="qc-tiles">'+tiles+'</div>'+qchart(m.plan.rows, m.what.rows, nm)+'</div>';
     }
@@ -35972,7 +36159,7 @@ body.whatif-solid::after{ content:''; position:fixed; inset:0; border:3px solid 
   $x.addEventListener('click', function(){ if(W.solid){ discard(); } else { var n=count(); discard(); if(n) say('Discarded. Your plan is untouched.'); } });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && W.open && !W.cmp && $name.getAttribute('contenteditable')!=='true'){ /* leave Esc to the page */ } });
 
-  /* entry 1: a Stress Test lever */
+  /* entry 1: a What If lever */
   document.addEventListener('change', function(e){ if(e.target.classList && e.target.classList.contains('st-slider')) syncStress(); }, true);
   var liveT=null; document.addEventListener('input', function(e){ if(e.target.classList && e.target.classList.contains('st-slider') && W.open && W.cmp){ clearTimeout(liveT); liveT=setTimeout(paintSheet, 60); } }, true);
   /* the page's own Keep / Reset links speak to the same shadow */
@@ -36328,7 +36515,7 @@ body.bai-open .so-result{ grid-template-columns:minmax(0,1fr); }
     h+='<h2>Good to know</h2><div class="scn-faq">'+
       '<div><div class="q">Why only one plan?</div><div class="a">Because every page in Boldin answers one question: how is my plan doing? Two plans would mean two answers. Scenarios let you explore without splitting that.</div></div>'+
       '<div><div class="q">What happens when I keep a scenario?</div><div class="a">It gets a name and a slot in the plan selector on My Plans. Your plan is untouched. You can open it any time, compare it here, or remove it.</div></div>'+
-      '<div><div class="q">What does “Make this my plan” do?</div><div class="a">It replaces your plan with the scenario. The Stress Test baseline, Home and My Plans all follow. There is no undo, but you can always make another scenario from the new plan.</div></div>'+
+      '<div><div class="q">What does “Make this my plan” do?</div><div class="a">It replaces your plan with the scenario. The What If baseline, Home and My Plans all follow. There is no undo, but you can always make another scenario from the new plan.</div></div>'+
       '<div><div class="q">Where do Optimize’s moves fit?</div><div class="a">Every Optimize section ends with the same two choices: save it as a scenario, or update your plan. Scenarios are how you try a move before you commit to it.</div></div>'+
     '</div></div>';
     body.innerHTML=h; wireCar();
@@ -37794,7 +37981,7 @@ body.fb-open #futrates-block{ display:none !important; }
       <li><b>Debt</b><span>Student loans, mortgages, credit cards</span></li>
       <li><b>Goals</b><span>What matters most to you</span></li>
       <li><b>Budget</b><span>Recurring and one-time purchases</span></li>
-      <li><b>Medical</b><span>Medicare and long-term care</span></li>
+      <li><b>Healthcare</b><span>Medicare and long-term care</span></li>
       <li><b>&#8230; and much more</b><span>Windfalls, relocation, legacy, long-term care</span></li>
     </ul>
   </div>
@@ -37825,13 +38012,13 @@ body.fb-open #futrates-block{ display:none !important; }
         <div class="row on"><span class="av">C</span><span>Convert $150k to Roth</span><span class="chk"></span></div>
         <div class="row"><span class="av">R</span><span>Reduce expenses</span><span class="chk"></span></div></div>
       <div class="pane" data-p="mon" hidden><h4>Your plan, live</h4><p class="s">Updated this morning from 6 linked accounts.</p>
-        <div class="stat"><span>Confidence</span><b class="up">87% &#8593; 2</b></div><div class="stat"><span>Fire number</span><b>$2.16M</b></div><div class="stat"><span>Funds depleted</span><b>2099</b></div><div class="stat"><span>Net worth</span><b class="up">$1.24M &#8593; $8,400</b></div></div>
+        <div class="stat"><span>Chance of Success</span><b class="up">87% &#8593; 2</b></div><div class="stat"><span>Fire number</span><b>$2.16M</b></div><div class="stat"><span>Funds depleted</span><b>2099</b></div><div class="stat"><span>Net worth</span><b class="up">$1.24M &#8593; $8,400</b></div></div>
       <div class="pane" data-p="viz" hidden><h4>My financial journey</h4><p class="s">Every year to 92, with the moments that matter marked.</p>
         <svg viewBox="0 0 360 150" style="width:100%;height:auto;display:block"><g stroke="#E6E8EB"><line x1="30" y1="20" x2="350" y2="20"/><line x1="30" y1="60" x2="350" y2="60"/><line x1="30" y1="100" x2="350" y2="100"/><line x1="30" y1="140" x2="350" y2="140"/></g><path d="M30 118 L70 104 L110 92 L150 78 L190 62 L230 48 L270 36 L310 30 L350 32 L350 140 L30 140Z" fill="#E7F7F0"/><path d="M30 118 L70 104 L110 92 L150 78 L190 62 L230 48 L270 36 L310 30 L350 32" fill="none" stroke="#04B477" stroke-width="2.5"/><line x1="70" y1="20" x2="70" y2="140" stroke="#04B477" stroke-dasharray="3 3"/><circle cx="70" cy="104" r="5" fill="#04B477"/><circle cx="150" cy="78" r="3.5" fill="#10182C"/><circle cx="230" cy="48" r="3.5" fill="#10182C"/><text x="78" y="16" font-size="9" fill="#0E794E" font-weight="600">Retire &#183; 2028</text></svg></div>
       <div class="pane" data-p="rec" hidden><h4>Coach suggestions</h4><p class="s">Seven things worth a look this week.</p>
         <div class="row"><span class="av" style="background:#E9B117">!</span><span>You&#8217;re accumulating lifetime debt for a period of time</span></div>
         <div class="row"><span class="av">$</span><span>Select a savings account for excess income</span></div>
-        <div class="row"><span class="av">+</span><span>Have you included all your medical expenses?</span></div></div>
+        <div class="row"><span class="av">+</span><span>Have you included all your healthcare expenses?</span></div></div>
       <div class="pane" data-p="360" hidden><h4>Chance of success</h4><p class="s">1,000 simulations, run every time something changes.</p>
         <div class="stat"><span>Savings last to goal age 91</span><b class="up">87%</b></div><div class="bar"><i style="width:87%"></i></div>
         <div class="stat"><span>Legacy goal of $500,000</span><b class="up">81%</b></div><div class="bar"><i style="width:81%"></i></div>
@@ -38219,7 +38406,7 @@ body.fb-open #futrates-block{ display:none !important; }
     <p class="sub">You&#8217;re almost done.</p>
     <div class="form">
       <div class="fld"><label>Housing</label><span class="pfx">$</span><input class="txt" id="xHouse" type="text" inputmode="numeric" value="0"><span class="hint" title="We pulled your monthly housing payment from Home &amp; Real Estate. If you do not rent or have a mortgage, this will show $0.">i</span></div>
-      <div class="fld"><label>Medical (before 65)</label><span class="pfx">$</span><input class="txt" id="xMed" type="text" inputmode="numeric" placeholder="0"><span class="sfx">monthly</span></div>
+      <div class="fld"><label>Healthcare (before 65)</label><span class="pfx">$</span><input class="txt" id="xMed" type="text" inputmode="numeric" placeholder="0"><span class="sfx">monthly</span></div>
       <div class="fld"><label>Recurring expenses</label><span class="pfx">$</span><input class="txt" id="xRec" type="text" inputmode="numeric" placeholder="0"><span class="sfx">monthly</span></div>
       <div class="note"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>You will be able to vary your future spending levels over time later for more accurate projections.</div>
     </div>
@@ -38704,7 +38891,7 @@ PAGES["onboarding"]=function(){
       case 'sp-born': answers[k]=g('sBm')+' '+g('sBy'); break;
       case 'sp-retire': answers[k]=g('sRet'); break;
       case 'sp-longevity': answers[k]=g('sLon'); break;
-      case 'expenses': answers[k]='Housing '+money(g('xHouse'))+' · Medical '+money(g('xMed'))+' · Recurring '+money(g('xRec'))+' per month'; break;
+      case 'expenses': answers[k]='Housing '+money(g('xHouse'))+' · Healthcare '+money(g('xMed'))+' · Recurring '+money(g('xRec'))+' per month'; break;
     }
   }
   R.addEventListener('click',function(e){
@@ -39702,7 +39889,7 @@ body[data-view="today"] .rail .bg-rail.on{ display:block; }
 .bg-row .nm{ font-size:15.5px; font-weight:600; color:var(--ink); } .bg-row .when{ font-size:13px; color:var(--text-secondary); margin-top:2px; }
 .bg-row .amt{ font-size:15.5px; font-weight:600; color:var(--ink); white-space:nowrap; }
 .bg-row .acts{ display:flex; gap:4px; margin-left:4px; }
-.bg-row .acts button{ width:30px; height:30px; border-radius:50%; border:1px solid transparent; background:none; color:var(--text-muted); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.bg-row .acts button, .bg-row .acts button[data-edst]{ width:30px; height:30px; border-radius:50%; border:1px solid transparent; background:none; color:var(--text-muted); cursor:pointer; display:flex; align-items:center; justify-content:center; }
 .bg-row .acts button:hover{ background:#F1F2F4; color:var(--ink); } .bg-row .acts button svg{ width:15px; height:15px; }
 .bg-row.locked .acts{ visibility:hidden; } .bg-row.locked .nm::after{ content:' · from Healthcare'; font-size:12px; font-weight:400; color:var(--text-muted); }
 .bg-add{ display:inline-flex; align-items:center; gap:6px; margin:12px 0 4px; font:inherit; font-size:14px; font-weight:600; color:var(--green-cta); background:#fff; border:1px dashed var(--hairline-strong); border-radius:999px; padding:8px 14px 8px 10px; cursor:pointer; }
@@ -39728,47 +39915,74 @@ body[data-view="today"] .rail .bg-rail.on{ display:block; }
 .bg-est .use{ margin-top:14px; font:inherit; font-size:14px; font-weight:600; color:#fff; background:var(--green-cta); border:0; border-radius:999px; padding:9px 16px; cursor:pointer; }
 .bg-det{ border:1px dashed var(--hairline-strong); border-radius:16px; padding:18px 20px; font-size:14px; color:var(--text-secondary); line-height:1.5; }
 .bg-det b{ color:var(--ink); } .bg-det .go{ display:inline-block; margin-top:10px; font:inherit; font-size:14px; font-weight:600; color:var(--green-cta); background:none; border:0; padding:0; cursor:pointer; }
+body[data-view="today"] .bucket[data-bucket="medical-pre65"], body[data-view="today"] .bucket[data-bucket="ltc"]{ display:none; }
 .bg-onetime{ font-size:12.5px; font-weight:600; color:var(--text-secondary); margin:6px 0 2px 12px; }
 </style>
 <script>
 (function(){
   'use strict';
-  var KEY='boldin.budgeter.v1', MODEKEY='boldin.budgeter.mode';
+  var KEY='boldin.budgeter.v4', SKEY='boldin.budgeter.stages.v1', MODEKEY='boldin.budgeter.mode';
   var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   var PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
   var BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>';
-  var GROUPS=[['general','General recurring','#10394A'],['debt','Non-mortgage debts','#F5A26B'],['medical','Medical','#E8646C']];
+  var GROUPS=[['general','General recurring','#10394A'],['debt','Non-mortgage debts','#F5A26B'],['medical','Healthcare','#E8646C'],['ltc','Long-term care','#9AA0AE']];
   var DEFAULT=[
-    { id:'housing', g:'general', nm:'Housing', amt:2320, start:'now', stop:'life' },
-    { id:'food', g:'general', nm:'Groceries and dining', amt:1480, start:'now', stop:'life' },
-    { id:'util', g:'general', nm:'Utilities and phone', amt:360, start:'now', stop:'life' },
-    { id:'car', g:'general', nm:'Car and transport', amt:620, start:'now', stop:'life' },
-    { id:'ins', g:'general', nm:'Insurance', amt:410, start:'now', stop:'life' },
-    { id:'fun', g:'general', nm:'Travel and fun', amt:450, start:'now', stop:'life' },
-    { id:'give', g:'general', nm:'Giving', amt:480, start:'now', stop:'life' },
-    { id:'rest', g:'general', nm:'Everything else', amt:1170, start:'now', stop:'life' },
+    { id:'housing', g:'general', st:'s1', nm:'Housing', amt:2320, start:'sst', stop:'sen' },
+    { id:'food', g:'general', st:'s1', nm:'Groceries and dining', amt:1480, start:'sst', stop:'sen' },
+    { id:'util', g:'general', st:'s1', nm:'Utilities and phone', amt:360, start:'sst', stop:'sen' },
+    { id:'car', g:'general', st:'s1', nm:'Car and transport', amt:620, start:'sst', stop:'sen' },
+    { id:'ins', g:'general', st:'s1', nm:'Insurance', amt:410, start:'sst', stop:'sen' },
+    { id:'fun', g:'general', st:'s1', nm:'Travel and fun', amt:450, start:'sst', stop:'sen' },
+    { id:'give', g:'general', st:'s1', nm:'Giving', amt:480, start:'sst', stop:'sen' },
+    { id:'rest', g:'general', st:'s1', nm:'Everything else', amt:1170, start:'sst', stop:'sen' },
+    { id:'g2', g:'general', st:'s2', nm:'General', amt:7600, start:'sst', stop:'sen' },
+    { id:'g3', g:'general', st:'s3', nm:'General', amt:6900, start:'sst', stop:'sen' },
+    { id:'g4', g:'general', st:'s4', nm:'General', amt:6200, start:'sst', stop:'sen' },
     { id:'carloan', g:'debt', nm:'Car loan', amt:380, start:'now', stop:'a64' },
     { id:'card', g:'debt', nm:'Credit card', amt:280, start:'now', stop:'a62' },
-    { id:'med', g:'medical', nm:'Health premiums and care', amt:900, start:'now', stop:'life', locked:true }
+    { id:'med', g:'medical', nm:'Health premiums and care', amt:900, start:'now', stop:'ret', who:'you' },
+    { id:'bridge', g:'medical', nm:'Health insurance bridge', amt:1180, start:'ret', stop:'a65m', who:'you' },
+    { id:'ltc1', g:'ltc', nm:'Long-term care reserve', amt:6500, start:'a82', stop:'life', who:'you' }
   ];
+  var YNOW=2026, YEND=2059;
+  var STAGES0=[{ id:'s1', nm:'Working years', from:2026, to:2028 },{ id:'s2', nm:'Early retirement', from:2029, to:2038 },{ id:'s3', nm:'Mid retirement', from:2039, to:2048 },{ id:'s4', nm:'Late retirement', from:2049, to:2059 }];
+  function loadSt(){ try{ var v=JSON.parse(localStorage.getItem(SKEY)||'null'); if(v) return v; }catch(e){} return STAGES0.map(function(x){ return Object.assign({}, x); }); }
+  function saveSt(){ try{ localStorage.setItem(SKEY, JSON.stringify(STG)); }catch(e){} }
+  function stageNow(){ return STG.filter(function(x){ return x.from<=YNOW && x.to>=YNOW; })[0]; }
+  function spanTxt(x){ return (x.from<=YNOW?'Today':'Jan '+x.from)+' to '+(x.to>=YEND?'lifetime':'Dec '+x.to); }
   var AGES=[]; for(var a=61;a<=92;a++) AGES.push(a);
-  function ageLabel(v){ if(v==='now') return 'Now'; if(v==='prior') return 'Prior to Jan 2026'; if(v==='life') return 'Lifetime'; if(v==='ret') return 'Retirement (63)'; var n=+String(v).slice(1); return 'Age '+n+' · '+(2026+(n-61)); }
+  function ageLabel(v){ if(v==='sst') return 'Start of this stage'; if(v==='sen') return 'End of this stage'; if(v==='now') return 'Now'; if(v==='prior') return 'Prior to Jan 2026'; if(v==='life') return 'Lifetime'; if(v==='ret') return 'Your retirement age'; if(v==='sret') return 'Spouse retirement age'; if(v==='a65m') return 'Age 65, when Medicare starts'; var n=+String(v).slice(1); return 'Age '+n+' · '+(2026+(n-61)); }
   function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s && s.length) return s; }catch(e){} return DEFAULT.map(function(x){ return Object.assign({}, x); }); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ITEMS)); }catch(e){} }
-  function mode(){ try{ return localStorage.getItem(MODEKEY)||'basic'; }catch(e){ return 'basic'; } }
-  var ITEMS=load(), editing=null, host=null;
+  function mode(){ try{ var m=localStorage.getItem(MODEKEY)||'basic'; return m==='est'?'basic':m; }catch(e){ return 'basic'; } }
+  var STG=loadSt(), ITEMS=load(), editing=null, host=null;
   function usd(v){ return '$'+Math.round(v).toLocaleString('en-US'); }
-  function totals(){ var t={ all:0 }; GROUPS.forEach(function(g){ t[g[0]]=0; }); ITEMS.forEach(function(it){ t[it.g]+=it.amt; t.all+=it.amt; }); return t; }
+  function totals(){ var t={ all:0 }; GROUPS.forEach(function(g){ t[g[0]]=0; }); var sn=stageNow(); ITEMS.forEach(function(it){ if(it.g==='general'){ if(!sn || it.st!==sn.id) return; } else if(it.start!=='now' && it.start!=='prior') return;   /* current spending only: an expense that starts later is not in today's total */ t[it.g]+=it.amt; t.all+=it.amt; }); return t; }
   function donut(t){ var r=58, c=2*Math.PI*r, off=0, segs=''; GROUPS.forEach(function(g){ var f=t.all?t[g[0]]/t.all:0; segs+='<circle r="'+r+'" cx="75" cy="75" fill="none" stroke="'+g[2]+'" stroke-width="18" stroke-dasharray="'+(c*f).toFixed(1)+' '+(c*(1-f)).toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 75 75)"/>'; off+=c*f; }); return '<svg viewBox="0 0 150 150">'+segs+'</svg>'; }
-  function rowHTML(it){ var when=(it.start==='now'||it.start==='prior')&&it.stop==='life' ? 'Now to lifetime' : ageLabel(it.start)+' to '+ageLabel(it.stop); return '<div class="bg-row'+(it.locked?' locked':'')+'" data-id="'+it.id+'"><div><div class="nm">'+esc(it.nm)+'</div><div class="when">'+when+'</div></div><div class="amt">'+usd(it.amt)+' / mo</div><div class="acts"><button type="button" class="ed" aria-label="Edit">'+PEN+'</button><button type="button" class="rm" aria-label="Remove">'+BIN+'</button></div></div>'; }
+  function rowHTML(it){ var whole=(it.start==='sst'||it.start==='now'||it.start==='prior')&&(it.stop==='sen'||it.stop==='life'); var when=it.g==='general' ? (whole ? 'All of this stage' : ageLabel(it.start)+' to '+ageLabel(it.stop).replace(/^(Your|Spouse|End) /, function(m){ return m.toLowerCase(); })) : (it.start==='now'||it.start==='prior')&&it.stop==='life' ? 'Now to lifetime' : ageLabel(it.start)+' to '+ageLabel(it.stop).replace(/^(Your|Spouse) /, function(m){ return m.toLowerCase(); }); return '<div class="bg-row'+(it.locked?' locked':'')+'" data-id="'+it.id+'"><div><div class="nm">'+esc(it.nm)+'</div><div class="when">'+((it.g==='medical'||it.g==='ltc')?(it.who==='spouse'?'Spouse · Lily':'You · Marshall')+' · ':'')+when+'</div></div><div class="amt">'+usd(it.amt)+' / mo</div><div class="acts"><button type="button" class="ed" aria-label="Edit">'+PEN+'</button><button type="button" class="rm" aria-label="Remove">'+BIN+'</button></div></div>'; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-  function edHTML(it){ it=it||{ nm:'', amt:'', start:'now', stop:'life', g:'general' };
-    function opts(cur, kind){ var list=kind==='start'?[['now','Now'],['prior','Prior to Jan 2026'],['ret','Retirement (63)']]:[['life','Lifetime'],['ret','Retirement (63)']]; AGES.forEach(function(a){ list.push(['a'+a, ageLabel('a'+a)]); }); return list.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'; }).join(''); }
-    return '<div class="bg-ed" data-id="'+(it.id||'')+'"><div class="t">'+(it.id?'Edit expense':'Add an expense')+'</div><div class="g"><div class="f w"><label>Label</label><input class="e-nm" type="text" value="'+esc(it.nm)+'" placeholder="e.g. Gym and classes"></div><div class="f"><label>Amount</label><div class="money"><input class="e-amt" type="text" inputmode="numeric" value="'+(it.amt?it.amt.toLocaleString('en-US'):'')+'" placeholder="0"></div></div><div class="f"><label>Group</label><select class="e-g">'+GROUPS.filter(function(g){ return g[0]!=='medical'; }).map(function(g){ return '<option value="'+g[0]+'"'+(g[0]===it.g?' selected':'')+'>'+g[1]+'</option>'; }).join('')+'</select></div><div class="f"><label>Start age</label><select class="e-start">'+opts(it.start,'start')+'</select></div><div class="f"><label>Stop age</label><select class="e-stop">'+opts(it.stop,'stop')+'</select></div><p class="hint">Enter today’s dollars. Boldin inflates this over time using your inflation assumption in Rate Assumptions.</p></div><div class="acts">'+(it.id?'<button type="button" class="del">Delete</button>':'')+'<button type="button" class="cancel">Cancel</button><button type="button" class="pri save">Save</button></div></div>'; }
+  /* "What are you adding?" sits on top of a new entry: one expense, or a whole spending stage */
+  function whatHTML(kind){ return '<div class="f w"><label>What are you adding?</label><div class="bg-modes" data-what style="margin:0">'+[['exp','An expense'],['stage','A spending stage']].map(function(x){ return '<button type="button" data-w="'+x[0]+'"'+(x[0]===kind?' class="on"':'')+'>'+x[1]+'</button>'; }).join('')+'</div></div>'; }
+  function edHTML(it, pick){ it=it||{ nm:'', amt:'', start:'sst', stop:'sen', g:'general', st:(stageNow()||STG[0]||{}).id }; var med=it.g==='medical', stg=it.g==='general', ltc=it.g==='ltc';
+    function opts(cur, kind){ var list=(stg?[[kind==='start'?'sst':'sen', kind==='start'?'Start of this stage':'End of this stage']]:[]).concat([['ret','Your retirement age'],['sret','Spouse retirement age']]).concat(kind==='start'?(stg?[]:[['now','Now'],['prior','Prior to Jan 2026']]):(med?[['a65m','Age 65, when Medicare starts']]:(stg?[]:[['life','Lifetime']]))); AGES.forEach(function(a){ if(!med || a<65) list.push(['a'+a, ageLabel('a'+a)]); }); return list.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'; }).join(''); }
+    var where=STG.map(function(s){ return ['st:'+s.id, s.nm]; }).concat([['debt','Non-mortgage debts']]), cur=it.g==='debt'?'debt':'st:'+it.st;
+    return '<div class="bg-ed" data-kind="exp" data-id="'+(it.id||'')+'"><div class="t">'+(med?(it.id?'Edit healthcare expense':'Add a healthcare expense'):ltc?(it.id?'Edit long-term care expense':'Add a long-term care expense'):(it.id?'Edit expense':'Add an expense'))+'</div><div class="g">'+(pick?whatHTML('exp'):'')+'<div class="f w"><label>Label</label><input class="e-nm" type="text" value="'+esc(it.nm)+'" placeholder="'+(med?'e.g. Family health plan premiums':ltc?'e.g. In-home care':'e.g. Gym and classes')+'"></div><div class="f"><label>Amount</label><div class="money"><input class="e-amt" type="text" inputmode="numeric" value="'+(it.amt?it.amt.toLocaleString('en-US'):'')+'" placeholder="0"></div></div>'+((med||ltc)?'<div class="f"><label>Whose expense</label><select class="e-who"><option value="you"'+(it.who!=='spouse'?' selected':'')+'>You · Marshall</option><option value="spouse"'+(it.who==='spouse'?' selected':'')+'>Spouse · Lily</option></select><input type="hidden" class="e-g" value="'+it.g+'"></div>':'<div class="f"><label>Spending stage</label><select class="e-g">'+where.map(function(g){ return '<option value="'+g[0]+'"'+(g[0]===cur?' selected':'')+'>'+esc(g[1])+'</option>'; }).join('')+'</select></div>')+'<div class="f"><label>Start age</label><select class="e-start">'+opts(it.start,'start')+'</select></div><div class="f"><label>Stop age</label><select class="e-stop">'+opts(it.stop,'stop')+'</select></div><p class="hint">Enter today’s dollars. Boldin inflates this over time using your inflation assumption in Rate Assumptions.</p></div><div class="acts">'+(it.id?'<button type="button" class="del">Delete</button>':'')+'<button type="button" class="cancel">Cancel</button><button type="button" class="pri save">Save</button></div></div>'; }
+  function stageEdHTML(s, pick){ var isNew=!s; s=s||{ id:'', nm:'', from:(STG.length?Math.min(YEND, STG[STG.length-1].to+1):YNOW), to:YEND };
+    var yrs=function(cur, end){ var h=''; for(var y=YNOW;y<=YEND;y++) h+='<option value="'+y+'"'+(y===cur?' selected':'')+'>'+(end?(y===YEND?'Lifetime':'Dec '+y):(y===YNOW?'Today':'Jan '+y))+'</option>'; return h; };
+    return '<div class="bg-ed" data-kind="stage" data-id="'+s.id+'"><div class="t">'+(isNew?'Add a spending stage':'Edit spending stage')+'</div><div class="g">'+(pick?whatHTML('stage'):'')+'<div class="f w"><label>Stage name</label><input class="e-nm" type="text" value="'+esc(s.nm)+'" placeholder="e.g. Early retirement"></div><div class="f"><label>Starts</label><select class="e-from">'+yrs(s.from,false)+'</select></div><div class="f"><label>Ends</label><select class="e-to">'+yrs(s.to,true)+'</select></div><div class="f w"><label>Monthly spending</label><div class="money"><input class="e-amt" type="text" inputmode="numeric" value="" placeholder="Optional"></div></div><p class="hint">A stage takes over the years it covers. You can add expenses to it after. To enter everything you spend in a month as one amount, fill in monthly spending: it replaces the expenses in this stage. One stage from today to lifetime works too.</p></div><div class="acts">'+(isNew?'':'<button type="button" class="del">Remove stage</button>')+'<button type="button" class="cancel">Cancel</button><button type="button" class="pri save">Save</button></div></div>'; }
+  /* a new or edited stage takes over its years: stages it overlaps are shortened and keep their expenses */
+  function placeStage(st){ var out=[]; STG.forEach(function(s){ if(s.id===st.id) return; if(s.to<st.from || s.from>st.to){ out.push(s); return; } if(s.from<st.from){ s.to=st.from-1; out.push(s); return; } if(s.to>st.to){ s.from=st.to+1; out.push(s); return; } ITEMS=ITEMS.filter(function(x){ return x.st!==s.id; }); }); out.push(st); STG=out.sort(function(a,b){ return a.from-b.from; }); }
   function basicHTML(){ var t=totals();
     var h='<div class="bg-top"><div>';
-    GROUPS.forEach(function(g){ var list=ITEMS.filter(function(x){ return x.g===g[0]; }); if(!list.length && g[0]==='medical') return; h+='<div class="bg-group"><div class="bg-gh">'+g[1]+'<small>Current <b>'+usd(t[g[0]])+' / mo</b></small></div>'+list.map(rowHTML).join('')+'</div>'; });
-    h+='<button type="button" class="bg-add">'+PLUS+'Add an expense</button></div>';
+    var grp=function(g){ var list=ITEMS.filter(function(x){ return x.g===g[0]; }); return '<div class="bg-group"><div class="bg-gh">'+g[1]+'<small>Current <b>'+usd(t[g[0]])+' / mo</b></small></div>'+list.map(rowHTML).join('')+'</div>'; };
+    h+='<div class="bg-onetime" style="margin:0 0 8px 12px">Spending stages</div>';
+    if(!STG.length) h+='<p class="bg-onetime">No spending stages yet. Add one that starts today.</p>';
+    else if(!stageNow()) h+='<p class="bg-onetime">No stage covers today. Add one that starts today.</p>';
+    STG.forEach(function(s){ var list=ITEMS.filter(function(x){ return x.g==='general' && x.st===s.id; }), tot=list.reduce(function(a,x){ return a+x.amt; }, 0), now=stageNow()===s;
+      h+='<div class="bg-group" data-st="'+s.id+'"><div class="bg-gh"><span>'+esc(s.nm)+(now?' <small>· Today</small>':'')+'</span><small>'+spanTxt(s)+' · Total <b>'+usd(tot)+' / mo</b></small></div>'+list.map(rowHTML).join('')+'<div class="bg-row"><div><button type="button" class="bg-add" data-st="'+s.id+'" style="margin:0">'+PLUS+'Add an expense</button></div><div class="acts"><button type="button" data-edst="'+s.id+'" aria-label="Edit '+esc(s.nm)+'">'+PEN+'</button><button type="button" data-rmst="'+s.id+'" aria-label="Remove '+esc(s.nm)+'">'+BIN+'</button></div></div></div>'; });
+    h+=grp(GROUPS[1]);
+    h+='<div class="add-row-line"><button type="button" class="bg-add" data-new>'+PLUS+'Add an expense or spending stage</button><span class="exp-budgeter-cta" role="button" tabindex="0">Try detailed budgeter <svg viewBox="0 0 24 24" fill="none" width="13" height="13"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>';
+    h+='<div class="side-divider" role="presentation"></div>'+grp(GROUPS[2])+'<button type="button" class="bg-add" data-g="medical">'+PLUS+'Add a healthcare expense</button>'+grp(GROUPS[3])+'<button type="button" class="bg-add" data-g="ltc">'+PLUS+'Add a long-term care expense</button></div>';
     h+='<div class="bg-donut">'+donut(t)+'<div class="c"><small>Expenses</small><b>'+usd(t.all)+'</b><em>/ mo</em></div><div class="bg-leg">'+GROUPS.map(function(g){ return '<span><i style="background:'+g[2]+'"></i>'+g[1]+' <b>'+(t.all?Math.round(100*t[g[0]]/t.all):0)+'%</b></span>'; }).join('')+'</div></div></div>';
     return h; }
   function estHTML(){ var t=totals(); return '<div class="bg-est"><div class="k">Estimated from your income and savings</div><div class="big">'+usd(8400)+' / mo</div><p>Take-home pay of $12,400, less the $2,650 you save and the $1,350 going to the mortgage principal, leaves about $8,400 that life costs. A fine starting point until you have a budget you trust.</p><div class="rows"><span>Take-home income</span><b>$12,400</b><span>Saved each month</span><b>− $2,650</b><span>Mortgage principal</span><b>− $1,350</b><span>Estimated spending</span><b>$8,400</b></div><button type="button" class="use">Use this estimate</button></div>'; }
@@ -39778,28 +39992,33 @@ body[data-view="today"] .rail .bg-rail.on{ display:block; }
     c.innerHTML='<div class="rk">Current monthly expenses</div><div class="bg-donut">'+donut(t)+'<div class="c"><small>Expenses</small><b>'+usd(t.all)+'</b><em>/ mo</em></div><div class="bg-leg">'+GROUPS.map(function(g){ return '<span><i style="background:'+g[2]+'"></i>'+g[1]+' <b>'+usd(t[g[0]])+' · '+(t.all?Math.round(100*t[g[0]]/t.all):0)+'%</b></span>'; }).join('')+'</div></div>';
     c.classList.toggle('on', open); c.parentElement.classList.toggle('bg-rail-on', open); }
   setInterval(paintRail, 600);
-  function render(){ if(!host) return; var m=mode(); host.innerHTML='<div class="bg-modes" role="group" aria-label="Budget method">'+[['est','Estimated spending'],['basic','Basic budgeter'],['det','Detailed budgeter']].map(function(x){ return '<button type="button" data-m="'+x[0]+'"'+(x[0]===m?' class="on"':'')+'>'+x[1]+'</button>'; }).join('')+'</div>'+(m==='est'?estHTML():m==='det'?detHTML():basicHTML()); sub(); paintRail(); }
+  function render(){ if(!host) return; var m=mode(); host.innerHTML='<div class="bg-modes" role="group" aria-label="Budget method">'+[['basic','Basic budgeter'],['det','Detailed budgeter']].map(function(x){ return '<button type="button" data-m="'+x[0]+'"'+(x[0]===m?' class="on"':'')+'>'+x[1]+'</button>'; }).join('')+'</div>'+(m==='est'?estHTML():m==='det'?detHTML():basicHTML()); sub(); paintRail(); }
   function sub(){ var acc=host && host.closest('.acc'); if(!acc) return; var s=acc.querySelector('.acc-head .sub'); if(!s) return; var b=s.querySelector('.bg-sub'); if(!b){ b=document.createElement('span'); b.className='bg-sub'; s.insertBefore(b, s.firstChild); } var t=totals(); b.innerHTML='<b>'+usd(mode()==='est'?8400:t.all)+'</b> · '; }
-  function openEd(it, afterEl){ closeEd(); var d=document.createElement('div'); d.innerHTML=edHTML(it); editing=d.firstChild; if(afterEl) afterEl.insertAdjacentElement('afterend', editing); else host.querySelector('.bg-add').insertAdjacentElement('beforebegin', editing); setTimeout(function(){ editing.querySelector('.e-nm').focus(); }, 40); }
+  function openEd(it, afterEl, beforeEl, pick){ closeEd(); var d=document.createElement('div'); d.innerHTML=(it && it.__stage)?stageEdHTML(it.s, pick):edHTML(it, pick); editing=d.firstChild; if(afterEl) afterEl.insertAdjacentElement('afterend', editing); else (beforeEl||host.querySelector('.bg-add')).insertAdjacentElement('beforebegin', editing); setTimeout(function(){ editing.querySelector('.e-nm').focus(); }, 40); }
   function closeEd(){ if(editing){ editing.remove(); editing=null; } }
   function wire(){
     host.addEventListener('click', function(e){
+      var wb=e.target.closest('[data-what] button'); if(wb){ var anchor=editing.nextElementSibling; openEd(wb.dataset.w==='stage'?{ __stage:1, s:null }:null, null, anchor, true); return; }
+      var es=e.target.closest('[data-edst]'); if(es){ var s0=STG.filter(function(x){ return x.id===es.dataset.edst; })[0]; openEd({ __stage:1, s:s0 }, es.closest('.bg-row')); return; }
+      var rs=e.target.closest('[data-rmst]'); if(rs){ STG=STG.filter(function(x){ return x.id!==rs.dataset.rmst; }); ITEMS=ITEMS.filter(function(x){ return x.st!==rs.dataset.rmst; }); save(); saveSt(); render(); return; }
       var mb=e.target.closest('.bg-modes button'); if(mb){ try{ localStorage.setItem(MODEKEY, mb.dataset.m); }catch(x){} render(); return; }
-      if(e.target.closest('.bg-add')){ openEd(null); return; }
+      var ab=e.target.closest('.bg-add'); if(ab){ if(ab.dataset.g==='medical') openEd({ nm:'', amt:'', start:'ret', stop:'a65m', g:'medical', who:'you' }, null, ab); else if(ab.dataset.g==='ltc') openEd({ nm:'', amt:'', start:'now', stop:'life', g:'ltc', who:'you' }, null, ab); else if(ab.dataset.st) openEd({ nm:'', amt:'', start:'sst', stop:'sen', g:'general', st:ab.dataset.st }, null, ab.closest('.bg-row')); else openEd(STG.length?null:{ __stage:1, s:null }, null, ab.closest('.add-row-line')||ab, true); return; }
       var row=e.target.closest('.bg-row');
       if(e.target.closest('.bg-row .ed') && row){ var it=ITEMS.filter(function(x){ return x.id===row.dataset.id; })[0]; openEd(it, row); return; }
       if(e.target.closest('.bg-row .rm') && row){ ITEMS=ITEMS.filter(function(x){ return x.id!==row.dataset.id; }); save(); render(); return; }
       if(e.target.closest('.bg-ed .cancel')){ closeEd(); return; }
+      if(editing && editing.dataset.kind==='stage' && e.target.closest('.bg-ed .del')){ var sid=editing.dataset.id; STG=STG.filter(function(x){ return x.id!==sid; }); ITEMS=ITEMS.filter(function(x){ return x.st!==sid; }); save(); saveSt(); render(); return; }
+      if(editing && editing.dataset.kind==='stage' && e.target.closest('.bg-ed .save')){ var se=editing, snm=se.querySelector('.e-nm').value.trim(), f=+se.querySelector('.e-from').value, to=+se.querySelector('.e-to').value, sa=+se.querySelector('.e-amt').value.replace(/[^\d]/g,''); if(!snm){ se.querySelector('.e-nm').focus(); return; } if(to<f){ se.querySelector('.e-to').focus(); return; } var st={ id:se.dataset.id||('s'+Date.now()), nm:snm, from:f, to:to }; placeStage(st); if(sa){ ITEMS=ITEMS.filter(function(x){ return x.st!==st.id; }); ITEMS.push({ id:'x'+Date.now(), g:'general', st:st.id, nm:'General', amt:sa, start:'sst', stop:'sen' }); } save(); saveSt(); render(); return; }
       if(e.target.closest('.bg-ed .del')){ var id=editing.dataset.id; ITEMS=ITEMS.filter(function(x){ return x.id!==id; }); save(); render(); return; }
-      if(e.target.closest('.bg-ed .save')){ var ed=editing, nm=ed.querySelector('.e-nm').value.trim(), amt=+ed.querySelector('.e-amt').value.replace(/[^\d]/g,''); if(!nm||!amt){ ed.querySelector(nm?'.e-amt':'.e-nm').focus(); return; } var rec={ id:ed.dataset.id||('x'+Date.now()), g:ed.querySelector('.e-g').value, nm:nm, amt:amt, start:ed.querySelector('.e-start').value, stop:ed.querySelector('.e-stop').value }; var i=ITEMS.findIndex(function(x){ return x.id===rec.id; }); if(i>=0) ITEMS[i]=Object.assign(ITEMS[i], rec); else ITEMS.push(rec); save(); render(); return; }
+      if(e.target.closest('.bg-ed .save')){ var ed=editing, nm=ed.querySelector('.e-nm').value.trim(), amt=+ed.querySelector('.e-amt').value.replace(/[^\d]/g,''); if(!nm||!amt){ ed.querySelector(nm?'.e-amt':'.e-nm').focus(); return; } var rec={ id:ed.dataset.id||('x'+Date.now()), g:ed.querySelector('.e-g').value, nm:nm, amt:amt, start:ed.querySelector('.e-start').value, stop:ed.querySelector('.e-stop').value }; var wh=ed.querySelector('.e-who'); if(wh) rec.who=wh.value; if(rec.g.indexOf('st:')===0){ rec.st=rec.g.slice(3); rec.g='general'; } else if(rec.g==='debt'){ rec.st=''; if(rec.start==='sst') rec.start='now'; if(rec.stop==='sen') rec.stop='life'; } var i=ITEMS.findIndex(function(x){ return x.id===rec.id; }); if(i>=0) ITEMS[i]=Object.assign(ITEMS[i], rec); else ITEMS.push(rec); save(); render(); return; }
       if(e.target.closest('.bg-est .use')){ try{ localStorage.setItem(MODEKEY,'basic'); }catch(x){} render(); return; }
       if(e.target.closest('.bg-det .go')){ var b=[].slice.call(host.closest('.acc').querySelectorAll('a, button')).filter(function(x){ return /detailed budgeter/i.test(x.textContent) && !x.closest('.bg'); })[0]; if(b) b.click(); return; }
     });
     host.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.closest('.bg-ed') && e.target.tagName==='INPUT'){ e.preventDefault(); host.querySelector('.bg-ed .save').click(); } if(e.key==='Escape' && editing) closeEd(); });
   }
-  function arm(){ var acc=[].slice.call(document.querySelectorAll('.center .acc')).filter(function(a){ return ((a.querySelector('.acc-head h2')||{}).textContent||'').trim()==='Expenses'; })[0]; if(!acc) return; var body=acc.querySelector('.acc-body'); if(!body) return; if(host && body.contains(host)) return; host=document.createElement('div'); host.className='bg'; body.insertBefore(host, body.firstChild); var ot=body.querySelector('.bucket[data-bucket="onetime"]'); if(ot && !ot.previousElementSibling.classList.contains('bg-onetime')){ var l=document.createElement('div'); l.className='bg-onetime'; l.textContent='One-time and future expenses'; ot.insertAdjacentElement('beforebegin', l); } wire(); render(); }
+  function arm(){ var acc=[].slice.call(document.querySelectorAll('.center .acc')).filter(function(a){ return ((a.querySelector('.acc-head h2')||{}).textContent||'').trim()==='Expenses'; })[0]; if(!acc) return; var body=acc.querySelector('.acc-body'); if(!body) return; if(host && body.contains(host)) return; host=document.createElement('div'); host.className='bg'; body.insertBefore(host, body.firstChild); var ot=body.querySelector('.bucket[data-bucket="onetime"]'); if(ot && !ot.previousElementSibling.classList.contains('bg-onetime')){ var l=document.createElement('div'); l.className='bg-onetime'; l.textContent='Planned expenses'; ot.insertAdjacentElement('beforebegin', l); var pa=document.createElement('button'); pa.type='button'; pa.className='bg-add bg-add-planned'; pa.innerHTML=PLUS+'Add a planned expense'; ot.insertAdjacentElement('afterend', pa); pa.addEventListener('click', function(){ var ar=ot.querySelector('.add-row'); if(ar) ar.click(); }); } wire(); render(); }
   setInterval(arm, 700); arm();
-  window.__budgeter={ items:function(){ return ITEMS.slice(); }, total:function(){ return totals().all; }, render:render };
+  window.__budgeter={ items:function(){ var sn=stageNow(); return ITEMS.filter(function(x){ return x.g!=='general' || (sn && x.st===sn.id); }); }, total:function(){ return totals().all; }, render:render };
 })();
 </script>
 <script>
@@ -40119,11 +40338,11 @@ body.ost-open .opt-index{ padding-bottom:140px; }
 
   /* ---------- rail ---------- */
   var TOOLS=[
-    {id:'stress-test',  t:'Stress Test',              sub:[['Your levers','st-levers'],['This scenario','st-scenario'],['1,000 futures','st-futures']]},
-    {id:'asset-allocation', t:'Asset Allocation',     sub:[['Your mix today','aa-mix'],['Suggested moves','aa-moves'],['By account','aa-accounts']]},
+    {id:'stress-test',  t:'What If',              sub:[['Your levers','st-levers'],['Market Risk Explorer','st-scenario']]},
+    {id:'asset-allocation', t:'Investments: Future',     sub:[['Your mix today','aa-mix'],['Suggested moves','aa-moves'],['By account','aa-accounts']]},
     {id:'budget',       t:'Detailed Budgeter',        sub:[['Home Related','bx-home'],['Utilities','bx-util'],['Daily Transportation','bx-trans'],['Food and Dining','bx-food'],['Personal Care','bx-care'],['Travel and Entertainment','bx-travel'],['Hobbies and Interests','bx-hobby'],['Family','bx-family'],['Pets','bx-pets'],['All Insurance','bx-ins'],['Gifts and Charitable Donations','bx-gifts'],['Business / Job Related','bx-biz'],['Personal Financial Services','bx-fin'],['Debt','bx-debt']]},
     {id:'social-security', t:'Social Security',       sub:[]},
-    {id:'social-security-explorer', t:'Social Security Explorer', sub:[['Your scenario','ssxStats'],['By year','ssxBars'],['Compare','ssxTbl']]},
+    {id:'social-security-explorer', t:'Social Security Explorer', sub:[['Your scenario','ssxStats'],['Benefit by person','ssxBars'],['Taxable Social Security','ssxTax'],['Compare','ssxTbl']]},
     {id:'tax-planning', t:'Tax Planning',             sub:[['The window','tx-window'],['The ladder','tx-ladder'],['The guardrail','tx-guard'],['Your move','tx-move'],['Required distributions','tx-rmd'],['Tax diversification','tx-div'],['Taxes by year','tx-year']]},
     {id:'withdrawal-strategy', t:'Withdrawal Strategy', sub:[['The order','wd-order'],['Guardrails','wd-guard'],['One month, mapped','wd-month'],['Your move','wd-move']]},
     {id:'healthcare', t:'Healthcare Costs', sub:[]},
@@ -40156,14 +40375,14 @@ body.ost-open .opt-index{ padding-bottom:140px; }
     function pc(c){ return c<15 ? 'under 15%' : c+'%'; }
     function model(){ return window.STRESS; }
     sec.innerHTML=
-      '<p class="ost-eyebrow">Stress test</p>'+
+      '<p class="ost-eyebrow">What If</p>'+
       '<h2 class="ost-hero" id="stHero">Still funded to <span class="p">92</span>, at <span class="g">87%</span>.</h2>'+
       '<p class="ost-herosub">Every slider moves the whole plan. Nothing here is saved.</p>'+
       '<div class="ost-bh" id="st-levers"><h3>Your levers</h3><span class="cap">Pull one. See the cost.</span></div>'+
       '<div class="ost-card">'+
         lever('ret','Retirement age',62,72,1)+lever('ss','Social Security age',62,70,1)+lever('spend','Monthly spending in retirement',4500,9000,100)+lever('life','Lifestyle',0,2,1)+lever('ret_r','Investment return',0,2,1)+
       '</div>'+
-      '<div class="ost-bh" id="st-scenario"><h3>This scenario</h3></div>'+
+      '<div class="ost-bh" id="st-scenario"><h3>Market risk</h3></div>'+
       '<div class="ost-chips" id="stChips"><button data-shock="none" class="on">No downturn</button><button data-shock="decade">A decade of poor returns</button><button data-shock="three">A three year sequence of bad returns</button></div>'+
       '<p class="ost-note wide" style="margin:0 0 8px" id="stShockNote">Projected under the mean assumption; a downturn starts when you retire and reaches every invested account.</p>'+
       '<svg id="stSvg" viewBox="0 0 1054 300" width="100%" role="img" aria-label="Projected savings under this scenario"></svg>'+
@@ -40171,11 +40390,11 @@ body.ost-open .opt-index{ padding-bottom:140px; }
       '<p class="ost-note wide">Projected savings under the mean assumption, for this scenario and for your plan as it stands, so the plan’s figures here can differ by a point from your SnapShot’s.</p>'+
       '<div class="ost-card" style="margin-top:16px"><div class="t">Your plan, as it stands</div><p id="stPlanCard"></p></div>'+
       '<div class="ost-mini" id="stHist" hidden></div>'+
-      '<div class="ost-bh" id="st-futures"><h3>1,000 futures</h3><span class="cap">Monte Carlo simulation</span></div>'+
+      '<div style="display:none"><div class="ost-bh" id="st-futures"><h3>1,000 futures</h3><span class="cap">Monte Carlo simulation</span></div>'+
       '<p class="ost-note wide" style="margin:0 0 8px" id="stMcLine"></p>'+
       '<svg id="mcSvg" viewBox="0 0 1054 300" width="100%" role="img" aria-label="One thousand simulated futures"></svg>'+
       '<div class="ost-legend"><span><i style="background:#0D3F4A"></i>Average path</span><span><i style="background:#10182C"></i>Median</span><span><i style="background:#9FDFC6"></i>Middle 80% of futures</span><span><i style="background:#4CC79A"></i>Middle half of futures</span></div>'+
-      '<p class="ost-note wide">Each future varies investment returns year by year. The lighter band holds the middle 80% of futures and the darker band the middle half.</p>';
+      '<p class="ost-note wide">Each future varies investment returns year by year. The lighter band holds the middle 80% of futures and the darker band the middle half.</p></div>';
     function lever(key,label,min,max,step){ return '<div class="ost-lever" data-key="'+key+'"><div class="lr"><span>'+label+'</span><b data-v></b></div><input class="ost-range" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+S[key]+'" aria-label="'+label+'"></div>'; }
     function fmt(key,v){ return key==='spend'?usd(v):key==='life'?LIFE[v]:key==='ret_r'?RR[v]:String(v); }
     function paintRanges(){ sec.querySelectorAll('.ost-lever').forEach(function(l){ var key=l.dataset.key, inp=l.querySelector('input'); inp.value=S[key]; var p=(S[key]-inp.min)/(inp.max-inp.min)*100; inp.style.setProperty('--p', p+'%'); l.querySelector('[data-v]').textContent=fmt(key,S[key]); }); }
@@ -40430,7 +40649,7 @@ body.ost-open .opt-index{ padding-bottom:140px; }
     }
     function composer(c){
       var blank={cat:c[0], sub:c[2], label:'', must:0, like:0, freq:'Monthly', ded:'No', start:'Now', end:'Lifetime'};
-      return '<div class="bud-guide"><div class="g-head">What belongs in this budget</div><div class="g-cols"><div class="g-col inc"><div class="g-lab">Include</div><p>Property and other local taxes, property insurance, and long-term care insurance premiums.</p></div><div class="g-col exc"><div class="g-lab">Leave out</div><p>Rent, mortgage, and debt payments. Medical expenses, long-term care costs, and taxes not related to real estate. Your plan already accounts for these, and rent, mortgage, and debt payments appear here automatically.</p></div></div><div class="g-foot"><strong>Must spend</strong> covers essentials. <strong>Like to spend</strong> covers essentials plus wants. If groceries cost at least $400 and you would happily spend $200 more, enter $400 and $600.</div></div>'+
+      return '<div class="bud-guide"><div class="g-head">What belongs in this budget</div><div class="g-cols"><div class="g-col inc"><div class="g-lab">Include</div><p>Property and other local taxes, property insurance, and long-term care insurance premiums.</p></div><div class="g-col exc"><div class="g-lab">Leave out</div><p>Rent, mortgage, and debt payments. Healthcare expenses, long-term care costs, and taxes not related to real estate. Your plan already accounts for these, and rent, mortgage, and debt payments appear here automatically.</p></div></div><div class="g-foot"><strong>Must spend</strong> covers essentials. <strong>Like to spend</strong> covers essentials plus wants. If groceries cost at least $400 and you would happily spend $200 more, enter $400 and $600.</div></div>'+
         '<div class="bud-editor-inner" data-box="new" style="margin-top:16px"><div class="xn" style="font-size:18px;font-weight:600;margin-bottom:16px">Add an expense</div>'+fields(blank,'bxn')+
         (c[3].length?'<div class="bud-sug-label">Common in this category</div><div class="bud-sug-row">'+c[3].map(function(s){ return '<button type="button" class="bud-sug">'+esc(s)+'</button>'; }).join('')+'</div>':'')+
         '<div class="bud-actions"><button type="button" class="bud-btn primary" data-commit="'+c[0]+'">Add to budget</button><button type="button" class="bud-btn secondary" data-cancel>Cancel</button></div></div>';
@@ -40547,8 +40766,8 @@ body.ost-open .opt-index{ padding-bottom:140px; }
         '</div>'+
       '</div>'+
       '<div class="ssx-acts" id="ssxActs"><button class="ost-btn ssx-apply" type="button">Apply to my plan</button><span class="ssx-dd"><button class="ost-btn" type="button">Apply to another scenario <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ssx-menu"><a>Plan B</a></div></span><a class="ost-link ssx-reset" style="color:var(--ink)">Reset to my plan</a></div>'+
-      '<div class="ost-card" style="margin-top:28px"><div class="t" style="font-size:17px">Social Security income by year</div><p class="ost-muted" id="ssxBarsSub" style="font-size:14px"></p><svg id="ssxBars" viewBox="0 0 780 240" width="100%" role="img" aria-label="Social Security income by year"></svg><div class="ost-legend" id="ssxBarsLeg" style="justify-content:flex-start"></div></div>'+
-      '<div class="ost-card" style="margin-top:16px"><div class="t" style="font-size:17px">Share of benefits subject to tax, by year</div><p class="ost-muted" style="font-size:14px">The part of your Social Security that counts as taxable income. The most that can be taxed is 85%.</p><svg id="ssxTax" viewBox="0 0 780 220" width="100%" role="img" aria-label="Share of benefits subject to tax"></svg><div class="ost-legend" style="justify-content:flex-start"><span><i style="background:#0D3F4A;height:2px;width:14px;border-radius:0"></i>Taxable share</span><span><i style="background:none;border-top:2px dashed #10182C;height:0;width:14px;border-radius:0"></i>Most that can be taxed (85%)</span></div><p class="ost-note wide" style="font-size:13.5px;color:var(--text-secondary)">Based on your plan’s other taxable income each year, filing jointly while you’re both alive and single after the first death. The federal income limits behind this aren’t raised for inflation.</p></div>'+
+      '<div class="ost-card" style="margin-top:28px"><div class="t" style="font-size:17px">Benefit by person</div><p class="ost-muted" id="ssxBarsSub" style="font-size:14px"></p><svg id="ssxBars" viewBox="0 0 780 240" width="100%" role="img" aria-label="Social Security income by year"></svg><div class="ost-legend" id="ssxBarsLeg" style="justify-content:flex-start"></div></div>'+
+      '<div class="ost-card" style="margin-top:16px"><div class="t" style="font-size:17px">Taxable Social Security</div><p class="ost-muted" style="font-size:14px">The part of your Social Security that counts as taxable income. The most that can be taxed is 85%.</p><svg id="ssxTax" viewBox="0 0 780 220" width="100%" role="img" aria-label="Share of benefits subject to tax"></svg><div class="ost-legend" style="justify-content:flex-start"><span><i style="background:#0D3F4A;height:2px;width:14px;border-radius:0"></i>Taxable share</span><span><i style="background:none;border-top:2px dashed #10182C;height:0;width:14px;border-radius:0"></i>Most that can be taxed (85%)</span></div><p class="ost-note wide" style="font-size:13.5px;color:var(--text-secondary)">Based on your plan’s other taxable income each year, filing jointly while you’re both alive and single after the first death. The federal income limits behind this aren’t raised for inflation.</p></div>'+
       '<div class="ost-bh" style="margin-top:32px"><h3>Compare</h3></div><div class="ssx-tbl" id="ssxTbl"></div><p class="ost-note wide" style="font-size:13.5px;color:var(--text-secondary)">Today’s dollars, before taxes. Planning estimates, not a guarantee of benefits.</p>';
     function slider(key,label,min,max){ return '<div class="ost-lever" data-k="'+key+'"><div class="lr"><span>'+label+'</span><b data-v></b></div><input class="ost-range" type="range" min="'+min+'" max="'+max+'" step="1" aria-label="'+label+'"></div>'; }
     function get(key){ return key==='c0'?S.c[0]:key==='c1'?S.c[1]:key==='l0'?S.live[0]:S.live[1]; }
@@ -41308,7 +41527,7 @@ body.ost-open #ostIndex{ display:none; }
   var center=root.parentNode;
   var T=window.__optTools; if(!T) return;
   var idx=document.createElement('div'); idx.id='ostIndex';
-  idx.innerHTML='<h1>Optimize</h1><p class="ost-isub">Nine tools, each one a lever on the whole plan.</p><div class="opt-grid ost-grid" id="ostGrid"></div>';
+  idx.innerHTML='<h1>Optimize</h1><p class="ost-isub">Eleven tools, each one a lever on the whole plan.</p><div class="opt-grid ost-grid" id="ostGrid"></div>';
   center.insertBefore(idx, root);
   var grid=idx.querySelector('#ostGrid');
   function go(label){ return '<span class="opt-card-go">'+label+' <svg viewBox="0 0 24 24" fill="none" width="12" height="12"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'; }
@@ -41329,16 +41548,19 @@ body.ost-open #ostIndex{ display:none; }
   };
   function build(){
     grid.innerHTML='';
-    [['scenario-adjust','adjust','Optimize a scenario','Fine-tune a scenario and watch it against your plan.'],
-     ['stress-test','stress','Stress Test','Test the plan against rough markets.'],
+    /* Nancy's launch list first, in her order; the rest follow */
+    [['budget','budget','Detailed Budgeter','Map spending now and in retirement.'],
+     ['','compare','Debt Explorer','Compare ways to pay down what you owe.'],
+     ['asset-allocation','alloc','Investments: Future','Check your mix against your target.'],
+     ['stress-test','stress','Market Risk Explorer','Test the plan against rough markets.','st-scenario'],
      ['social-security-explorer','ss','Social Security Explorer','Compare claiming ages side by side.'],
+     ['tax-planning','tax','Tax Planning: Roth Conversions','Plan Roth conversions year by year.'],
+     ['withdrawal-strategy','withdraw','Tax Planning: Withdrawal Strategy','Choose which accounts pay you first.'],
+     ['stress-test','stress','What If','Pull a lever and see what each change costs.'],
+     ['scenario-adjust','adjust','Optimize a scenario','Fine-tune a scenario and watch it against your plan.'],
      ['social-security','socsec','Social Security','Find the claiming ages that pay the most.'],
-     ['asset-allocation','alloc','Asset Allocation','Check your mix against your target.'],
-     ['tax-planning','tax','Tax Planning','Plan Roth conversions year by year.'],
-     ['budget','budget','Detailed Budgeter','Map spending now and in retirement.'],
-     ['withdrawal-strategy','withdraw','Withdrawal Strategy','Choose which accounts pay you first.'],
      ['healthcare','health','Healthcare Costs','Price care before and after Medicare.']
-    ].forEach(function(t){ var c=document.createElement('div'); c.className='opt-card ost-tool'; c.dataset.tool=t[0]; c.setAttribute('role','link'); c.tabIndex=0; c.innerHTML='<div class="ost-icon">'+ICO[t[1]]+'</div><div class="opt-card-t">'+t[2]+'</div><div class="opt-card-sub">'+t[3]+'</div>'; grid.appendChild(c); });
+    ].forEach(function(t){ var c=document.createElement('div'); c.className='opt-card ost-tool'; if(t[0]) c.dataset.tool=t[0]; if(t[4]) c.setAttribute('data-jump', t[4]); c.setAttribute('role','link'); c.tabIndex=0; c.innerHTML='<div class="ost-icon">'+ICO[t[1]]+'</div><div class="opt-card-t">'+t[2]+'</div><div class="opt-card-sub">'+t[3]+'</div>'; grid.appendChild(c); });
   }
   build();
   /* the stress chart is drawn once the model is ready; refresh the card then */
@@ -42401,7 +42623,7 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
     if(!r.heard.length){ o.innerHTML='<p class="sv6-none">Try a retirement age, a Social Security age, a monthly amount, or something like an inheritance or a market crash.</p>'; keep.disabled=true; return; }
     var m=w.metricsFor(r.vals, r.moves), dc=m.conf-p.conf, de=m.end-p.end;
     function d(x, unit){ if(unit==='$') return Math.abs(x)<1000?'<div class="d">same as your plan</div>':'<div class="d '+(x>0?'pos':'neg')+'">'+(x>0?'+':'−')+money(x)+' vs your plan</div>'; return !x?'<div class="d">same as your plan</div>':'<div class="d '+(x>0?'pos':'neg')+'">'+(x>0?'+':'−')+Math.abs(x)+unit+' vs your plan</div>'; }
-    o.innerHTML='<div class="sv6-heard">'+r.heard.map(function(h){ return '<span>'+esc(h)+'</span>'; }).join('')+'</div><div class="sv6-res"><div><div class="k">Confidence</div><div class="v">'+m.conf+'%</div>'+d(dc,' pts')+'</div><div><div class="k">Funded to</div><div class="v">'+m.funded+'</div>'+d(m.funded-p.funded,' yrs')+'</div><div><div class="k">Left at 92</div><div class="v">'+money(m.end)+'</div>'+d(de,'$')+'</div></div>';
+    o.innerHTML='<div class="sv6-heard">'+r.heard.map(function(h){ return '<span>'+esc(h)+'</span>'; }).join('')+'</div><div class="sv6-res"><div><div class="k">Chance of Success</div><div class="v">'+m.conf+'%</div>'+d(dc,' pts')+'</div><div><div class="k">Funded to</div><div class="v">'+m.funded+'</div>'+d(m.funded-p.funded,' yrs')+'</div><div><div class="k">Left at 92</div><div class="v">'+money(m.end)+'</div>'+d(de,'$')+'</div></div>';
     keep.disabled=false;
   }
   function keep6(){ var w=WI(); var r=parse(T6); if(!r.heard.length) return; var nm=r.heard.join(', '); w.add(nm, r.vals, r.moves); if(window.__peToast) window.__peToast('Kept: '+nm); T6=''; var inp=alt.querySelector('#sv6In'); if(inp){ inp.value=''; inp.focus(); } out6(); }
@@ -42486,7 +42708,7 @@ body.scn-open:not(.scn-one) .sv-toggle{ display:none !important; }
     var w=WI(); if(!w||!w.planMetrics) return; var p=w.planMetrics(); var B=w.base(); if(!p||!B) return; var cs=candidates(); if(!cs.length) return; duel=(duel+cs.length)%cs.length; var c=cs[duel]; var m=w.metricsFor(c.vals,c.moves);
     var dc=m.conf-p.conf, de=m.end-p.end;
     var verdict = dc>0 ? 'This one is <b>safer</b> than your plan.' : dc<0 ? 'Your plan is <b>safer</b>; this one trades '+Math.abs(dc)+' points of confidence for the life on the right.' : (de<0 ? 'Same confidence. This one <b>spends '+money(-de)+' more</b> of your money while you are here.' : 'Same confidence, and <b>'+money(de)+' more</b> left at 92.');
-    function nums(cc, ee, d1, d2){ return '<div class="sv5-nums"><div><div class="k">Confidence</div><div class="v">'+cc+'%'+(d1===undefined?'':(d1?'<small class="'+(d1>0?'pos':'neg')+'">'+(d1>0?'+':'−')+Math.abs(d1)+'</small>':''))+'</div></div><div><div class="k">Left at 92</div><div class="v">'+money(ee)+(d2===undefined?'':(Math.abs(d2)>=1000?'<small class="'+(d2>0?'pos':'neg')+'">'+(d2>0?'+':'−')+money(d2)+'</small>':''))+'</div></div></div>'; }
+    function nums(cc, ee, d1, d2){ return '<div class="sv5-nums"><div><div class="k">Chance of Success</div><div class="v">'+cc+'%'+(d1===undefined?'':(d1?'<small class="'+(d1>0?'pos':'neg')+'">'+(d1>0?'+':'−')+Math.abs(d1)+'</small>':''))+'</div></div><div><div class="k">Left at 92</div><div class="v">'+money(ee)+(d2===undefined?'':(Math.abs(d2)>=1000?'<small class="'+(d2>0?'pos':'neg')+'">'+(d2>0?'+':'−')+money(d2)+'</small>':''))+'</div></div></div>'; }
     var h='<button type="button" class="sv-back" data-act="back">← My Plans</button><h1>Which life would you rather live?</h1><p class="sv5-verdict">'+verdict+'</p>';
     h+='<div class="sv5-duel"><div class="sv5-card mine"><div class="sv5-tag">Your plan</div><h3>The life you planned</h3><p class="sv5-life">'+lifeOf({ret:B.ret, spend:B.spend, ss:B.ss, life:B.life})+'</p>'+nums(p.conf,p.end)+'<button type="button" data-d5="keep">Keep my plan</button></div>';
     h+='<div class="sv5-or"><span>or</span></div>';
