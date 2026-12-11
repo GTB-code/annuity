@@ -17048,7 +17048,7 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
 (function(){
   'use strict';
   var Y0=2026, Y1=2059, INF=1.025, RET=2029, WHO={a:'Marshall', b:'Lily'};
-  var S={ fut:true, pick:'Summary', range:'All', cfY:2026, exp:'total', wd:'rate', tx:'gross', sv:'bal' };
+  var S={ fut:false, pick:'Summary', range:'All', cfY:2026, exp:'total', wd:'rate', tx:'gross', sv:'bal' };
   var C={ g1:'#0E794E', g2:'#5CB88F', g3:'#BFE3D1', navy:'#1F3B4D', slate:'#6B7A90', coral:'#E9967A', red:'#B42318', teal:'#3E7C8C', lilac:'#8A7FB5', gold:'#C9A227', ink:'#10182C' };
   var ARR='<svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CARET='<svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -37025,7 +37025,7 @@ body.fb-open #futrates-block{ display:none !important; }
   var host=document.createElement('div'); host.id='fbPage';
   function build(){
     var src=document.getElementById('assetsBody'); if(!src) return false;
-    var h='<div class="fb-top"><h1 class="inv-title">Future Rates</h1><button type="button" class="fb-power" data-fb-power>'+BOLT+'Power mode</button></div><p class="inv-sub fb-sub">The rate each account grows at.</p>';
+    var h='<div class="fb-top"><h1 class="inv-title">Future Rates</h1><button type="button" class="fb-power" data-fb-power>'+BOLT+'Full graph</button></div><p class="inv-sub fb-sub">The rate each account grows at.</p>';
     var n=0;
     src.querySelectorAll('.bucket').forEach(function(b){
       var lab=(b.querySelector('.bucket-label')||{}).textContent||''; var rows=[].slice.call(b.querySelectorAll('.acct')).filter(function(a){ return !a.closest('.edit-card'); });
@@ -39512,7 +39512,7 @@ PAGES["trust"]=function(){
     }
   });
   /* the button in the chart header; the note's link jumps to the Milestones list */
-  function arm(){ var head=document.querySelector('#spend-block .acc-head'); if(!head || head.querySelector('.sp-power')) return; var b=document.createElement('button'); b.type='button'; b.className='sp-power'; b.innerHTML=BOLT+'Power mode'; head.appendChild(b); b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); PM.open('spend', b); }); }
+  function arm(){ var head=document.querySelector('#spend-block .acc-head'); if(!head || head.querySelector('.sp-power')) return; var b=document.createElement('button'); b.type='button'; b.className='sp-power'; b.innerHTML=BOLT+'Full graph'; head.appendChild(b); b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); PM.open('spend', b); }); }
   setInterval(arm, 700); arm();
   document.addEventListener('click', function(e){ var a=e.target.closest('[data-pm-edit-events]'); if(!a) return; e.preventDefault(); PM.close(); setTimeout(function(){ var cta=document.querySelector('#events-block .acc-head .cx-add-asset'); var le=[].slice.call(document.querySelectorAll('#sideNav li, .side li')).filter(function(l){ return /milestones/i.test(l.textContent); })[0]; if(le) le.click(); }, 120); });
 })();
@@ -43833,7 +43833,7 @@ body.bai-open .hm-page .welcome{ margin-right:calc(410px + 24px); }
 (function(){
   'use strict';
   var BOLT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>';
-  function arm(){ var h=document.querySelector('#snapshotView .rm-head'); if(!h || h.querySelector('.jr-power')) return; var b=document.createElement('button'); b.type='button'; b.className='jr-power'; b.innerHTML=BOLT+'Power mode'; h.appendChild(b); b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); if(window.__sum2 && window.__sum2.open) window.__sum2.open(); }); }
+  function arm(){ var h=document.querySelector('#snapshotView .rm-head'); if(!h || h.querySelector('.jr-power')) return; var b=document.createElement('button'); b.type='button'; b.className='jr-power'; b.innerHTML=BOLT+'Full graph'; h.appendChild(b); b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); if(window.__sum2 && window.__sum2.open) window.__sum2.open(); }); }
   setInterval(arm, 700); arm();
 })();
 </script>
