@@ -987,10 +987,10 @@ body.lens-fl #snapshotView .snap-headline[data-lens="fl"], body.lens-fl #snapsho
 .gx-name::placeholder{ color:#B7BCC6; font-weight:500; }
 .gx-two{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
 .gx-big{ font-size:24px; font-weight:800; color:var(--ink); letter-spacing:-0.5px;  margin-bottom:8px; }
-.gx-slider, #xpChapters .stg input.gx-slider{ width:100%; appearance:none; -webkit-appearance:none; height:6px; border-radius:999px;
+.gx-slider, #xpChapters input.gx-slider{ width:100%; appearance:none; -webkit-appearance:none; height:6px; border-radius:999px;
   background:linear-gradient(90deg,#0E794E var(--fill,53%),#E7E9EC var(--fill,53%)); outline:none; margin:6px 0 2px; }
-.gx-slider::-webkit-slider-thumb, #xpChapters .stg input.gx-slider::-webkit-slider-thumb{ appearance:none; -webkit-appearance:none; width:26px; height:26px; border-radius:999px; background:#fff; border:3px solid #0E794E; cursor:pointer; }
-.gx-slider::-moz-range-thumb, #xpChapters .stg input.gx-slider::-moz-range-thumb{ width:22px; height:22px; border-radius:999px; background:#fff; border:3px solid #0E794E; cursor:pointer; }
+.gx-slider::-webkit-slider-thumb, #xpChapters input.gx-slider::-webkit-slider-thumb{ appearance:none; -webkit-appearance:none; width:26px; height:26px; border-radius:999px; background:#fff; border:3px solid #0E794E; cursor:pointer; }
+.gx-slider::-moz-range-thumb, #xpChapters input.gx-slider::-moz-range-thumb{ width:22px; height:22px; border-radius:999px; background:#fff; border:3px solid #0E794E; cursor:pointer; }
 .gx-years{ display:flex; flex-wrap:wrap; gap:8px; }
 .gx-year{ border:1px solid var(--hairline); border-radius:12px; background:#fff; padding:9px 0; width:64px; text-align:center;
   font:700 14.5px var(--font); color:var(--ink); cursor:pointer;  }
@@ -17014,8 +17014,8 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
 #xpChapters .stg .stg-legend i{ display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; }
 #xpChapters .stg .stg-chart{ width:100%; }
 #xpChapters .stg .stg-chart svg{ display:block; width:100%; height:auto; overflow:visible; }
-#xpChapters .stg .stg-chart text{ font-family:inherit; font-size:11.5px; fill:#47495A; }
-#xpChapters .stg .stg-chart .hit:hover{ fill:rgba(16,24,44,.05); }
+#xpChapters .stg .stg-chart text, #powerMode .pm-chart svg[data-stg-pm] text{ font-family:inherit; font-size:11.5px; fill:#47495A; }
+#xpChapters .stg .stg-chart .hit:hover, #powerMode .pm-chart svg[data-stg-pm] .hit:hover{ fill:rgba(16,24,44,.05); }
 #xpChapters .stg .stg-chead{ display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; }
 #xpChapters .stg .stg-pick{ display:inline-flex; align-items:center; gap:8px; border:0; background:none; font:inherit; font-size:22px; font-weight:600; color:var(--ink); padding:0; cursor:pointer; }
 #xpChapters .stg .stg-pick svg{ width:14px; height:14px; }
@@ -17159,7 +17159,8 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
   }
   function tile(k,v,dd,ink){ return '<div class="stg-tile"><div class="k">'+k+'</div><div class="v'+(ink?' ink':'')+'">'+v+'</div>'+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'; }
   /* every chart carries its numbers: a table that opens under it */
-  function tbl(label, names, cols, fmt){ return '<div><button type="button" class="stg-go" data-stg="tbl" aria-expanded="false">Show table '+CARET+'</button><div style="display:none"><table class="stg-tbl"><caption style="position:absolute;left:-9999px">'+esc(label)+'</caption><thead><tr><th style="text-align:left">Year</th>'+names.map(function(n){ return '<th>'+n+'</th>'; }).join('')+'</tr></thead><tbody>'+M.map(function(r,i){ return '<tr><td>'+r.y+'</td>'+cols.map(function(c){ return '<td>'+(fmt||money)(c[i])+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div></div>'; }
+  var BOLT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5M4 20l6-6"/></svg>';
+  function tbl(label, names, cols, fmt, plain){ return '<div><button type="button" class="stg-go" data-stg="tbl" aria-expanded="false">Show table '+CARET+'</button>'+(plain?'':'<button type="button" class="stg-go" data-stg="power">Full graph '+BOLT+'</button>')+'<div style="display:none"><table class="stg-tbl"><caption style="position:absolute;left:-9999px">'+esc(label)+'</caption><thead><tr><th style="text-align:left">Year</th>'+names.map(function(n){ return '<th>'+n+'</th>'; }).join('')+'</tr></thead><tbody>'+M.map(function(r,i){ return '<tr><td>'+r.y+'</td>'+cols.map(function(c){ return '<td>'+(fmt||money)(c[i])+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div></div>'; }
   function seg(key, opts, label){ return '<span class="stg-seg" role="group" aria-label="'+label+'">'+opts.map(function(o){ return '<button type="button" data-stg="set" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(S[key]===o[0])+'">'+o[1]+'</button>'; }).join('')+'</span>'; }
   var OPT_TOOL={ 'Detailed Budgeter':'budget', 'Investments: Future':'asset-allocation', 'Market Risk Explorer':'stress-test', 'What if':'stress-test', 'Social Security Explorer':'social-security-explorer', 'Tax Planning: Roth Conversions':'tax-planning' };
   function options(items){ return '<section class="stg-sec"><h2>Explore your options</h2><div class="stg-links">'+items.map(function(it){ var tool=OPT_TOOL[it[0]]; return '<a class="stg-go" href="#" data-stg="'+(tool?'tool':'classic')+'"'+(tool?' data-tool="'+tool+'"':'')+' title="'+esc(it[1])+'">'+it[0]+' '+ARR+'</a>'; }).join('')+'</div></section>'; }
@@ -17298,7 +17299,7 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
         tbl('Your MAGI by year',['Your MAGI','First IRMAA threshold'],[magi,first])+
         '<div><h3>Your IRMAA over your lifetime</h3><p class="stg-sub">The surcharges your plan projects, year by year.</p></div>'+
         '<div class="stg-tiles two">'+tile('Your IRMAA over your lifetime',money(sum(feeB)+sum(feeD)),over?over+' years above the threshold':'Below the first threshold in every year',true)+tile('Highest MAGI',money(Math.max.apply(null,magi)),'In '+(Y0+magi.indexOf(Math.max.apply(null,magi))),true)+'</div>'+
-        tbl('Your IRMAA fees by year',['Part B surcharge','Part D surcharge'],[feeB,feeD],function(v){ return money(v); })+
+        tbl('Your IRMAA fees by year',['Part B surcharge','Part D surcharge'],[feeB,feeD],function(v){ return money(v); }, true)+
         '<p class="stg-note">Thresholds are shown rising with inflation. IRMAA is a Medicare premium rather than a tax, so it is not in your estimated taxes.</p></section>'+
       '<section class="stg-card" id="stg-taxes-required-distributions"><div><h2>Required distributions</h2><p class="stg-sub">The withdrawals the IRS requires each year. They count as taxable income.</p></div>'+barChart({ n:N, y0:Y0, mark:mk, markLabel:mkLabel, stacks:[{name:'Required minimum distributions',color:C.teal,vals:rmd}], label:'Required distributions by year' })+legend([['Required minimum distributions',C.teal]])+
         '<p class="stg-note">Required minimum distributions (RMDs) from retirement accounts, and the 10-year rule for inherited accounts.</p>'+
@@ -17383,8 +17384,89 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var rail=document.getElementById('xpRail');
     if(rail && plan && open && on && RAILS[on.id] && !rail.querySelector('[data-stg-rail="'+on.id+'"]')) rail.innerHTML=railHTML(on.id);
   }
-  function redraw(id){ var v=document.getElementById(id); if(!v) return; var el=v.querySelector(':scope > .stg'); if(el) el.innerHTML=VIEWS[id](); }
+  function redraw(id){ var v=document.getElementById(id); if(!v) return; var el=v.querySelector(':scope > .stg'); if(el){ el.innerHTML=VIEWS[id](); placePower(); } }
+  /* "Full graph" sits at the top right of the graph it opens */
+  function placePower(){
+    [].forEach.call(document.querySelectorAll('#xpChapters .stg [data-stg="power"]:not([data-pidx])'), function(b){
+      var card=b.closest('.stg-card'), wrap=b.parentNode; if(!card) return;
+      var tbls=card.querySelectorAll('[data-stg="tbl"]'); b.setAttribute('data-pidx', [].indexOf.call(tbls, wrap.querySelector('[data-stg="tbl"]')));
+      var host=null, p=wrap.previousElementSibling;
+      if(tbls.length>1){ while(p && !(p.querySelector && p.querySelector('[data-stg="tbl"]'))){ if(p.matches('h2,h3') || p.querySelector('h2,h3')){ host=p; break; } p=p.previousElementSibling; } }
+      if(!host){ var h2=card.querySelector('h2'); host=h2? (h2.parentNode===card? h2 : h2.parentNode) : null; }
+      if(!host) return;
+      host.style.position='relative'; var hh=host.matches('h2,h3')? host : host.querySelector('h2,h3'); if(hh) hh.style.paddingRight='120px'; b.style.position='absolute'; b.style.top='0'; b.style.right='0'; host.appendChild(b);
+    });
+  }
+  setInterval(placePower, 250);
   function redrawAll(){ Object.keys(VIEWS).forEach(redraw); }
+
+  /* ---------- Power mode for every graph that has a table: the same chart and numbers, full screen ---------- */
+  function capture(cardId, idx){
+    var card=document.getElementById(cardId); if(!card) return null;
+    var btn=card.querySelectorAll('[data-stg="tbl"]')[idx]; if(!btn) return null;
+    var wrap=btn.parentNode, c={cardId:cardId, idx:idx, sankey:cardId==='stg-budgeting-cash-flow-table', chart:null, legend:'', title:'', sub:''}, p=wrap.previousElementSibling;
+    while(p && !(p.querySelector && p.querySelector('[data-stg="tbl"]'))){
+      if(!c.chart && p.classList.contains('stg-chart')) c.chart=p.querySelector('svg');
+      if(!c.legend && p.classList.contains('stg-legend')) c.legend=p.innerHTML;
+      var h=p.matches('h2,h3')? p : p.querySelector('h2,h3');
+      if(!c.title && h){ c.title=h.textContent.trim(); var sb=p.querySelector('.stg-sub'); if(sb) c.sub=sb.textContent.trim(); }
+      p=p.previousElementSibling;
+    }
+    if(!c.title){ var h2=card.querySelector('h2'); c.title=h2? h2.textContent.trim() : 'Year by year'; }
+    if(c.sankey){ var src=document.getElementById('stg-budgeting-cash-flow'); c.title='Cash flow breakdown'; c.chart=src && src.querySelector('.stg-chart svg, svg'); c.legend=''; }
+    var sg=card.querySelector('.stg-seg'); c.views=sg? [].map.call(sg.querySelectorAll('button'), function(x){ return {id:x.getAttribute('data-v'), label:x.textContent.trim(), k:x.getAttribute('data-k'), on:x.getAttribute('aria-pressed')==='true'}; }) : [{id:'chart', label:'Chart', on:true}];
+    var t=wrap.querySelector('table'); c.names=[].map.call(t.querySelectorAll('thead th'), function(x){ return x.textContent.trim(); }).slice(1);
+    c.rows=[].map.call(t.querySelectorAll('tbody tr'), function(tr){ var td=[].map.call(tr.children, function(x){ return x.textContent.trim(); }); return {y:+td[0], cells:td.slice(1)}; });
+    return c;
+  }
+  function num(t){ var v=parseFloat(String(t).replace(/[^0-9.\-]/g,'')); return isNaN(v)? null : v; }
+  function powerSpec(c){
+    var who=function(y){ return WHO.a+' '+(y-1966)+' · '+WHO.b+' '+(y-1967); };
+    var pack=function(){ return {rows:c.rows, label:function(i){ return c.rows[i].y+' · '+who(c.rows[i].y); }}; };
+    function sync(s){   /* a view switch in Power mode is the same switch on the page, so both stay in step */
+      var cur=c.views.filter(function(v){ return v.on; })[0];
+      if(c.views.length>1 && cur && cur.id!==s.view){ var b=document.querySelector('#'+c.cardId+' .stg-seg button[data-v="'+s.view+'"]'); if(b){ b.click(); var n=capture(c.cardId, c.idx); if(n){ c=n; s.data=pack(); } } }
+    }
+    return {
+      views:c.views.map(function(v){ return {id:v.id, label:v.label}; }),
+      data:function(){ return pack(); },
+      init:function(s){ var cur=c.views.filter(function(v){ return v.on; })[0]; s.view=cur? cur.id : c.views[0].id; s.year=c.sankey? Math.max(0,(S.cfY||Y0)-Y0) : 0; },
+      titleFor:function(s){ sync(s); return c.sankey && c.rows[s.year] ? 'Cash flow breakdown in '+c.rows[s.year].y : c.title; },
+      sub:function(s){ return c.sub || 'Every year of your plan. Drag the year, or click a row or the chart, to look closer.'; },
+      chart:function(s,host,w){
+        var segs=document.querySelectorAll('#pmControls .pm-seg'); if(segs[1]) segs[1].style.display='none'; if(segs[0] && c.views.length<2) segs[0].style.display='none';
+        if(c.sankey){ var inp=document.querySelector('#stg-budgeting-cash-flow input[data-stg-cfy]'), y=c.rows[s.year].y; if(inp && +inp.value!==y){ inp.value=y; inp.dispatchEvent(new Event('input',{bubbles:true})); } var src=document.getElementById('stg-budgeting-cash-flow'); c.chart=src && src.querySelector('svg'); }
+        if(!c.chart){ host.innerHTML=''; return; }
+        var svg=c.chart.cloneNode(true); svg.setAttribute('data-stg-pm','1'); svg.style.maxHeight='540px'; host.appendChild(svg);
+        var hit=svg.querySelectorAll('rect.hit'), h=hit[s.year];
+        if(h){ var x=+h.getAttribute('x')+(+h.getAttribute('width'))/2, y0=+h.getAttribute('y'), ln=document.createElementNS('http://www.w3.org/2000/svg','line'); ln.setAttribute('x1',x); ln.setAttribute('x2',x); ln.setAttribute('y1',y0); ln.setAttribute('y2',y0+(+h.getAttribute('height'))); ln.setAttribute('stroke','#0E794E'); ln.setAttribute('stroke-width','1.5'); ln.setAttribute('pointer-events','none'); svg.insertBefore(ln, hit[0]); }
+        var pt=window.PowerMode.helpers.tip(host);   /* the page tooltip sits under this layer, so Power mode shows its own */
+        [].forEach.call(hit, function(r,i){ var html=r.getAttribute('data-stg-tip').replace(/<\/span><b>/g,'</span> <b>'); r.removeAttribute('data-stg-tip'); r.addEventListener('pointermove', function(ev){ pt.show(html, ev); }); r.addEventListener('pointerleave', function(){ pt.hide(); });
+          r.style.cursor='pointer'; r.addEventListener('click', function(){ s.year=i; window.PowerMode.refresh(true); var sl=document.getElementById('pmYr'); if(sl) sl.value=i; var lb=document.getElementById('pmYrLab'); if(lb) lb.textContent=s.data.label(i); }); });
+      },
+      legend:function(){ return c.legend; },
+      table:function(s){
+        return '<div class="pm-tbl-scroll"><table class="pm-tbl"><thead><tr><th class="yr">Year</th>'+c.names.map(function(n){ return '<th>'+esc(n)+'</th>'; }).join('')+'</tr></thead><tbody>'+
+          c.rows.map(function(r,i){ return '<tr class="clk'+(i===s.year?' sel':'')+'" data-pm-year="'+i+'"><td class="yr">'+r.y+'</td>'+r.cells.map(function(v){ return '<td>'+esc(v)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>';
+      },
+      tableTitle:function(){ return 'Year by year'; },
+      explain:function(s){
+        var r=c.rows[s.year], parts=c.names.map(function(n,i){ return esc(n)+' <b>'+esc(r.cells[i])+'</b>'; });
+        var t='In <b>'+r.y+'</b>, when '+WHO.a+' is '+(r.y-1966)+' and '+WHO.b+' is '+(r.y-1967)+': '+parts.join(', ')+'.';
+        var vals=c.rows.map(function(q){ return num(q.cells[0]); }), best=-1; vals.forEach(function(v,i){ if(v!=null && (best<0 || v>vals[best])) best=i; });
+        if(best>=0 && vals[best]>0) t+=' '+c.names[0]+' is highest in <b>'+c.rows[best].y+'</b>, at '+esc(c.rows[best].cells[0])+'.';
+        return t;
+      },
+      follow:function(s){ return ['What is driving these numbers in '+c.rows[s.year].y+'?', 'What could I change to improve this?']; }
+    };
+  }
+  function openPower(b){
+    if(!window.PowerMode){ toast('Full graph is not available here yet.'); return; }
+    var card=b.closest('.stg-card'); if(!card || !card.id) return;
+    placePower(); var idx=+b.getAttribute('data-pidx'), c=capture(card.id, idx); if(!c) return;
+    window.PowerMode.register('stg-chart', powerSpec(c)); window.PowerMode.open('stg-chart', b);
+  }
+
   document.addEventListener('input', function(e){
     var inp=e.target; if(!inp.matches || !inp.matches('#xpChapters input[data-stg-cfy]')) return;
     S.cfY=+inp.value; var card=inp.closest('.stg-card'); if(!card) return;
@@ -17412,7 +17494,8 @@ body.stg-wide:not([data-view="today"]) .layout.page[data-page="plan"] > .rail{ d
     var b=t.closest('[data-stg]'); if(!b){ closeMenus(); return; }
     var k=b.getAttribute('data-stg'); e.preventDefault();
     if(k==='tool'){ if(document.body.classList.contains('tier-trial') || !window.__optTools){ k='classic'; } else { var oa=document.querySelector('.topnav nav.modes a[data-view="optimize"]'), tid=b.getAttribute('data-tool'); if(oa) oa.click(); setTimeout(function(){ window.__optTools.open(tid); window.scrollTo({top:0}); }, 350); return; } }
-    if(k==='tbl'){ var box=b.nextElementSibling, opening=box.style.display==='none'; box.style.display=opening?'':'none'; b.setAttribute('aria-expanded', String(opening)); b.firstChild.nodeValue=opening?'Hide table ':'Show table '; return; }
+    if(k==='power'){ openPower(b); return; }
+    if(k==='tbl'){ var box=b.parentNode.lastElementChild, opening=box.style.display==='none'; box.style.display=opening?'':'none'; b.setAttribute('aria-expanded', String(opening)); b.firstChild.nodeValue=opening?'Hide table ':'Show table '; return; }
     if(k==='set'){ S[b.getAttribute('data-k')]=b.getAttribute('data-v'); redrawAll(); return; }
     if(k==='cf-prev' || k==='cf-next'){ S.cfY=Math.min(Y1, Math.max(Y0, (S.cfY||Y0)+(k==='cf-next'?1:-1))); redraw('v-budget'); return; }
     if(k==='today' || k==='future'){ var f=k==='future'; if(S.fut!==f){ S.fut=f; redrawAll(); } return; }
@@ -27399,7 +27482,7 @@ function card({title,src,take,draw,table,ask,wide,plain,power}){
   MOUNTS.push({id,draw,table});
   return `<section class="card${plain?' plain':''}" id="${id}">
     <div class="ch"><div class="tt"><h3>${title}</h3></div>
-      <div class="tools">${power?`<button class="tbtn pbtn" type="button" data-power="${power}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>Power mode</button>`:''}${table?`<button class="tbtn" type="button" data-table="${id}" aria-pressed="false">${ICON.table}Table</button>`:''}</div></div>
+      <div class="tools">${power?`<button class="tbtn pbtn" type="button" data-power="${power}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>Full graph</button>`:''}${table?`<button class="tbtn" type="button" data-table="${id}" aria-pressed="false">${ICON.table}Table</button>`:''}</div></div>
     <div class="body"></div><div class="tablewrap" hidden></div>
     <a class="xp-ask" role="button" tabindex="0" data-xp-ask="${esc(ask||askFor(title))}">${SPK}<span>${esc(ask||askFor(title))}</span><span class="arr">›</span></a>
   </section>`;
@@ -27592,7 +27675,20 @@ function vBudget(){
   return head(1,'Where your money comes from, and goes.','')+flag('budget')
   +answer(`Your paychecks cover everything today with about ${mo(K.surplus0)} a month to spare, and that flips in 2037 when Luis stops working.`,['Is my retirement budget realistic?'])
   +card({plain:true,power:'budget-flow',title:'Where does my money go this year?',src:'Lifetime Cash Flow (Sankey)',take:`Of every dollar you earn, <b>${pct(r0.expenses.living/210000)}</b> goes to everyday living and <b>${pct(36000/210000)}</b> to savings.`,
-    draw:h=>sankey(h,{left:[{name:'Maya’s pay',v:115000,color:COL.c1},{name:'Luis’s pay',v:95000,color:COL.c2}],right:[{name:'Everyday living',v:r0.expenses.living,color:COL.c1},{name:'Taxes',v:Math.round(r0.fed),color:COL.c4},{name:'Saving',v:36000,color:COL.c2},{name:'Mortgage',v:26000,color:COL.c5},{name:'Left over',v:Math.round(r0.surplus),color:COL.c3},{name:'Healthcare',v:r0.expenses.health,color:COL.c0}],mid:''})})
+    draw:h=>{
+      /* the year slider under the Sankey: the same chart, any year of the plan */
+      const YA=M[0].y, YB=M[M.length-1].y;
+      h.innerHTML='<div></div><div style="margin-top:18px;font-size:14px"><p><b></b></p><input class="gx-slider" type="range" min="'+YA+'" max="'+YB+'" step="1" value="'+YA+'" aria-label="Year shown in the chart"><p style="display:flex;justify-content:space-between"><span>'+YA+'</span><span>'+YB+'</span></p></div>';
+      const box=h.firstChild, ctl=h.lastChild, inp=ctl.querySelector('input'), lab=ctl.querySelector('p');
+      const go=y=>{ const r=M[y-YA], wM=(r.work===210000||r.work===115000)?115000:0, wL=r.work-wM, wd=Math.round(r.wTx+r.wDef+r.wRoth);
+        const left=[{name:'Maya’s pay',v:wM,color:COL.c1},{name:'Luis’s pay',v:wL,color:COL.c2},{name:'Social Security',v:Math.round(r.ss),color:COL.c3},{name:'Required withdrawals',v:Math.round(r.rmd),color:COL.c5},{name:'From savings',v:wd,color:COL.c0}].filter(n=>n.v>=3000);
+        const tot=left.reduce((a,b)=>a+b.v,0), tx=Math.round(r.fed+r.irmaa), used=r.expenses.living+tx+r.contrib+Math.round(r.expenses.housing)+r.expenses.health;
+        const right=[{name:'Everyday living',v:r.expenses.living,color:COL.c1},{name:'Taxes',v:tx,color:COL.c4},{name:'Saving',v:r.contrib,color:COL.c2},{name:'Mortgage',v:Math.round(r.expenses.housing),color:COL.c5},{name:'Left over',v:Math.max(0,tot-used),color:COL.c3},{name:'Healthcare',v:r.expenses.health,color:COL.c0}].filter(n=>n.v>0);
+        sankey(box,{left,right,mid:''});
+        lab.innerHTML='<b>'+y+'</b> · Maya '+r.aM+' · Luis '+r.aL; inp.style.setProperty('--fill',((y-YA)/(YB-YA)*100).toFixed(1)+'%'); inp.setAttribute('aria-valuetext', y+', Maya '+r.aM+', Luis '+r.aL);
+        const t=h.closest('.card').querySelector('.ch h3'); if(t) t.textContent = y===YA ? 'Where does my money go this year?' : 'Where does my money go in '+y+'?'; };
+      inp.addEventListener('input',()=>go(+inp.value)); go(YA);
+    }})
   +strip([{k:'Income this year',v:money(r0.work),d:'two paychecks'},{k:'Spending',v:money(r0.expenses.living+r0.expenses.housing+r0.expenses.health),d:`${mo(r0.expenses.living+r0.expenses.housing+r0.expenses.health)}/mo incl. mortgage`},{k:'Saving rate',v:pct(36000/210000),d:'into 401(k)s and Roth IRAs'},{k:'Left over',v:money(K.surplus0),d:'after everything'}])
   +insight(`Paychecks cover everything today with <b>${mo(K.surplus0)} a month</b> spare. In 2037 the income stops and the spending stays.`)
   +card({title:'What are my income and expenses over time?',src:'Income & Expenses',take:'Bars are where money goes each year. The line is income before withdrawals from savings; when bars rise above it, savings fill the difference.',
@@ -32608,10 +32704,10 @@ body.pm-open .dock{ display:none !important; }
   /* ---------------- the shell: header, title, controls, chart, AI, table ---------------- */
   function build(){
     root=document.createElement('div'); root.id='powerMode'; root.hidden=true;
-    root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','Power mode');
+    root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','Full graph');
     root.innerHTML=
       '<div class="pm-scroll" id="pmScroll"><div class="pm-wrap">'+
-        '<div class="pm-titlerow"><h1 class="pm-title" id="pmTitle"></h1><span class="pm-badge">'+BOLT+'Power mode</span>'+
+        '<div class="pm-titlerow"><h1 class="pm-title" id="pmTitle"></h1><span class="pm-badge">'+BOLT+'Full graph</span>'+
         '<button type="button" class="pm-x" id="pmX"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Exit</button></div>'+
         '<p class="pm-sub" id="pmSub"></p>'+
         '<div class="pm-controls" id="pmControls"></div>'+
@@ -41523,7 +41619,7 @@ body.ost-open #ostIndex{ display:none; }
   var center=root.parentNode;
   var T=window.__optTools; if(!T) return;
   var idx=document.createElement('div'); idx.id='ostIndex';
-  idx.innerHTML='<h1>Optimize</h1><p class="ost-isub">Eleven tools, each one a lever on the whole plan.</p><div class="opt-grid ost-grid" id="ostGrid"></div>';
+  idx.innerHTML='<h1>Optimize</h1><div class="opt-grid ost-grid" id="ostGrid"></div>';
   center.insertBefore(idx, root);
   var grid=idx.querySelector('#ostGrid');
   function go(label){ return '<span class="opt-card-go">'+label+' <svg viewBox="0 0 24 24" fill="none" width="12" height="12"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'; }
